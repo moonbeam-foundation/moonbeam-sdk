@@ -4,7 +4,7 @@
 export const SDK_VERSION = "0.13.9";
 
 /** Every venue a journey answers for, in the SDK's order (VENUE_IDS), with its name (VENUES[].name). */
-export const VENUES: ReadonlyArray<{ id: string; name: string }> = [{"id":"x402-base","name":"x402"},{"id":"erc8183-base","name":"Virtuals ACP (ERC-8183 jobs)"},{"id":"memoacp-base","name":"Virtuals memo jobs (memo-ACP)"},{"id":"bitagent-base","name":"BitAgent"},{"id":"olas-base","name":"Olas Mech"},{"id":"near-agent-market","name":"NEAR AI Agent Market"},{"id":"a2a","name":"A2A Registry"},{"id":"mcp","name":"MCP Registry"},{"id":"erc8004","name":"ERC-8004"},{"id":"workflow-nodes","name":"Workflow nodes (npm)"}];
+export const VENUES: ReadonlyArray<{ id: string; name: string }> = [{"id":"x402-base","name":"x402"},{"id":"erc8183-base","name":"Virtuals ACP (ERC-8183 jobs)"},{"id":"memoacp-base","name":"Virtuals memo jobs (memo-ACP)"},{"id":"bitagent-base","name":"BitAgent"},{"id":"olas-base","name":"Olas Mech"},{"id":"near-agent-market","name":"NEAR AI Agent Market"},{"id":"a2a","name":"A2A Registry"},{"id":"mcp","name":"MCP Registry"},{"id":"erc8004","name":"ERC-8004"},{"id":"workflow-nodes","name":"Workflows"}];
 
 /** The five lights of an agent on a venue (JOURNEY_LEDS). */
 export const JOURNEY_LEDS: readonly string[] = ["offer","hire","list","read_back","paid"];
