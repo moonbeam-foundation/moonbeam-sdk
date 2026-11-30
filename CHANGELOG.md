@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.13.9 (2026-12-01)
+
+- **The list markets carry BitAgent and Olas Mech.** The venue snapshot is read again from coord's venue rows
+  (`gen-venues.mjs --registry`): `LIST_MARKET_OF['bitagent-base']` is `bitagent` and `LIST_MARKET_OF['olas-base']` is `olas_mech`.
+  Neither is a directory, so `LIST_MARKETS` (the directories) is as in 0.13.8; `LIST_ALL_MARKETS` and `LIST_MARKET_OF` name both,
+  and a product that lists an agent on every market reaches BitAgent and the Olas door.
+
 ## 0.13.8 (2026-11-27)
 
 - **Workflows is back in the venue table.** The workflow-node market reads under its public word, "Workflows": list live (a mainnet
