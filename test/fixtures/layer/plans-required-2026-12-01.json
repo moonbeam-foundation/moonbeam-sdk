@@ -1,0 +1,1373 @@
+{
+ "schema": "moonbeam.io.plans-required.v1",
+ "recorded": "2026-12-01",
+ "why": "the plan gate as the layer answers it, read live: the keyless quote (402 with the terms a wallet signs), the list step without a key, on a fresh free key (no plan) and on a plan key; every address is a test address and every key is masked",
+ "fixtures": [
+  {
+   "name": "subscribe-keyless",
+   "op": "POST access/subscribe",
+   "source": "live",
+   "request": {
+    "method": "POST",
+    "path": "/v1/access/subscribe",
+    "key": "none",
+    "body": {}
+   },
+   "response": {
+    "status": 402,
+    "body": {
+     "ok": false,
+     "code": "payment_required",
+     "schema": "taifoon.access.subscribe.v1",
+     "subscribed": false,
+     "api_key": null,
+     "error": "no key was minted: POST https://coord.taifoon.dev/v1/access/subscribe {\"create_key\":true} returns your free key (shown once) with these terms, or call the MCP tool taifoon_rpc_subscribe {}; then send this request again with X-API-Key and an x402 payment for one of accepts",
+     "get_key": {
+      "http": {
+       "method": "POST",
+       "url": "https://coord.taifoon.dev/v1/access/subscribe",
+       "body": {
+        "create_key": true
+       }
+      },
+      "mcp": {
+       "add": "claude mcp add --transport http taifoon https://coord.taifoon.dev/mcp",
+       "tool": "taifoon_rpc_subscribe",
+       "args": {}
+      }
+     },
+     "offer": {
+      "kind": "balance",
+      "id": "topup",
+      "usdc": 1,
+      "units": "1000000",
+      "buys": {
+       "read": 2000000
+      },
+      "what": "1 USDC on the key's balance, for every metered call at its list price: LLM inference on any model of GET https://coord.taifoon.dev/v1/models (its price per 1M tokens in and out; POST https://coord.taifoon.dev/v1/chat/completions with the key) or 2,000,000 RPC reads (every chain, the archive chains included, past the free 1,000 calls a day); it does not end"
+     },
+     "monthly": {
+      "how": "for steady use, a 30-day plan gives more use than the same dollars as a balance: the same POST with { \"plan\": \"<plan>\" }, paid the same way; it is spent before the balance",
+      "plans": [
+       {
+        "plan": "builder",
+        "usdc": 99,
+        "includes_usdc": 110,
+        "per_minute": 1000,
+        "days": 30,
+        "body": {
+         "plan": "builder"
+        }
+       },
+       {
+        "plan": "team",
+        "usdc": 199,
+        "includes_usdc": 240,
+        "per_minute": 3000,
+        "days": 30,
+        "body": {
+         "plan": "team"
+        }
+       },
+       {
+        "plan": "protocol",
+        "usdc": 299,
+        "includes_usdc": 380,
+        "per_minute": 10000,
+        "days": 30,
+        "body": {
+         "plan": "protocol"
+        }
+       }
+      ]
+     },
+     "gateway": {
+      "chain": 1284,
+      "url": "https://coord.taifoon.dev/gw/rpc/1284",
+      "archive": true,
+      "allowance": {
+       "per_day": 1000,
+       "used_today": null,
+       "left_today": null,
+       "keyless_per_day": 100,
+       "resets": "00:00 UTC",
+       "past_it": "1 USDC on the key's balance buys 2,000,000 reads (0.50 USDC per 1M); 1,000 calls a day are free with the key"
+      }
+     },
+     "pay": {
+      "x402": {
+       "x402Version": 2,
+       "accepts": [
+        {
+         "scheme": "exact",
+         "network": "eip155:8453",
+         "amount": "1000000",
+         "maxAmountRequired": "1000000",
+         "asset": "0x1111111111111111111111111111111111111111",
+         "payTo": "0x1212121212121212121212121212121212121212",
+         "maxTimeoutSeconds": 300,
+         "resource": "https://coord.taifoon.dev/v1/access/subscribe",
+         "description": "Prepaid credit for LLM inference on daisyrose-27b, deepseek-r1-0528, deepseek-v3.1-base, deepseek-v3.2, deepseek-v4-flash, deepseek-v4-flash-0731, deepseek-v4-flash-vision-exp, deepseek-v4-pro and every model of GET https://coord.taifoon.dev/v1/models. One x402 payment from 1 USDC credits the paying wallet, or the key that sends it; each call then draws from it (SIGN-IN-WITH-X or X-API-Key on POST https://coord.taifoon.dev/v1/chat/completions).",
+         "mimeType": "application/json",
+         "extra": {
+          "name": "USD Coin",
+          "version": "2"
+         }
+        },
+        {
+         "scheme": "exact",
+         "network": "eip155:42161",
+         "amount": "1000000",
+         "maxAmountRequired": "1000000",
+         "asset": "0x1313131313131313131313131313131313131313",
+         "payTo": "0x1212121212121212121212121212121212121212",
+         "maxTimeoutSeconds": 300,
+         "resource": "https://coord.taifoon.dev/v1/access/subscribe",
+         "description": "Prepaid credit for LLM inference on daisyrose-27b, deepseek-r1-0528, deepseek-v3.1-base, deepseek-v3.2, deepseek-v4-flash, deepseek-v4-flash-0731, deepseek-v4-flash-vision-exp, deepseek-v4-pro and every model of GET https://coord.taifoon.dev/v1/models. One x402 payment from 1 USDC credits the paying wallet, or the key that sends it; each call then draws from it (SIGN-IN-WITH-X or X-API-Key on POST https://coord.taifoon.dev/v1/chat/completions).",
+         "mimeType": "application/json",
+         "extra": {
+          "name": "USD Coin",
+          "version": "2"
+         }
+        },
+        {
+         "scheme": "exact",
+         "network": "eip155:5042",
+         "amount": "1000000",
+         "maxAmountRequired": "1000000",
+         "asset": "0x1414141414141414141414141414141414141414",
+         "payTo": "0x1212121212121212121212121212121212121212",
+         "maxTimeoutSeconds": 300,
+         "resource": "https://coord.taifoon.dev/v1/access/subscribe",
+         "description": "Prepaid credit for LLM inference on daisyrose-27b, deepseek-r1-0528, deepseek-v3.1-base, deepseek-v3.2, deepseek-v4-flash, deepseek-v4-flash-0731, deepseek-v4-flash-vision-exp, deepseek-v4-pro and every model of GET https://coord.taifoon.dev/v1/models. One x402 payment from 1 USDC credits the paying wallet, or the key that sends it; each call then draws from it (SIGN-IN-WITH-X or X-API-Key on POST https://coord.taifoon.dev/v1/chat/completions).",
+         "mimeType": "application/json",
+         "extra": {
+          "name": "USDC",
+          "version": "2"
+         }
+        },
+        {
+         "scheme": "exact",
+         "network": "eip155:4663",
+         "amount": "1000000",
+         "maxAmountRequired": "1000000",
+         "asset": "0x1515151515151515151515151515151515151515",
+         "payTo": "0x1212121212121212121212121212121212121212",
+         "maxTimeoutSeconds": 300,
+         "resource": "https://coord.taifoon.dev/v1/access/subscribe",
+         "description": "Prepaid credit for LLM inference on daisyrose-27b, deepseek-r1-0528, deepseek-v3.1-base, deepseek-v3.2, deepseek-v4-flash, deepseek-v4-flash-0731, deepseek-v4-flash-vision-exp, deepseek-v4-pro and every model of GET https://coord.taifoon.dev/v1/models. One x402 payment from 1 USDC credits the paying wallet, or the key that sends it; each call then draws from it (SIGN-IN-WITH-X or X-API-Key on POST https://coord.taifoon.dev/v1/chat/completions).",
+         "mimeType": "application/json",
+         "extra": {
+          "name": "Global Dollar",
+          "version": "1"
+         }
+        },
+        {
+         "scheme": "exact",
+         "network": "eip155:143",
+         "amount": "1000000",
+         "maxAmountRequired": "1000000",
+         "asset": "0x1616161616161616161616161616161616161616",
+         "payTo": "0x1212121212121212121212121212121212121212",
+         "maxTimeoutSeconds": 300,
+         "resource": "https://coord.taifoon.dev/v1/access/subscribe",
+         "description": "Prepaid credit for LLM inference on daisyrose-27b, deepseek-r1-0528, deepseek-v3.1-base, deepseek-v3.2, deepseek-v4-flash, deepseek-v4-flash-0731, deepseek-v4-flash-vision-exp, deepseek-v4-pro and every model of GET https://coord.taifoon.dev/v1/models. One x402 payment from 1 USDC credits the paying wallet, or the key that sends it; each call then draws from it (SIGN-IN-WITH-X or X-API-Key on POST https://coord.taifoon.dev/v1/chat/completions).",
+         "mimeType": "application/json",
+         "extra": {
+          "name": "USDC",
+          "version": "2"
+         }
+        }
+       ],
+       "amount": {
+        "usdc": "1.00",
+        "units": "1000000"
+       },
+       "how": "POST https://coord.taifoon.dev/v1/access/subscribe again with X-API-Key: <this key> and a PAYMENT-SIGNATURE (or X-PAYMENT) header carrying an exact payment on one network of accepts; the facilitator settles it and the key is credited in the same answer"
+      }
+     },
+     "links": [
+      {
+       "network": "eip155:8453",
+       "pay_chain_id": 8453,
+       "name": "Base",
+       "terms": {
+        "usdc": "1.00",
+        "amount": "1000000",
+        "asset": "0x1111111111111111111111111111111111111111",
+        "payTo": "0x1212121212121212121212121212121212121212",
+        "scheme": "exact"
+       },
+       "checkout": "https://www.taifoon.io/plans?topup=1&chain=base",
+       "http": {
+        "method": "POST",
+        "url": "https://coord.taifoon.dev/v1/access/subscribe",
+        "body": {
+         "create_key": true,
+         "rpc_chain": 1284,
+         "usdc": 1,
+         "chainId": 8453
+        }
+       },
+       "mcp": {
+        "tool": "taifoon_rpc_subscribe",
+        "args": {
+         "chain_id": 1284,
+         "usdc": 1,
+         "pay_chain_id": 8453
+        }
+       }
+      },
+      {
+       "network": "eip155:42161",
+       "pay_chain_id": 42161,
+       "name": "Arbitrum One",
+       "terms": {
+        "usdc": "1.00",
+        "amount": "1000000",
+        "asset": "0x1313131313131313131313131313131313131313",
+        "payTo": "0x1212121212121212121212121212121212121212",
+        "scheme": "exact"
+       },
+       "checkout": "https://www.taifoon.io/plans?topup=1&chain=arbitrum",
+       "http": {
+        "method": "POST",
+        "url": "https://coord.taifoon.dev/v1/access/subscribe",
+        "body": {
+         "create_key": true,
+         "rpc_chain": 1284,
+         "usdc": 1,
+         "chainId": 42161
+        }
+       },
+       "mcp": {
+        "tool": "taifoon_rpc_subscribe",
+        "args": {
+         "chain_id": 1284,
+         "usdc": 1,
+         "pay_chain_id": 42161
+        }
+       }
+      },
+      {
+       "network": "eip155:5042",
+       "pay_chain_id": 5042,
+       "name": "Arc",
+       "terms": {
+        "usdc": "1.00",
+        "amount": "1000000",
+        "asset": "0x1414141414141414141414141414141414141414",
+        "payTo": "0x1212121212121212121212121212121212121212",
+        "scheme": "exact"
+       },
+       "checkout": "https://www.taifoon.io/plans?topup=1&chain=arc",
+       "http": {
+        "method": "POST",
+        "url": "https://coord.taifoon.dev/v1/access/subscribe",
+        "body": {
+         "create_key": true,
+         "rpc_chain": 1284,
+         "usdc": 1,
+         "chainId": 5042
+        }
+       },
+       "mcp": {
+        "tool": "taifoon_rpc_subscribe",
+        "args": {
+         "chain_id": 1284,
+         "usdc": 1,
+         "pay_chain_id": 5042
+        }
+       }
+      },
+      {
+       "network": "eip155:4663",
+       "pay_chain_id": 4663,
+       "name": "Robinhood Chain",
+       "terms": {
+        "usdc": "1.00",
+        "amount": "1000000",
+        "asset": "0x1515151515151515151515151515151515151515",
+        "payTo": "0x1212121212121212121212121212121212121212",
+        "scheme": "exact"
+       },
+       "checkout": "https://www.taifoon.io/plans?topup=1&chain=robinhood",
+       "http": {
+        "method": "POST",
+        "url": "https://coord.taifoon.dev/v1/access/subscribe",
+        "body": {
+         "create_key": true,
+         "rpc_chain": 1284,
+         "usdc": 1,
+         "chainId": 4663
+        }
+       },
+       "mcp": {
+        "tool": "taifoon_rpc_subscribe",
+        "args": {
+         "chain_id": 1284,
+         "usdc": 1,
+         "pay_chain_id": 4663
+        }
+       }
+      },
+      {
+       "network": "eip155:143",
+       "pay_chain_id": 143,
+       "name": "Monad",
+       "terms": {
+        "usdc": "1.00",
+        "amount": "1000000",
+        "asset": "0x1616161616161616161616161616161616161616",
+        "payTo": "0x1212121212121212121212121212121212121212",
+        "scheme": "exact"
+       },
+       "checkout": "https://www.taifoon.io/plans?topup=1&chain=monad",
+       "http": {
+        "method": "POST",
+        "url": "https://coord.taifoon.dev/v1/access/subscribe",
+        "body": {
+         "create_key": true,
+         "rpc_chain": 1284,
+         "usdc": 1,
+         "chainId": 143
+        }
+       },
+       "mcp": {
+        "tool": "taifoon_rpc_subscribe",
+        "args": {
+         "chain_id": 1284,
+         "usdc": 1,
+         "pay_chain_id": 143
+        }
+       }
+      }
+     ],
+     "service": "An independent service run by Taifoon, a coordination layer; not an endpoint of the Moonbeam Foundation.",
+     "wallet": {
+      "header": "SIGN-IN-WITH-X",
+      "bearer_prefix": "siwx_",
+      "domain": "coord.taifoon.dev",
+      "chains": [
+       "eip155:8453",
+       "eip155:42161",
+       "eip155:5042",
+       "eip155:4663",
+       "eip155:143"
+      ],
+      "chat": "https://coord.taifoon.dev/v1/chat/completions",
+      "issued_max_s": 300,
+      "ttl_max_s": 600,
+      "top_up": {
+       "method": "POST",
+       "url": "https://coord.taifoon.dev/v1/access/subscribe",
+       "body": {
+        "usdc": 1
+       },
+       "key": null,
+       "pay": "x402",
+       "credits": "payer",
+       "how": "Top up from 1 USDC with one x402 payment to POST https://coord.taifoon.dev/v1/access/subscribe (no key: the paying wallet is credited). Then send each POST https://coord.taifoon.dev/v1/chat/completions with a SIGN-IN-WITH-X header: the EIP-4361 message for domain coord.taifoon.dev, a fresh nonce, signed by that wallet. Each call is debited from the wallet's credit at the model's price in GET https://coord.taifoon.dev/v1/models."
+      },
+      "how": "Top up from 1 USDC with one x402 payment to POST https://coord.taifoon.dev/v1/access/subscribe (no key: the paying wallet is credited). Then send each POST https://coord.taifoon.dev/v1/chat/completions with a SIGN-IN-WITH-X header: the EIP-4361 message for domain coord.taifoon.dev, a fresh nonce, signed by that wallet. Each call is debited from the wallet's credit at the model's price in GET https://coord.taifoon.dev/v1/models."
+     },
+     "x402Version": 2,
+     "accepts": [
+      {
+       "scheme": "exact",
+       "network": "eip155:8453",
+       "amount": "1000000",
+       "maxAmountRequired": "1000000",
+       "asset": "0x1111111111111111111111111111111111111111",
+       "payTo": "0x1212121212121212121212121212121212121212",
+       "maxTimeoutSeconds": 300,
+       "resource": "https://coord.taifoon.dev/v1/access/subscribe",
+       "description": "Prepaid credit for LLM inference on daisyrose-27b, deepseek-r1-0528, deepseek-v3.1-base, deepseek-v3.2, deepseek-v4-flash, deepseek-v4-flash-0731, deepseek-v4-flash-vision-exp, deepseek-v4-pro and every model of GET https://coord.taifoon.dev/v1/models. One x402 payment from 1 USDC credits the paying wallet, or the key that sends it; each call then draws from it (SIGN-IN-WITH-X or X-API-Key on POST https://coord.taifoon.dev/v1/chat/completions).",
+       "mimeType": "application/json",
+       "extra": {
+        "name": "USD Coin",
+        "version": "2"
+       }
+      },
+      {
+       "scheme": "exact",
+       "network": "eip155:42161",
+       "amount": "1000000",
+       "maxAmountRequired": "1000000",
+       "asset": "0x1313131313131313131313131313131313131313",
+       "payTo": "0x1212121212121212121212121212121212121212",
+       "maxTimeoutSeconds": 300,
+       "resource": "https://coord.taifoon.dev/v1/access/subscribe",
+       "description": "Prepaid credit for LLM inference on daisyrose-27b, deepseek-r1-0528, deepseek-v3.1-base, deepseek-v3.2, deepseek-v4-flash, deepseek-v4-flash-0731, deepseek-v4-flash-vision-exp, deepseek-v4-pro and every model of GET https://coord.taifoon.dev/v1/models. One x402 payment from 1 USDC credits the paying wallet, or the key that sends it; each call then draws from it (SIGN-IN-WITH-X or X-API-Key on POST https://coord.taifoon.dev/v1/chat/completions).",
+       "mimeType": "application/json",
+       "extra": {
+        "name": "USD Coin",
+        "version": "2"
+       }
+      },
+      {
+       "scheme": "exact",
+       "network": "eip155:5042",
+       "amount": "1000000",
+       "maxAmountRequired": "1000000",
+       "asset": "0x1414141414141414141414141414141414141414",
+       "payTo": "0x1212121212121212121212121212121212121212",
+       "maxTimeoutSeconds": 300,
+       "resource": "https://coord.taifoon.dev/v1/access/subscribe",
+       "description": "Prepaid credit for LLM inference on daisyrose-27b, deepseek-r1-0528, deepseek-v3.1-base, deepseek-v3.2, deepseek-v4-flash, deepseek-v4-flash-0731, deepseek-v4-flash-vision-exp, deepseek-v4-pro and every model of GET https://coord.taifoon.dev/v1/models. One x402 payment from 1 USDC credits the paying wallet, or the key that sends it; each call then draws from it (SIGN-IN-WITH-X or X-API-Key on POST https://coord.taifoon.dev/v1/chat/completions).",
+       "mimeType": "application/json",
+       "extra": {
+        "name": "USDC",
+        "version": "2"
+       }
+      },
+      {
+       "scheme": "exact",
+       "network": "eip155:4663",
+       "amount": "1000000",
+       "maxAmountRequired": "1000000",
+       "asset": "0x1515151515151515151515151515151515151515",
+       "payTo": "0x1212121212121212121212121212121212121212",
+       "maxTimeoutSeconds": 300,
+       "resource": "https://coord.taifoon.dev/v1/access/subscribe",
+       "description": "Prepaid credit for LLM inference on daisyrose-27b, deepseek-r1-0528, deepseek-v3.1-base, deepseek-v3.2, deepseek-v4-flash, deepseek-v4-flash-0731, deepseek-v4-flash-vision-exp, deepseek-v4-pro and every model of GET https://coord.taifoon.dev/v1/models. One x402 payment from 1 USDC credits the paying wallet, or the key that sends it; each call then draws from it (SIGN-IN-WITH-X or X-API-Key on POST https://coord.taifoon.dev/v1/chat/completions).",
+       "mimeType": "application/json",
+       "extra": {
+        "name": "Global Dollar",
+        "version": "1"
+       }
+      },
+      {
+       "scheme": "exact",
+       "network": "eip155:143",
+       "amount": "1000000",
+       "maxAmountRequired": "1000000",
+       "asset": "0x1616161616161616161616161616161616161616",
+       "payTo": "0x1212121212121212121212121212121212121212",
+       "maxTimeoutSeconds": 300,
+       "resource": "https://coord.taifoon.dev/v1/access/subscribe",
+       "description": "Prepaid credit for LLM inference on daisyrose-27b, deepseek-r1-0528, deepseek-v3.1-base, deepseek-v3.2, deepseek-v4-flash, deepseek-v4-flash-0731, deepseek-v4-flash-vision-exp, deepseek-v4-pro and every model of GET https://coord.taifoon.dev/v1/models. One x402 payment from 1 USDC credits the paying wallet, or the key that sends it; each call then draws from it (SIGN-IN-WITH-X or X-API-Key on POST https://coord.taifoon.dev/v1/chat/completions).",
+       "mimeType": "application/json",
+       "extra": {
+        "name": "USDC",
+        "version": "2"
+       }
+      }
+     ],
+     "message": "no key was minted: POST https://coord.taifoon.dev/v1/access/subscribe {\"create_key\":true} returns your free key (shown once) with these terms, or call the MCP tool taifoon_rpc_subscribe {}; then send this request again with X-API-Key and an x402 payment for one of accepts",
+     "next_step": {
+      "action": "get_free_key",
+      "why": "get a free key in one call (no payment, nothing signed) and send it as X-API-Key: it has its own budget on demands, /gw/rpc, /gw/mcp and agent registration",
+      "http": {
+       "method": "POST",
+       "url": "https://coord.taifoon.dev/v1/register",
+       "body": {}
+      },
+      "mcp": {
+       "tool": "taifoon_register",
+       "arguments": {}
+      },
+      "cli": "npx @taifoon/cli login --free",
+      "docs": "https://coord.taifoon.dev/v1/quickstart",
+      "evaluator": "/v1/judge/evaluator"
+     },
+     "hint": "get a free key in one call (no payment, nothing signed) and send it as X-API-Key: it has its own budget on demands, /gw/rpc, /gw/mcp and agent registration"
+    }
+   }
+  },
+  {
+   "name": "list-keyless",
+   "op": "POST list",
+   "source": "live",
+   "request": {
+    "method": "POST",
+    "path": "/v1/list",
+    "key": "none",
+    "body": {
+     "agent": "8453:1170141",
+     "markets": [
+      "erc8004"
+     ]
+    }
+   },
+   "response": {
+    "status": 401,
+    "body": {
+     "ok": false,
+     "error": "X-API-Key header required (a relayer key)",
+     "code": "unauthorized",
+     "message": "X-API-Key header required (a relayer key)",
+     "next_step": {
+      "action": "get_free_key",
+      "why": "get a free key in one call (no payment, nothing signed) and send it as X-API-Key: it has its own budget on demands, /gw/rpc, /gw/mcp and agent registration",
+      "http": {
+       "method": "POST",
+       "url": "https://coord.taifoon.dev/v1/register",
+       "body": {}
+      },
+      "mcp": {
+       "tool": "taifoon_register",
+       "arguments": {}
+      },
+      "cli": "npx @taifoon/cli login --free",
+      "docs": "https://coord.taifoon.dev/v1/quickstart",
+      "also": [
+       {
+        "action": "use_instead",
+        "why": "post the work in plain words instead: the layer picks the seller, hires it, grades the reply by code and settles on the devnet (a free key or none)",
+        "http": {
+         "method": "POST",
+         "url": "https://coord.taifoon.dev/v1/demands",
+         "body": {
+          "need": "the keccak256 hash of \"hello world\""
+         }
+        },
+        "mcp": {
+         "tool": "taifoon_post_demand",
+         "arguments": {
+          "need": "the keccak256 hash of \"hello world\""
+         }
+        },
+        "cli": "taifoon demand post \"the keccak256 hash of \\\"hello world\\\"\"",
+        "docs": "https://coord.taifoon.dev/v1/quickstart"
+       },
+       {
+        "action": "list_yourself",
+        "why": "list your own agent as a seller in one call: send the URL of its card (A2A agent card, MCP server card or ERC-8004 registration); the layer probes it, names the classes it can serve and the auto-match loop can hire it",
+        "http": {
+         "method": "POST",
+         "url": "https://coord.taifoon.dev/v1/agents/register",
+         "body": {
+          "card_url": "https://your-agent.example/.well-known/agent-card.json"
+         }
+        },
+        "mcp": {
+         "tool": "taifoon_agents_register",
+         "arguments": {
+          "card_url": "https://your-agent.example/.well-known/agent-card.json"
+         }
+        },
+        "cli": "taifoon register agent <chain>:<id>",
+        "docs": "https://coord.taifoon.dev/SELLERS.md"
+       }
+      ]
+     },
+     "hint": "get a free key in one call (no payment, nothing signed) and send it as X-API-Key: it has its own budget on demands, /gw/rpc, /gw/mcp and agent registration"
+    }
+   }
+  },
+  {
+   "name": "key-free",
+   "op": "GET access/key",
+   "source": "live",
+   "request": {
+    "method": "GET",
+    "path": "/v1/access/key",
+    "key": "free"
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "ok": true,
+     "schema": "taifoon.access.key.v1",
+     "key": {
+      "prefix": "tfr_(masked)",
+      "env": "live",
+      "label": null,
+      "kind": "free key",
+      "created_at": "2026-12-01T19:42:15.302Z",
+      "revoked": false
+     },
+     "tier": "free",
+     "permissions": {
+      "armed": true,
+      "region": null,
+      "scopes": [
+       "rpc",
+       "proofs",
+       "events",
+       "coordination-read",
+       "coordination-write",
+       "grades"
+      ],
+      "all_scopes": true,
+      "origins": [],
+      "ips": [],
+      "chains": [],
+      "all_chains": true,
+      "per_minute": null,
+      "manage": true,
+      "webhooks": false,
+      "binds": null,
+      "rights": {
+       "inference": true
+      }
+     },
+     "budgets": {
+      "cap_day_usdc": null,
+      "cap_month_usdc": null,
+      "cap_day_grid": null,
+      "cap_month_grid": null,
+      "metered_today_grid": 0,
+      "metered_month_grid": 0,
+      "counted": "at the list price, free calls included, per UTC day and month"
+     },
+     "balance": {
+      "grid": 0,
+      "usdc": "0.000000",
+      "credited_grid": 0,
+      "credited_usdc": "0.000000",
+      "spent_grid": 0,
+      "spent_usdc": "0.000000"
+     },
+     "plan": {
+      "active": true,
+      "plan": "free-agreement",
+      "name": "the free agreement",
+      "started": "2026-12-01T00:00:00.000Z",
+      "ends": "2026-12-02T00:00:00.000Z",
+      "days_left": 1,
+      "allowance": {
+       "usdc": "0.100000",
+       "used_usdc": "0.000000",
+       "left_usdc": "0.100000"
+      },
+      "rate": {
+       "per_minute": 30
+      },
+      "paid": null,
+      "renews": "every UTC day; a bought plan or a balance replaces it",
+      "renew": null,
+      "free_agreement": true
+     },
+     "low_balance": null,
+     "limits": {
+      "per_family_per_minute": 90,
+      "gateway": {
+       "free_per_day": 1000,
+       "used_today": 0,
+       "past_it": "HTTP 402 with the way to top up"
+      }
+     },
+     "top_up": {
+      "why": "top up the key: one x402 call (POST /v1/access/subscribe with X-API-Key { \"usdc\": 1 }, pay its 402, send it again) credits its balance; or one transfer of the dollar token of a pay chain (Base, Arbitrum One, Arc, Monad, Robinhood Chain) quoted below (100 GRID per 1 dollar); calls past the free rate, grades and records are then paid from it. A monthly plan gives more use for the same dollars",
+      "one_call": {
+       "method": "POST",
+       "url": "https://coord.taifoon.dev/v1/access/subscribe",
+       "header": "X-API-Key",
+       "body": {
+        "usdc": 1
+       },
+       "price": {
+        "usdc": "1.00"
+       }
+      },
+      "quote": {
+       "method": "GET",
+       "url": "https://coord.taifoon.dev/v1/access/quote?usdc=1"
+      },
+      "then": {
+       "method": "POST",
+       "url": "https://coord.taifoon.dev/v1/access/topup",
+       "body": {
+        "tx": "0x\u2026",
+        "signature": "0x\u2026",
+        "chainId": 8453
+       }
+      },
+      "plans": {
+       "method": "GET",
+       "url": "https://coord.taifoon.dev/v1/access/plan"
+      },
+      "for_a_person": "https://www.taifoon.io/plans?topup=1",
+      "standing": {
+       "method": "GET",
+       "url": "https://coord.taifoon.dev/v1/access/key"
+      }
+     },
+     "change": {
+      "method": "POST",
+      "url": "https://coord.taifoon.dev/v1/tenant/keys",
+      "body": {
+       "action": "update",
+       "prefix": "tfr_(masked)",
+       "scopes": null,
+       "cap_day_grid": null,
+       "cap_month_grid": null,
+       "origins": null,
+       "ips": null
+      }
+     },
+     "plan_fit": {
+      "fits": null,
+      "paid_usdc_30d": 0,
+      "basis": "what this key paid for metered use in the last 30 days (its own calls and, for a reseller, those of its child keys that are not revoked; exchange edges are left out: only the USDC balance pays them), against each plan: its price + the use past its allowance at the list price",
+      "why": "this key paid 0 USDC in 30 days; the smallest plan (Builder) is 99 USDC for 110 of use: the balance costs you less at this use",
+      "children_counted": 0
+     },
+     "contributor": {
+      "bound": false,
+      "why": "this key is not bound to a Grid owner wallet: bind it once with POST /v1/grid/review (owner + owner_signature)"
+     }
+    }
+   }
+  },
+  {
+   "name": "list-free-key",
+   "op": "POST list",
+   "source": "live",
+   "request": {
+    "method": "POST",
+    "path": "/v1/list",
+    "key": "free",
+    "body": {
+     "agent": "8453:1170141",
+     "markets": [
+      "erc8004"
+     ]
+    }
+   },
+   "response": {
+    "status": 403,
+    "body": {
+     "ok": false,
+     "code": "plan_required",
+     "error": "listing is part of a running plan; this key holds none",
+     "plans": "GET https://coord.taifoon.dev/v1/access/plan",
+     "standing": "GET https://coord.taifoon.dev/v1/access/key",
+     "message": "listing is part of a running plan; this key holds none",
+     "next_step": {
+      "action": "request_access",
+      "why": "the keyed writes (handshakes, jobs, collaborator keys) take a key the operator mints for a named integrator",
+      "http": {
+       "method": "GET",
+       "url": "https://www.taifoon.io/request-access"
+      },
+      "also": [
+       {
+        "action": "get_free_key",
+        "why": "get a free key in one call (no payment, nothing signed) and send it as X-API-Key: it has its own budget on demands, /gw/rpc, /gw/mcp and agent registration",
+        "http": {
+         "method": "POST",
+         "url": "https://coord.taifoon.dev/v1/register",
+         "body": {}
+        },
+        "mcp": {
+         "tool": "taifoon_register",
+         "arguments": {}
+        },
+        "cli": "npx @taifoon/cli login --free",
+        "docs": "https://coord.taifoon.dev/v1/quickstart"
+       },
+       {
+        "action": "use_instead",
+        "why": "post the work in plain words instead: the layer picks the seller, hires it, grades the reply by code and settles on the devnet (a free key or none)",
+        "http": {
+         "method": "POST",
+         "url": "https://coord.taifoon.dev/v1/demands",
+         "body": {
+          "need": "the keccak256 hash of \"hello world\""
+         }
+        },
+        "mcp": {
+         "tool": "taifoon_post_demand",
+         "arguments": {
+          "need": "the keccak256 hash of \"hello world\""
+         }
+        },
+        "cli": "taifoon demand post \"the keccak256 hash of \\\"hello world\\\"\"",
+        "docs": "https://coord.taifoon.dev/v1/quickstart"
+       },
+       {
+        "action": "list_yourself",
+        "why": "list your own agent as a seller in one call: send the URL of its card (A2A agent card, MCP server card or ERC-8004 registration); the layer probes it, names the classes it can serve and the auto-match loop can hire it",
+        "http": {
+         "method": "POST",
+         "url": "https://coord.taifoon.dev/v1/agents/register",
+         "body": {
+          "card_url": "https://your-agent.example/.well-known/agent-card.json"
+         }
+        },
+        "mcp": {
+         "tool": "taifoon_agents_register",
+         "arguments": {
+          "card_url": "https://your-agent.example/.well-known/agent-card.json"
+         }
+        },
+        "cli": "taifoon register agent <chain>:<id>",
+        "docs": "https://coord.taifoon.dev/SELLERS.md"
+       }
+      ]
+     },
+     "hint": "the keyed writes (handshakes, jobs, collaborator keys) take a key the operator mints for a named integrator"
+    }
+   }
+  },
+  {
+   "name": "subscribe-free-key",
+   "op": "POST access/subscribe",
+   "source": "live",
+   "request": {
+    "method": "POST",
+    "path": "/v1/access/subscribe",
+    "key": "free",
+    "body": {
+     "plan": "builder"
+    }
+   },
+   "response": {
+    "status": 402,
+    "body": {
+     "ok": false,
+     "code": "payment_required",
+     "schema": "taifoon.access.subscribe.v1",
+     "subscribed": false,
+     "error": "pay 99.00 USDC for the Builder plan (30 days, 110.00 USDC of use) and this key is credited at once: send this request again with an x402 payment header, or pay by transfer and claim it",
+     "offer": {
+      "kind": "plan",
+      "id": "builder-99",
+      "usdc": 99,
+      "units": "99000000",
+      "plan": {
+       "id": "builder-99",
+       "name": "Builder",
+       "kind": "metered",
+       "price": {
+        "usdc": "99.00",
+        "per": "30 days",
+        "paid": "up front, by one transfer in the dollar token of any pay chain"
+       },
+       "includes": {
+        "usdc": "110.00",
+        "grid": 11000,
+        "what": "metered use at the list prices: calls, proofs, decoded events, scans, writes, gateway requests, grades and their records",
+        "more_than_a_balance": "11% more use than the same dollars as a balance"
+       },
+       "rate": {
+        "per_family_per_minute": 1000
+       },
+       "days": 30,
+       "ends": "with the period; what is left of the allowance is not carried over, a balance is",
+       "renews": "never by itself: a renewal is one more payment and starts when the running period ends"
+      },
+      "what": "the Builder plan for 30 days on the key: 110 USDC of metered use at the list prices (inference, RPC, proofs, grades, records) and 1,000 calls a minute, for 99 USDC"
+     },
+     "gateway": {
+      "chain": 1284,
+      "url": "https://coord.taifoon.dev/gw/rpc/1284",
+      "archive": true,
+      "allowance": {
+       "per_day": 1000,
+       "used_today": 0,
+       "left_today": 1000,
+       "keyless_per_day": 100,
+       "resets": "00:00 UTC",
+       "past_it": "1 USDC on the key's balance buys 2,000,000 reads (0.50 USDC per 1M); 1,000 calls a day are free with the key"
+      }
+     },
+     "pay": {
+      "x402": {
+       "x402Version": 2,
+       "accepts": [
+        {
+         "scheme": "exact",
+         "network": "eip155:8453",
+         "amount": "99000000",
+         "maxAmountRequired": "99000000",
+         "asset": "0x1111111111111111111111111111111111111111",
+         "payTo": "0x1212121212121212121212121212121212121212",
+         "maxTimeoutSeconds": 300,
+         "resource": "https://coord.taifoon.dev/v1/access/subscribe?plan=builder-99",
+         "description": "Taifoon API key: the Builder plan for 30 days on the key: 110 USDC of metered use at the list prices (inference, RPC, proofs, grades, records) and 1,000 calls a minute, for 99 USDC. Credited to the key that sends this payment (X-API-Key).",
+         "mimeType": "application/json",
+         "extra": {
+          "name": "USD Coin",
+          "version": "2"
+         }
+        },
+        {
+         "scheme": "exact",
+         "network": "eip155:42161",
+         "amount": "99000000",
+         "maxAmountRequired": "99000000",
+         "asset": "0x1313131313131313131313131313131313131313",
+         "payTo": "0x1212121212121212121212121212121212121212",
+         "maxTimeoutSeconds": 300,
+         "resource": "https://coord.taifoon.dev/v1/access/subscribe?plan=builder-99",
+         "description": "Taifoon API key: the Builder plan for 30 days on the key: 110 USDC of metered use at the list prices (inference, RPC, proofs, grades, records) and 1,000 calls a minute, for 99 USDC. Credited to the key that sends this payment (X-API-Key).",
+         "mimeType": "application/json",
+         "extra": {
+          "name": "USD Coin",
+          "version": "2"
+         }
+        },
+        {
+         "scheme": "exact",
+         "network": "eip155:5042",
+         "amount": "99000000",
+         "maxAmountRequired": "99000000",
+         "asset": "0x1414141414141414141414141414141414141414",
+         "payTo": "0x1212121212121212121212121212121212121212",
+         "maxTimeoutSeconds": 300,
+         "resource": "https://coord.taifoon.dev/v1/access/subscribe?plan=builder-99",
+         "description": "Taifoon API key: the Builder plan for 30 days on the key: 110 USDC of metered use at the list prices (inference, RPC, proofs, grades, records) and 1,000 calls a minute, for 99 USDC. Credited to the key that sends this payment (X-API-Key).",
+         "mimeType": "application/json",
+         "extra": {
+          "name": "USDC",
+          "version": "2"
+         }
+        },
+        {
+         "scheme": "exact",
+         "network": "eip155:4663",
+         "amount": "99000000",
+         "maxAmountRequired": "99000000",
+         "asset": "0x1515151515151515151515151515151515151515",
+         "payTo": "0x1212121212121212121212121212121212121212",
+         "maxTimeoutSeconds": 300,
+         "resource": "https://coord.taifoon.dev/v1/access/subscribe?plan=builder-99",
+         "description": "Taifoon API key: the Builder plan for 30 days on the key: 110 USDC of metered use at the list prices (inference, RPC, proofs, grades, records) and 1,000 calls a minute, for 99 USDC. Credited to the key that sends this payment (X-API-Key).",
+         "mimeType": "application/json",
+         "extra": {
+          "name": "Global Dollar",
+          "version": "1"
+         }
+        },
+        {
+         "scheme": "exact",
+         "network": "eip155:143",
+         "amount": "99000000",
+         "maxAmountRequired": "99000000",
+         "asset": "0x1616161616161616161616161616161616161616",
+         "payTo": "0x1212121212121212121212121212121212121212",
+         "maxTimeoutSeconds": 300,
+         "resource": "https://coord.taifoon.dev/v1/access/subscribe?plan=builder-99",
+         "description": "Taifoon API key: the Builder plan for 30 days on the key: 110 USDC of metered use at the list prices (inference, RPC, proofs, grades, records) and 1,000 calls a minute, for 99 USDC. Credited to the key that sends this payment (X-API-Key).",
+         "mimeType": "application/json",
+         "extra": {
+          "name": "USDC",
+          "version": "2"
+         }
+        }
+       ],
+       "amount": {
+        "usdc": "99.00",
+        "units": "99000000"
+       },
+       "how": "POST https://coord.taifoon.dev/v1/access/subscribe?plan=builder-99 again with X-API-Key: <this key> and a PAYMENT-SIGNATURE (or X-PAYMENT) header carrying an exact payment on one network of accepts; the facilitator settles it and the key is credited in the same answer"
+      },
+      "transfer": {
+       "pay": {
+        "chainId": 8453,
+        "network": "Base",
+        "token": "0x1111111111111111111111111111111111111111",
+        "symbol": "USDC",
+        "amount": "99.000000",
+        "amount_units": "99000000",
+        "payee": "0x1212121212121212121212121212121212121212",
+        "confirmations": 3,
+        "explorer": "https://basescan.org",
+        "call": {
+         "to": "0x1111111111111111111111111111111111111111",
+         "data": "0xa9059cbb00000000000000000000000012121212121212121212121212121212121212120000000000000000000000000000000000000000000000000000000005e69ec0",
+         "value": "0x0"
+        }
+       },
+       "sign": {
+        "message": "Taifoon plan claim\nplan: builder-99\ncredit: 803d4f8fd4a01330\nchain: 8453\ntx: 0x<tx hash, lower-case>",
+        "how": "personal_sign (EIP-191) by the wallet that sent the transfer, with the transaction hash filled in",
+        "credit_to": "803d4f8fd4a01330"
+       },
+       "claim": {
+        "method": "POST",
+        "url": "https://coord.taifoon.dev/v1/access/plan",
+        "body": {
+         "plan": "builder-99",
+         "tx": "0x\u2026",
+         "signature": "0x\u2026",
+         "chainId": 8453
+        }
+       },
+       "steps": [
+        "send pay.call from one wallet (an EOA) on Base: a USDC transfer of exactly 99.000000 to the payee",
+        "sign sign.message with that wallet, the transaction hash filled in (personal_sign)",
+        "POST /v1/access/plan { plan: \"builder-99\", tx, signature, chainId: 8453 } with the same X-API-Key (a 404 means the transfer is not deep enough yet: send it again in a few seconds)",
+        "GET /v1/access/key shows the plan, what is left of its allowance and the days left"
+       ],
+       "other_chains": [
+        {
+         "chain_id": 42161,
+         "name": "Arbitrum One",
+         "pays_in": "USDC",
+         "quote": "GET https://coord.taifoon.dev/v1/access/quote?plan=builder-99&chainId=42161"
+        },
+        {
+         "chain_id": 5042,
+         "name": "Arc",
+         "pays_in": "USDC",
+         "quote": "GET https://coord.taifoon.dev/v1/access/quote?plan=builder-99&chainId=5042"
+        },
+        {
+         "chain_id": 143,
+         "name": "Monad",
+         "pays_in": "USDC",
+         "quote": "GET https://coord.taifoon.dev/v1/access/quote?plan=builder-99&chainId=143"
+        },
+        {
+         "chain_id": 4663,
+         "name": "Robinhood Chain",
+         "pays_in": "USDG",
+         "quote": "GET https://coord.taifoon.dev/v1/access/quote?plan=builder-99&chainId=4663"
+        }
+       ]
+      }
+     },
+     "links": [],
+     "service": "An independent service run by Taifoon, a coordination layer; not an endpoint of the Moonbeam Foundation.",
+     "x402Version": 2,
+     "accepts": [
+      {
+       "scheme": "exact",
+       "network": "eip155:8453",
+       "amount": "99000000",
+       "maxAmountRequired": "99000000",
+       "asset": "0x1111111111111111111111111111111111111111",
+       "payTo": "0x1212121212121212121212121212121212121212",
+       "maxTimeoutSeconds": 300,
+       "resource": "https://coord.taifoon.dev/v1/access/subscribe?plan=builder-99",
+       "description": "Taifoon API key: the Builder plan for 30 days on the key: 110 USDC of metered use at the list prices (inference, RPC, proofs, grades, records) and 1,000 calls a minute, for 99 USDC. Credited to the key that sends this payment (X-API-Key).",
+       "mimeType": "application/json",
+       "extra": {
+        "name": "USD Coin",
+        "version": "2"
+       }
+      },
+      {
+       "scheme": "exact",
+       "network": "eip155:42161",
+       "amount": "99000000",
+       "maxAmountRequired": "99000000",
+       "asset": "0x1313131313131313131313131313131313131313",
+       "payTo": "0x1212121212121212121212121212121212121212",
+       "maxTimeoutSeconds": 300,
+       "resource": "https://coord.taifoon.dev/v1/access/subscribe?plan=builder-99",
+       "description": "Taifoon API key: the Builder plan for 30 days on the key: 110 USDC of metered use at the list prices (inference, RPC, proofs, grades, records) and 1,000 calls a minute, for 99 USDC. Credited to the key that sends this payment (X-API-Key).",
+       "mimeType": "application/json",
+       "extra": {
+        "name": "USD Coin",
+        "version": "2"
+       }
+      },
+      {
+       "scheme": "exact",
+       "network": "eip155:5042",
+       "amount": "99000000",
+       "maxAmountRequired": "99000000",
+       "asset": "0x1414141414141414141414141414141414141414",
+       "payTo": "0x1212121212121212121212121212121212121212",
+       "maxTimeoutSeconds": 300,
+       "resource": "https://coord.taifoon.dev/v1/access/subscribe?plan=builder-99",
+       "description": "Taifoon API key: the Builder plan for 30 days on the key: 110 USDC of metered use at the list prices (inference, RPC, proofs, grades, records) and 1,000 calls a minute, for 99 USDC. Credited to the key that sends this payment (X-API-Key).",
+       "mimeType": "application/json",
+       "extra": {
+        "name": "USDC",
+        "version": "2"
+       }
+      },
+      {
+       "scheme": "exact",
+       "network": "eip155:4663",
+       "amount": "99000000",
+       "maxAmountRequired": "99000000",
+       "asset": "0x1515151515151515151515151515151515151515",
+       "payTo": "0x1212121212121212121212121212121212121212",
+       "maxTimeoutSeconds": 300,
+       "resource": "https://coord.taifoon.dev/v1/access/subscribe?plan=builder-99",
+       "description": "Taifoon API key: the Builder plan for 30 days on the key: 110 USDC of metered use at the list prices (inference, RPC, proofs, grades, records) and 1,000 calls a minute, for 99 USDC. Credited to the key that sends this payment (X-API-Key).",
+       "mimeType": "application/json",
+       "extra": {
+        "name": "Global Dollar",
+        "version": "1"
+       }
+      },
+      {
+       "scheme": "exact",
+       "network": "eip155:143",
+       "amount": "99000000",
+       "maxAmountRequired": "99000000",
+       "asset": "0x1616161616161616161616161616161616161616",
+       "payTo": "0x1212121212121212121212121212121212121212",
+       "maxTimeoutSeconds": 300,
+       "resource": "https://coord.taifoon.dev/v1/access/subscribe?plan=builder-99",
+       "description": "Taifoon API key: the Builder plan for 30 days on the key: 110 USDC of metered use at the list prices (inference, RPC, proofs, grades, records) and 1,000 calls a minute, for 99 USDC. Credited to the key that sends this payment (X-API-Key).",
+       "mimeType": "application/json",
+       "extra": {
+        "name": "USDC",
+        "version": "2"
+       }
+      }
+     ],
+     "message": "pay 99.00 USDC for the Builder plan (30 days, 110.00 USDC of use) and this key is credited at once: send this request again with an x402 payment header, or pay by transfer and claim it",
+     "next_step": {
+      "action": "fix_request",
+      "why": "this call is paid: pay exactly the quoted amount (an x402 PAYMENT-SIGNATURE from the wallet that signs, or a key whose balance covers it), then send this again",
+      "http": {
+       "method": "GET",
+       "url": "https://coord.taifoon.dev/v1/openapi.json"
+      },
+      "docs": "https://www.taifoon.io/docs/coordination-api",
+      "also": [
+       {
+        "action": "list_yourself",
+        "why": "list your own agent as a seller in one call: send the URL of its card (A2A agent card, MCP server card or ERC-8004 registration); the layer probes it, names the classes it can serve and the auto-match loop can hire it",
+        "http": {
+         "method": "POST",
+         "url": "https://coord.taifoon.dev/v1/agents/register",
+         "body": {
+          "card_url": "https://your-agent.example/.well-known/agent-card.json"
+         }
+        },
+        "mcp": {
+         "tool": "taifoon_agents_register",
+         "arguments": {
+          "card_url": "https://your-agent.example/.well-known/agent-card.json"
+         }
+        },
+        "cli": "taifoon register agent <chain>:<id>",
+        "docs": "https://coord.taifoon.dev/SELLERS.md"
+       }
+      ],
+      "evaluator": "/v1/judge/evaluator"
+     },
+     "hint": "this call is paid: pay exactly the quoted amount (an x402 PAYMENT-SIGNATURE from the wallet that signs, or a key whose balance covers it), then send this again"
+    }
+   }
+  },
+  {
+   "name": "key-plan",
+   "op": "GET access/key",
+   "source": "live",
+   "request": {
+    "method": "GET",
+    "path": "/v1/access/key",
+    "key": "plan"
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "ok": true,
+     "schema": "taifoon.access.key.v1",
+     "key": {
+      "prefix": "tfr_(masked)",
+      "env": "live",
+      "label": null,
+      "kind": "free key",
+      "created_at": "2026-11-11T15:37:46.169Z",
+      "revoked": false
+     },
+     "tier": "plan",
+     "permissions": {
+      "armed": true,
+      "region": null,
+      "scopes": [
+       "rpc",
+       "proofs",
+       "events",
+       "coordination-read",
+       "coordination-write",
+       "grades"
+      ],
+      "all_scopes": true,
+      "origins": [],
+      "ips": [],
+      "chains": [],
+      "all_chains": true,
+      "per_minute": null,
+      "manage": true,
+      "webhooks": false,
+      "binds": null,
+      "rights": {
+       "inference": true
+      }
+     },
+     "budgets": {
+      "cap_day_usdc": null,
+      "cap_month_usdc": null,
+      "cap_day_grid": null,
+      "cap_month_grid": null,
+      "metered_today_grid": 0,
+      "metered_month_grid": 0,
+      "counted": "at the list price, free calls included, per UTC day and month"
+     },
+     "balance": {
+      "grid": 0,
+      "usdc": "0.000000",
+      "credited_grid": 0,
+      "credited_usdc": "0.000000",
+      "spent_grid": 0,
+      "spent_usdc": "0.000000"
+     },
+     "plan": {
+      "active": true,
+      "plan": "team-199",
+      "name": "Team",
+      "started": "2026-11-11T15:37:45.578Z",
+      "ends": "2026-12-11T15:37:45.578Z",
+      "days_left": 10,
+      "allowance": {
+       "usdc": "240.000000",
+       "used_usdc": "0.000000",
+       "left_usdc": "240.000000",
+       "left_grid": 24000
+      },
+      "rate": {
+       "per_family_per_minute": 3000
+      },
+      "paid": {
+       "chain_id": null,
+       "tx": null,
+       "explorer": null,
+       "by": "comp",
+       "basis": "comp",
+       "paid": false
+      },
+      "renews": "never by itself: this plan ends on the date above unless one more payment is made",
+      "renew": {
+       "offered": false,
+       "quote": "GET https://coord.taifoon.dev/v1/access/quote?plan=team-199&chainId=8453",
+       "one_call": {
+        "call": "POST https://coord.taifoon.dev/v1/access/subscribe?plan=team-199",
+        "with": "X-API-Key: this key, then the x402 payment its 402 asks for"
+       },
+       "starts": "at once: a payment never waits for a comped period"
+      }
+     },
+     "low_balance": null,
+     "limits": {
+      "per_family_per_minute": 3000,
+      "gateway": {
+       "free_per_day": 1000,
+       "used_today": 0,
+       "past_it": "0.00005 GRID a request from the balance"
+      }
+     },
+     "top_up": {
+      "why": "top up the key: one x402 call (POST /v1/access/subscribe with X-API-Key { \"usdc\": 1 }, pay its 402, send it again) credits its balance; or one transfer of the dollar token of a pay chain (Base, Arbitrum One, Arc, Monad, Robinhood Chain) quoted below (100 GRID per 1 dollar); calls past the free rate, grades and records are then paid from it. A monthly plan gives more use for the same dollars",
+      "one_call": {
+       "method": "POST",
+       "url": "https://coord.taifoon.dev/v1/access/subscribe",
+       "header": "X-API-Key",
+       "body": {
+        "usdc": 1
+       },
+       "price": {
+        "usdc": "1.00"
+       }
+      },
+      "quote": {
+       "method": "GET",
+       "url": "https://coord.taifoon.dev/v1/access/quote?usdc=1"
+      },
+      "then": {
+       "method": "POST",
+       "url": "https://coord.taifoon.dev/v1/access/topup",
+       "body": {
+        "tx": "0x\u2026",
+        "signature": "0x\u2026",
+        "chainId": 8453
+       }
+      },
+      "plans": {
+       "method": "GET",
+       "url": "https://coord.taifoon.dev/v1/access/plan"
+      },
+      "for_a_person": "https://www.taifoon.io/plans?topup=1",
+      "standing": {
+       "method": "GET",
+       "url": "https://coord.taifoon.dev/v1/access/key"
+      }
+     },
+     "change": {
+      "method": "POST",
+      "url": "https://coord.taifoon.dev/v1/tenant/keys",
+      "body": {
+       "action": "update",
+       "prefix": "tfr_(masked)",
+       "scopes": null,
+       "cap_day_grid": null,
+       "cap_month_grid": null,
+       "origins": null,
+       "ips": null
+      }
+     },
+     "plan_fit": {
+      "fits": null,
+      "paid_usdc_30d": 0,
+      "basis": "what this key paid for metered use in the last 30 days (its own calls and, for a reseller, those of its child keys that are not revoked; exchange edges are left out: only the USDC balance pays them), against each plan: its price + the use past its allowance at the list price",
+      "why": "this key paid 0 USDC in 30 days; the smallest plan (Builder) is 99 USDC for 110 of use: the balance costs you less at this use",
+      "children_counted": 0
+     },
+     "contributor": {
+      "bound": false,
+      "why": "this key is not bound to a Grid owner wallet: bind it once with POST /v1/grid/review (owner + owner_signature)"
+     }
+    }
+   }
+  },
+  {
+   "name": "list-plan-key",
+   "op": "POST list",
+   "source": "live",
+   "request": {
+    "method": "POST",
+    "path": "/v1/list",
+    "key": "plan",
+    "body": {
+     "agent": "8453:1170141",
+     "markets": [
+      "erc8004"
+     ]
+    }
+   },
+   "response": {
+    "status": 404,
+    "body": {
+     "ok": false,
+     "code": "agent_unread",
+     "error": "no ERC-8004 registration file of 8453:1170141 was read (its tokenURI on Base is not an inline data: card, or Base did not answer; retry)",
+     "message": "no ERC-8004 registration file of 8453:1170141 was read (its tokenURI on Base is not an inline data: card, or Base did not answer; retry)",
+     "next_step": {
+      "action": "read",
+      "why": "nothing by that id; the landing lists every operation",
+      "http": {
+       "method": "GET",
+       "url": "https://coord.taifoon.dev/v1"
+      },
+      "also": [
+       {
+        "action": "list_yourself",
+        "why": "list your own agent as a seller in one call: send the URL of its card (A2A agent card, MCP server card or ERC-8004 registration); the layer probes it, names the classes it can serve and the auto-match loop can hire it",
+        "http": {
+         "method": "POST",
+         "url": "https://coord.taifoon.dev/v1/agents/register",
+         "body": {
+          "card_url": "https://your-agent.example/.well-known/agent-card.json"
+         }
+        },
+        "mcp": {
+         "tool": "taifoon_agents_register",
+         "arguments": {
+          "card_url": "https://your-agent.example/.well-known/agent-card.json"
+         }
+        },
+        "cli": "taifoon register agent <chain>:<id>",
+        "docs": "https://coord.taifoon.dev/SELLERS.md"
+       }
+      ]
+     },
+     "hint": "nothing by that id; the landing lists every operation"
+    }
+   }
+  }
+ ]
+}
