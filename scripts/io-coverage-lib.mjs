@@ -6,7 +6,11 @@ import { isRunFile, isRungFile } from './paths-lib.mjs';
 import { join, relative } from 'node:path';
 
 export const GAP_REASONS = Object.freeze(['needs_key', 'needs_payment', 'needs_owner_arm', 'no_devnet_twin', 'not_in_coord', 'no_sdk_call']);
-export const SOURCES = Object.freeze(['live', 'devnet-ledger', 'contract']);
+export const SOURCES = Object.freeze(['live', 'devnet-ledger', 'contract', 'mainnet']);
+/** the coord stage ack each stage of a recorded mainnet settlement rests on: the role text of the transaction coord names it by */
+export const MAINNET_STAGE_ROLE = Object.freeze({ settled: /^(ending|x402 payment|completed)/i, paid: /^(doer payout|x402 payment)/i });
+/** the transaction a stage of a settlement's txs rests on, or null */
+export const stageTxOf = (stage, txs) => (MAINNET_STAGE_ROLE[stage] ? (txs ?? []).find((x) => MAINNET_STAGE_ROLE[stage].test(String(x.role ?? '')))?.hash ?? null : null);
 export const OPS_CUE = 'lang/cue/api-operations.cue';
 export const BODIES_CUE = 'lang/cue/api-bodies.cue';
 export const LISTING_CUE = 'lang/cue/agent-listing.cue';
@@ -15,7 +19,7 @@ export const LISTING_CUE = 'lang/cue/agent-listing.cue';
 
 /** Read coord's catalogue at a checkout (or an extracted tree with --sha). */
 export function loadCoord(path, o = {}) {
-  const need = ['lang/gen/api-contract.json', 'lang/gen/api-bodies.json', OPS_CUE, BODIES_CUE, LISTING_CUE, 'lang/gen/sign.json'];
+  const need = ['lang/gen/api-contract.json', 'lang/gen/api-bodies.json', OPS_CUE, BODIES_CUE, LISTING_CUE, 'lang/gen/sign.json', 'lang/gen/chain-kinds.json'];
   for (const f of need) if (!existsSync(join(path, f))) throw new Error(`coord at ${path} has no ${f}`);
   let sha = o.sha ?? null;
   if (!sha) try { sha = execFileSync('git', ['-C', path, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(); } catch { sha = null; }
@@ -26,9 +30,11 @@ export function loadCoord(path, o = {}) {
   const bodiesCue = readFileSync(join(path, BODIES_CUE), 'utf8').split('\n');
   const listingCue = readFileSync(join(path, LISTING_CUE), 'utf8').split('\n');
   const sign = JSON.parse(readFileSync(join(path, 'lang/gen/sign.json'), 'utf8'));
+  // lang/cue/chains.cue says which chain is a devnet: every other chain is a mainnet
+  const chainKinds = JSON.parse(readFileSync(join(path, 'lang/gen/chain-kinds.json'), 'utf8')).chains;
   const ops = new Map();
   for (const r of contract.rows) ops.set(`${r.method} ${r.name}`, r);
-  return { path, sha, ops, bodies, cue, bodiesCue, listingCue, sign };
+  return { path, sha, ops, bodies, cue, bodiesCue, listingCue, sign, chainKinds };
 }
 
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -156,7 +162,7 @@ export function shapeIssues(c, fx) {
     }
   }
   const res = fx.response?.body;
-  const strict = fx.source !== 'live';
+  const strict = fx.source !== 'live' && fx.source !== 'mainnet';
   if (res && typeof res === 'object' && !Array.isArray(res)) {
     const paths = [...new Set(flat(res))];
     if (d.response.typed) {
@@ -197,7 +203,7 @@ export function expandRows(map, extra = []) {
   const out = [];
   const arr = (v, all) => (v === undefined ? all : Array.isArray(v) ? v : typeof v === 'string' && map.groups[v] ? map.groups[v] : [v]);
   for (const r of map.rows) for (const market of arr(r.markets, map.markets)) for (const stage of arr(r.stage, map.stages)) for (const dir of arr(r.dir, map.dirs)) {
-    const row = { market, stage, dir, op: r.op ?? null, ...(r.call ? { call: r.call, source: r.source } : {}), ...(r.flow ? { flow: r.flow } : {}), ...(r.variant ? { variant: r.variant } : {}),
+    const row = { market, stage, dir, op: r.op ?? null, ...(r.call ? { call: r.call, source: r.source } : {}), ...(r.flow ? { flow: r.flow } : {}), ...(r.args ? { args: r.args } : {}), ...(r.variant ? { variant: r.variant } : {}),
       ...(r.gap ? { gap: r.gap } : {}), ...(r.sdk ? { sdk: r.sdk } : {}), ...(r.accept ? { accept: r.accept } : {}), why: r.why ?? r.gap?.why ?? null };
     if (r.call) row.fixture = fixturePath(row);
     out.push(row);
@@ -253,10 +259,12 @@ export function buildCoverage(c, map, fixtures, o = {}) {
     if (!fx) { issues.push(`missing fixture: ${r.fixture} (${r.call}, ${r.source})`); return { ...cell, call: r.call, fixture: null, source: r.source }; }
     if (fx.source !== r.source) issues.push(`${r.fixture}: source ${fx.source}, the map says ${r.source}`);
     const shape = shapeIssues(c, fx);
+    const mainnet = fx.source === 'mainnet' ? mainnetIssues(c, fx, r, fixtures) : [];
+    for (const m of mainnet) issues.push(`mainnet: ${r.fixture}: ${m}`);
     const accepted = new Set(r.accept ?? []);
     const drift = shape.filter((s) => accepted.has(s));
     for (const s of shape.filter((x) => !accepted.has(x))) issues.push(`shape: ${r.fixture}: ${s} (coord ${c.sha.slice(0, 9)})`);
-    return { ...cell, call: r.call, fixture: r.fixture, source: fx.source, read_at: fx.read_at, ...(drift.length ? { drift } : {}) };
+    return { ...cell, ...(fx.source === 'mainnet' ? { chain: fx.chain ?? null, stage_tx: fx.stage_tx ?? null } : {}), call: r.call, fixture: r.fixture, source: fx.source, read_at: fx.read_at, ...(drift.length ? { drift } : {}) };
   });
   for (const p of fixtures.keys()) if (!rows.some((r) => r.fixture === p)) issues.push(`orphan fixture: ${p} (no row of the map names it)`);
   return {
@@ -270,6 +278,34 @@ export function buildCoverage(c, map, fixtures, o = {}) {
     declared,
     issues,
   };
+}
+
+/** A mainnet fixture: a chain coord's chains.cue does not call a devnet and the stage's transaction. A settlement names it among its own and a public read found every one of its transactions mined; a proof is of that same transaction. */
+export function mainnetIssues(c, fx, row, fixtures) {
+  const out = [];
+  const kind = c.chainKinds?.[`eip155:${fx.chain}`];
+  if (c.chainKinds) { if (!kind) out.push(`chain:${fx.chain} is not a chain of coord's chains.cue`); else if (kind.devnet !== false) out.push(`chain:${fx.chain} is a devnet`); }
+  if (/^GET settle\//.test(row.op)) {
+    const txs = fx.response?.body?.txs ?? [];
+    const want = stageTxOf(row.stage, txs);
+    if (!want) out.push(`stage:${row.stage} names no transaction of the settlement`);
+    else if (fx.stage_tx !== want) out.push(`stage_tx:${fx.stage_tx} is not the ${row.stage} transaction ${want}`);
+    const seen = new Map((fx.verified ?? []).map((v) => [String(v.hash).toLowerCase(), v]));
+    for (const x of txs) {
+      const v = seen.get(String(x.hash).toLowerCase());
+      if (!v) out.push(`verified:${x.hash} has no public read`);
+      else if (v.status !== 'success') out.push(`verified:${x.hash} is ${v.status}`);
+    }
+    if (fx.request?.path !== `/v1/settle/${fx.response?.body?.id}`) out.push('request:not the settlement it answers');
+  } else {
+    const mine = [...fixtures.values()].find((f) => f.source === 'mainnet' && f.market === row.market && f.stage === row.stage && /^GET settle\//.test(f.op));
+    if (!mine) out.push(`no mainnet settlement of ${row.market} at ${row.stage} for this proof to be of`);
+    else if (mine.stage_tx !== fx.stage_tx || mine.chain !== fx.chain) out.push(`proof:not of the ${row.stage} transaction of the settlement`);
+    const b = fx.response?.body ?? {};
+    if (String(b.tx).toLowerCase() !== String(fx.stage_tx).toLowerCase() || b.chain_id !== fx.chain) out.push('proof:answers another transaction');
+    if (b.proven !== true) out.push('proof:not proven');
+  }
+  return out;
 }
 
 export function summaryOf(map, cells, extra = []) {
@@ -299,15 +335,15 @@ export function renderDoc(cov) {
   const L = [];
   L.push('# Coord I/O coverage', '');
   L.push('Generated by `scripts/io-coverage.mjs` from coord at `' + cov.coord.sha + '`. Do not edit: `npm run io:check -- --coord <path>` regenerates it.', '');
-  L.push('Every kept market, every stage (listed, bought, delivered, settled, paid) and both directions (read, write). Each row is one coord operation with a recorded fixture that the replay test (`test/io/replay.test.ts`) feeds through the SDK, or a named gap. Chain reads and writes are on the devnet, chain 36927.', '');
-  L.push('Sources: **live** (a public read, recorded), **devnet-ledger** (built from the devnet economy ledger), **contract** (built from coord\'s declared request and answer fields only).', '');
+  L.push('Every kept market, every stage (listed, bought, delivered, settled, paid) and both directions (read, write). Each row is one coord operation with a recorded fixture that the replay test (`test/io/replay.test.ts`) feeds through the SDK, or a named gap. Chain reads and writes are on the devnet, chain 36927, except a mainnet row, which names its own chain.', '');
+  L.push('Sources: **live** (a public read, recorded), **devnet-ledger** (built from the devnet economy ledger), **contract** (built from coord\'s declared request and answer fields only), **mainnet** (a settlement of a sale on a mainnet chain, read as served, with a public read that found every one of its transactions mined; the chain is the cell\'s chain).', '');
   L.push('## Per market', '');
-  L.push('| Market | Cells | With a fixture | Rows | live | devnet-ledger | contract | Gaps |');
-  L.push('|---|---|---|---|---|---|---|---|');
+  L.push('| Market | Cells | With a fixture | Rows | live | devnet-ledger | contract | mainnet | Gaps |');
+  L.push('|---|---|---|---|---|---|---|---|---|');
   for (const m of cov.markets) {
     const s = cov.summary[m];
     const gaps = GAP_REASONS.filter((g) => s.gaps[g]).map((g) => `${SHORT[g]} ${s.gaps[g]}`).join(', ') || 'none';
-    L.push(`| ${NAMES[m] ?? m} | ${s.cells} | ${s.cells_with_fixture} | ${s.rows} | ${s.fixtures.live} | ${s.fixtures['devnet-ledger']} | ${s.fixtures.contract} | ${gaps} |`);
+    L.push(`| ${NAMES[m] ?? m} | ${s.cells} | ${s.cells_with_fixture} | ${s.rows} | ${s.fixtures.live} | ${s.fixtures['devnet-ledger']} | ${s.fixtures.contract} | ${s.fixtures.mainnet} | ${gaps} |`);
   }
   const g = gapCount(cov);
   L.push('', `Gaps in all: ${g.total} (${GAP_REASONS.map((r) => `${r} ${g.by[r]}`).join(', ')}). The count may only go down (\`test/io/gaps.baseline.json\`).`, '');

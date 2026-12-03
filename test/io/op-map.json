@@ -66,6 +66,12 @@
     { "op": null, "markets": ["olas-base"], "stage": "delivered", "dir": "write", "gap": { "reason": "not_in_coord", "why": "the mech worker delivers on chain itself (sign purpose olas.mech); coord exposes no HTTP write for a delivery" } },
 
     { "op": "GET settle/:id", "markets": "sale", "stage": "settled", "dir": "read", "call": "streamSettle", "source": "live", "why": "the sale run's settled stage: the ending transaction of the devnet job" },
+    { "op": "GET settle/:id", "markets": ["mcp"], "stage": ["settled", "paid"], "dir": "read", "call": "mainnetSettlement", "source": "mainnet", "variant": "mainnet", "args": { "id": "0xc4d4e7f3068e240b7a17a172bf2e77e623163e10032d2ae1f2598dfeea5eea12" }, "why": "an mcp.digest sale on Base: the job's ending transaction settles it and the doer payout transaction pays the seller" },
+    { "op": "GET settle/:id", "markets": ["x402-base"], "stage": ["settled", "paid"], "dir": "read", "call": "mainnetSettlement", "source": "mainnet", "variant": "mainnet", "args": { "id": "0x327966b56ae68f35f1573310de5f41ae5b2a55fa9167d9b3a828584e3399e8fe" }, "why": "an x402 payment on Base to an outside seller: the EIP-3009 transfer settles the sale and is the seller's pay" },
+    { "op": "GET settle/:id", "markets": ["a2a"], "stage": ["settled", "paid"], "dir": "read", "call": "mainnetSettlement", "source": "mainnet", "variant": "mainnet", "args": { "id": "0xa4cf2aa04fdff4f3cc7566f0512a60201b443382636e0d875bc500a4374960f2" }, "why": "an A2A x402 sale settled on Monad: the transfer sent by the seller's facilitator settles the sale and is the seller's pay" },
+    { "op": "GET settle/:id", "markets": ["erc8183-base"], "stage": "settled", "dir": "read", "call": "mainnetSettlement", "source": "mainnet", "variant": "mainnet", "args": { "id": "0xf3432a9ce9f3993247439605798f8a36c6d5b595da8038dad65e8e93cdf0a0fe" }, "why": "an ERC-8183 job on Base: the hook's Completed transaction settles it; coord records no payout transaction apart from it, so paid stays a gap" },
+    { "op": "GET proof/tx/:chain/:tx", "markets": ["mcp", "x402-base", "a2a"], "stage": ["settled", "paid"], "dir": "read", "call": "mainnetProof", "source": "mainnet", "variant": "mainnet", "why": "the proof of the transaction the mainnet settlement of the market rests on, read keyless: the block, the super root and the checks that the transaction succeeded" },
+    { "op": "GET proof/tx/:chain/:tx", "markets": ["erc8183-base"], "stage": "settled", "dir": "read", "call": "mainnetProof", "source": "mainnet", "variant": "mainnet", "why": "the proof of the hook's Completed transaction on Base, read keyless" },
     { "op": "GET chain/:chain/tx/:hash", "markets": "sale", "stage": "settled", "dir": "read", "call": "chainTx", "source": "devnet-ledger", "why": "the ending transaction's Settled event on 36927 (live route 402; built from the devnet ledger)" },
     { "op": "GET proof/tx/:chain/:tx", "markets": "sale", "stage": "settled", "dir": "read", "call": "readProof", "source": "live", "why": "the ending transaction's proof on 36927 (super root, checks, blob), read with the recorder key; coordStream reads it before any event" },
     { "op": "GET sign/status", "markets": "sale", "stage": "settled", "dir": "read", "call": "signRegister", "source": "live", "why": "the signer's register: whether devnet.evaluate / devnet.keeper can sign the ending" },
@@ -81,7 +87,7 @@
 
     { "op": "GET settle/:id", "markets": "sale", "stage": "paid", "dir": "read", "call": "streamSettle", "source": "live", "why": "the payout: a recorded transaction of the sale that is none of the run's own steps (the devnet job records none: paid stays off)" },
     { "op": "GET pipe/claimable", "markets": "sale", "stage": "paid", "dir": "read", "call": "claimablePayouts", "source": "live", "why": "the public settle queue: signed payout envelopes any settler may submit" },
-    { "op": "GET proof/tx/:chain/:tx", "markets": "sale", "stage": "paid", "dir": "read", "gap": { "reason": "needs_payment", "why": "the payout transfer's proof: GET /v1/proof/tx answered 402 past the keyless free rate" } },
+    { "op": "GET proof/tx/:chain/:tx", "markets": ["near-agent-market", "erc8183-base", "olas-base"], "stage": "paid", "dir": "read", "gap": { "reason": "needs_payment", "why": "the payout transfer's proof: GET /v1/proof/tx answered 402 past the keyless free rate" } },
     { "op": "GET sign/status", "markets": "sale", "stage": "paid", "dir": "read", "call": "signerStatus", "source": "live", "why": "the payout purposes and their modes (devnet.payout, payout.seller)" },
 
     { "op": "POST pipe/send", "markets": "sale", "stage": "paid", "dir": "write", "gap": { "reason": "needs_owner_arm", "why": "the payout's sign request (devnet.payout): shadow in sign.json, absent from the served register, and the seller-payout case is not built (no devnet vault)" } },
@@ -125,6 +131,17 @@
     { "op": "POST agent-listings/:id/payee", "why": "a listing's payout address setting (keyed), read by the publish gate, no stage of its own" },
     { "op": "GET cloud", "why": "the hosting product's region table; 'near' in its keywords is a region, not the NEAR market" },
     { "op": "GET listings/:id/footprint", "why": "where one listing is visible across the markets; no SDK reader yet, so no cell until one reads it" },
-    { "op": "POST deals/:id/bid", "why": "a bid on a deal of the deal engine, which is a sale of the operator's own, not a stage of a market's path" }
+    { "op": "POST deals/:id/bid", "why": "a bid on a deal of the deal engine, which is a sale of the operator's own, not a stage of a market's path" },
+    { "op": "POST mandate/pay", "why": "a keyed purchase inside a buyer's mandate, an operator spend door; no stage of a market's sale path" },
+    { "op": "POST list/:id/near-claim", "why": "the NEAR market's claim of a listing by its owner (keyed); no SDK reader yet, so no cell until one reads it" },
+    { "op": "GET performance", "why": "the layer's own performance table; 'x402' in its keywords is a metric name, not a stage of the market" },
+    { "op": "GET x402/starknet/account/:address", "why": "the Starknet rail of x402 (a chain of its own, not Base): no SDK call places it on a stage yet" },
+    { "op": "GET x402/starknet/terms/:class", "why": "the Starknet rail of x402 (a chain of its own, not Base): no SDK call places it on a stage yet" },
+    { "op": "GET x402/starknet/outside-execution", "why": "the Starknet rail of x402 (a chain of its own, not Base): no SDK call places it on a stage yet" },
+    { "op": "POST x402/starknet/verify", "why": "the Starknet rail of x402 (a chain of its own, not Base): no SDK call places it on a stage yet" },
+    { "op": "GET x402/starknet/settlement/:tx", "why": "the Starknet rail of x402 (a chain of its own, not Base): no SDK call places it on a stage yet" },
+    { "op": "GET x402/starknet/facilitator/supported", "why": "the Starknet rail of x402 (a chain of its own, not Base): no SDK call places it on a stage yet" },
+    { "op": "POST x402/starknet/facilitator/verify", "why": "the Starknet rail of x402 (a chain of its own, not Base): no SDK call places it on a stage yet" },
+    { "op": "POST x402/starknet/facilitator/settle", "why": "the Starknet rail of x402 (a chain of its own, not Base): no SDK call places it on a stage yet" }
   ]
 }

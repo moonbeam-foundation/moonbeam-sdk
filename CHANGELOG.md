@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.13.10 (2026-12-03)
+
+- **Mainnet settlements are recorded fixtures.** The I/O coverage matrix gains a fourth source beside live, devnet-ledger and contract:
+  `mainnet`. A mainnet fixture is the settlement of a sale on a mainnet chain, read as served (`GET /settle/:id`), kept with the
+  transaction its stage rests on and a public read that found every transaction of the sale mined (`success`, final). The chain is
+  the one coord's chain list does not call a devnet. MCP Registry (settled and paid, Base), x402 (settled and paid, Base), A2A
+  Registry (settled and paid, Monad) and Virtuals ACP (settled, Base) each carry one, and the proof of the stage transaction
+  (`GET /proof/tx/:chain/:tx`) beside it. Wallet addresses are cut from every one. The paid proof read of three markets was a
+  `needs_payment` gap: it is a fixture now (gaps 28 to 25).
+- **`settlement(t, id)`** reads one recorded settlement (`GET /settle/:id`): its chain, source and each transaction with its role.
+  Public, read only.
+
 ## 0.13.9 (2026-12-01)
 
 - **The list markets carry BitAgent and Olas Mech.** The venue snapshot is read again from coord's venue rows

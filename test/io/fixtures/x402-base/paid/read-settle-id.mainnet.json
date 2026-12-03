@@ -1,0 +1,76 @@
+{
+ "op": "GET settle/:id",
+ "market": "x402-base",
+ "stage": "paid",
+ "dir": "read",
+ "sdk": "market.settlement",
+ "source": "mainnet",
+ "request": {
+  "method": "GET",
+  "path": "/v1/settle/0x327966b56ae68f35f1573310de5f41ae5b2a55fa9167d9b3a828584e3399e8fe",
+  "query": {}
+ },
+ "response": {
+  "status": 200,
+  "body": {
+   "ok": true,
+   "id": "0x327966b56ae68f35f1573310de5f41ae5b2a55fa9167d9b3a828584e3399e8fe",
+   "source": "x402",
+   "kind": "x402-payment",
+   "chainId": 8453,
+   "jobId": "0x327966b56ae68f35f1573310de5f41ae5b2a55fa9167d9b3a828584e3399e8fe",
+   "price": "8500",
+   "token": "0x…",
+   "tenant": null,
+   "verdict": null,
+   "decision_id": null,
+   "jev_decision_id": null,
+   "operator_decision_id": null,
+   "decided_by": null,
+   "at": 1796258766,
+   "transition": null,
+   "txs": [
+    {
+     "role": "x402 payment (EIP-3009 authorization used by our payer on Base; no handshake names it)",
+     "hash": "0x327966b56ae68f35f1573310de5f41ae5b2a55fa9167d9b3a828584e3399e8fe",
+     "link": "https://basescan.org/tx/0x327966b56ae68f35f1573310de5f41ae5b2a55fa9167d9b3a828584e3399e8fe"
+    }
+   ],
+   "seller_whose": "outside",
+   "paid_on": "eip155:8453",
+   "ended_at": 1796258766,
+   "decided_by_now": {
+    "recorded": null,
+    "now": null,
+    "corrected": false
+   },
+   "corrections": []
+  }
+ },
+ "coord_sha": "1f9630bd68b515a7e1b0c7b6cb6c99da9f01c8e9",
+ "read_at": "2026-12-03T13:06:17.624Z",
+ "args": {
+  "id": "0x327966b56ae68f35f1573310de5f41ae5b2a55fa9167d9b3a828584e3399e8fe"
+ },
+ "chain": 8453,
+ "stage_tx": "0x327966b56ae68f35f1573310de5f41ae5b2a55fa9167d9b3a828584e3399e8fe",
+ "verified": [
+  {
+   "hash": "0x327966b56ae68f35f1573310de5f41ae5b2a55fa9167d9b3a828584e3399e8fe",
+   "role": "x402 payment (EIP-3009 authorization used by our payer on Base; no handshake names it)",
+   "block": 65341956,
+   "block_time": 1796258766,
+   "status": "success",
+   "final": true
+  }
+ ],
+ "notes": {
+  "dropped": [
+   "buyer (a wallet address)",
+   "seller (a wallet address)"
+  ],
+  "trimmed": [
+   "get_key (the free-key offer every keyless answer carries)"
+  ]
+ }
+}

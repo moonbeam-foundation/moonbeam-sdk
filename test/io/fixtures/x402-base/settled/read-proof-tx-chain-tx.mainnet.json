@@ -1,0 +1,146 @@
+{
+ "op": "GET proof/tx/:chain/:tx",
+ "market": "x402-base",
+ "stage": "settled",
+ "dir": "read",
+ "sdk": "proof.readProof",
+ "source": "mainnet",
+ "request": {
+  "method": "GET",
+  "path": "/v1/proof/tx/8453/0x327966b56ae68f35f1573310de5f41ae5b2a55fa9167d9b3a828584e3399e8fe",
+  "query": {}
+ },
+ "response": {
+  "status": 200,
+  "body": {
+   "ok": true,
+   "chain_id": 8453,
+   "tx": "0x327966b56ae68f35f1573310de5f41ae5b2a55fa9167d9b3a828584e3399e8fe",
+   "block_number": 65341956,
+   "block_hash": "0xd28924e366fce58878ed174e79872e20c56cfc1d59aad6535823c1a7b3981f01",
+   "is_finalized": true,
+   "proven": true,
+   "proof_state": "proven",
+   "super_root_hash": "cd3a7d3e02638b26154f879dd094faa6ee853f328e478b438a418f1a63c6bada",
+   "batch_id": 1796303250,
+   "finality_block": 65559572,
+   "finalized_block_hash": "0x83aea90de6b3a4e8a4bb31e27b56979d13a23055b55f14dccdfefd8a63b12585",
+   "verifiable_block": 65559572,
+   "checks": {
+    "receipt_found": true,
+    "tx_succeeded": true,
+    "proof_served": true,
+    "block_hash_matches": true,
+    "within_verifiable_range": true
+   },
+   "source": "receipt read from chain; block proof from the producer; block hash compared between the two",
+   "blob": {
+    "blockProof": {
+     "blockIndex": 65341956,
+     "inclusion": {
+      "blockHash": "0xd28924e366fce58878ed174e79872e20c56cfc1d59aad6535823c1a7b3981f01",
+      "blockNumber": 65341956,
+      "index": 65341956,
+      "root": "0x0909ae79a6bbbf9c5fc1cbd496520362de8a7e551632553b704ad31837efd6e9",
+      "siblings": [
+       "0x25472c222931a52e02c6d7c7658f3e1c1bf299eaf847e71c2670e0c0221403d2",
+       "0xb5a5f81a1bf6bc02a1709e434dedf002d7e0e0410b6e984507c0db6a39223956",
+       "0x917a46f8655b8c592f38058679323b2775c2c7997f59f58f9e670875e8e48d09",
+       "0x7ff1ed3247292d92ba36d48747afdfc175b5feb62d2ffac0a12fc0627f1c9a26",
+       "0x7f2653704eba4a7ce5ed19b2bf5d3516169acbdcf2eba03ebbea9b53f73d517b",
+       "0xab37c2ade96e7101e9e3bed60e041fb6b47338d246c1d83351995a934e36d38d",
+       "0x07b2ee47909598b5fdee706c7d3c8c2c07bb623fb5fb8959a1b151c39fbd063d",
+       "0x34f3b4db1710505af0df9f917f9b96452485083980758a86d5f390f9b3ff6a99",
+       "0x5ba91ba5b5738337cfe04363af9acc5d2b15395d267dff5ff3c61a7124a60efc",
+       "0xee82889d35e93dbd779074dcb51ae885e0fc3339c31fb62c2e3a22a7244f9b3a",
+       "0xd1d0eaf7235efa6d65fd7556a15b240c2ce1b9281ee39ea95e6ecd8262e6ea19",
+       "0x61acfb8bc891033d58aaab9b4d53f55d9923eed87a93c77d6769ff81137c1f9d",
+       "0x45b7b6529943b12a86d133b8f85bfeba54fd44747a4cbd29e1989f50882fc755",
+       "0x75d89893f0978b16214b07ebadb01b7915a82a96e4cfddf9a8b78f1bd1a818ca",
+       "0xd4a1befd902aea46561783cbf2dc6edeb5f169add6b0f6495f585ad70748f312",
+       "0xad5857770300fee2cc1fb9f11adee1c35cde7a57667de6f3607105d75e16668b",
+       "0x48c55919aa1e02bc01bc49298230aebf2cffe9dba1ec8a52559d5edb9ba94967",
+       "0x26b15fdd7c24dcb0ae9c348adf8626954ab3cdb1c3286c40dc6d8854cec7afef",
+       "0xcd1c5e1e9d3578f8a1966eb566fe246c2880d54c3e869798747454c83e853f69",
+       "0x4ccefc06488d89bf413477fbff1eb2f873019342945f2e86967e0512e13187f6",
+       "0xc65e9645644786b620e2dd2ad648ddfcbf4a7e5b1a3a4ecfe7f64667a3f0b7e2",
+       "0x1e5df0c028098cfc08be07191ee3bc39fa147a00adcce9d09ce98aa9a4add457",
+       "0xd43401a8e8c0c819080b8accc8e488c50ed9d1bf8e58054bebbb069f7b3c7312",
+       "0xd44b82e4ff1c2dfaa61f2132bf931a837cf2774c3dec009df2600fbd3f897452",
+       "0x831cc7f34ac679e4428b393548b42fe52e96ac1e6ee9041f24f402ae138d1f50",
+       "0xb0f2bae1c442f025658fba9cb9dbf99db2a3f7a31dfc41c05813d4e7ef2fc83f",
+       "0xb8cd74046ff337f0a7bf2c8e03e10f642c1886798d71806ab1e888d9e5ee87d0",
+       "0x838c5655cb21c6cb83313b5a631175dff4963772cce9108188b34ac87c81c41e",
+       "0x662ee4dd2dd7b2bc707961b1e646c4047669dcb6584f0d8d770daf5d7e7deb2e",
+       "0x388ab20e2573d171a88108e79d820e98f26c0b84aa8b2f4aa4968dbb818ea322",
+       "0x93237c50ba75ee485f4c22adf2f741400bdf8d6a9cc7df7ecae576221665d735",
+       "0x8448818bb4ae4562849e949e17ac16e0be16688e156b5cf15e098c627c0056a9"
+      ],
+      "tipBlockHash": "0x83aea90de6b3a4e8a4bb31e27b56979d13a23055b55f14dccdfefd8a63b12585",
+      "tipBlockNumber": 65559572,
+      "treeVersion": 491229,
+      "twigCount": 22740729
+     },
+     "l4Status": "block is bound by `inclusion`: its hash folds to miniMmrRoot at index = block number; `siblings` is left empty because the deployed v5.0 verifier folds the snapshot-tip header's hash, not this block's",
+     "siblings": []
+    },
+    "chainHeaders": [
+     {
+      "blockHash": "0xd28924e366fce58878ed174e79872e20c56cfc1d59aad6535823c1a7b3981f01",
+      "blockNumber": 65341956,
+      "chainId": 8453,
+      "chainType": 0,
+      "miniMmrRoot": "0x0909ae79a6bbbf9c5fc1cbd496520362de8a7e551632553b704ad31837efd6e9",
+      "stateRoot": "0xbf40faa43ddcfa5729aad4e7192dc61c3dd3fbcd62b2145e7c86cd529485a183",
+      "twigCount": 22740729
+     }
+    ],
+    "event": {
+     "chainType": 0,
+     "encoded": "0x"
+    },
+    "finality": {
+     "block": 65341956,
+     "blockNumber": 65341956,
+     "chainId": 8453,
+     "checked_at": 1796303261,
+     "confirmations": 222469,
+     "finalityType": 12,
+     "finalizedBlockHash": "0x83aea90de6b3a4e8a4bb31e27b56979d13a23055b55f14dccdfefd8a63b12585",
+     "finalizedBlockNumber": 65559572,
+     "finalized_block": 65557507,
+     "level": "full",
+     "proof": "0x0000000000000000000000007aae4ea3daf17f5c4a0ced0432d235107549f796347519205c28c26024bb6ffbf00b0b5c37998ad798184d0f714476a1c77a65ee0000000000000000000000000000000000000000000000000000000003c742980000000000000000000000000000000000000000000000000000000000000002",
+     "rule": "full: the chain's finalized head (eth_getBlockByNumber \"finalized\" from an endpoint proven to be this chain) covers the block"
+    },
+    "superroot": {
+     "batchId": 1796303250,
+     "chainCount": 89,
+     "superrootHash": "0xcd3a7d3e02638b26154f879dd094faa6ee853f328e478b438a418f1a63c6bada",
+     "totalTwigs": 755523584
+    },
+    "superrootProof": {
+     "siblings": [
+      "0xd8638cec511c7558649d2b7c8bebfddac9a5938ab6f741f3f6321c21b47ce74a",
+      "0x0cf08f0b1db29e7318a9297fb79cefdc51a83a59bde31cfdd3fe4611b8a175e5",
+      "0x46a3c241a31c028bbc33177e9588ef82e5edb96c2cbae2b73c4176280bbd0766",
+      "0x336f8b1f311267c4bb63f4676c40145f064d97914a158e1f5bd25515412f82e4",
+      "0x7e84cbb60f7af0eebcfaedf293b09501a72a830e64b161ca50feac03c94d0cb4",
+      "0x0726d937a7968ef3d5ef5514e54f9bf9dacbcff24f949479b63fbb61d06af592",
+      "0x0735eeb11b963aa05543a39141637a884f16f6df8c91e8e5630f139ca0c19338"
+     ],
+     "targetChainIndex": 4
+    },
+    "verifiableBlock": 65559572
+   }
+  }
+ },
+ "coord_sha": "1f9630bd68b515a7e1b0c7b6cb6c99da9f01c8e9",
+ "read_at": "2026-12-03T13:07:39.978Z",
+ "args": {
+  "chain": 8453,
+  "tx": "0x327966b56ae68f35f1573310de5f41ae5b2a55fa9167d9b3a828584e3399e8fe"
+ },
+ "chain": 8453,
+ "stage_tx": "0x327966b56ae68f35f1573310de5f41ae5b2a55fa9167d9b3a828584e3399e8fe"
+}

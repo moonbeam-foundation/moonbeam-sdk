@@ -33,3 +33,25 @@ export function mask(v, path, notes) {
   }
   return v;
 }
+
+/**
+ * _MAINNET_SETTLEMENT_v1_: a mainnet settlement is kept as served less every wallet address: the treasury-like fields mask() drops, and every other
+ * 40-hex address value (a seller, a buyer, a pool, a doer) but the token's own. An address written inside a text (a hook named in a role) is cut to 0x….
+ */
+export function maskMainnet(body, notes) {
+  const keep = (v, path) => {
+    if (Array.isArray(v)) return v.map((x) => keep(x, `${path}[]`));
+    if (v && typeof v === 'object') {
+      const out = {};
+      for (const [k, x] of Object.entries(v)) {
+        const p = path ? `${path}.${k}` : k;
+        if (typeof x === 'string' && ADDR.test(x) && k !== 'token') { notes.dropped.push(`${p} (a wallet address)`); continue; }
+        out[k] = keep(x, p);
+      }
+      return out;
+    }
+    if (typeof v === 'string') return v.replace(/0x[0-9a-fA-F]{40}(?![0-9a-fA-F])/g, '0x…');
+    return v;
+  };
+  return keep(mask(body, '', notes), '');
+}

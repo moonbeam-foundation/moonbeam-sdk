@@ -1,10 +1,10 @@
 {
  "rule": "_COORD_IO_COVERAGE_v1_: the gap count may only go down; lower it here when a gap closes",
- "coord_sha": "70934269235ab28b149e2dd60dc2588edde87a73",
- "total": 28,
+ "coord_sha": "1f9630bd68b515a7e1b0c7b6cb6c99da9f01c8e9",
+ "total": 25,
  "by": {
   "needs_key": 1,
-  "needs_payment": 8,
+  "needs_payment": 5,
   "needs_owner_arm": 6,
   "no_devnet_twin": 2,
   "not_in_coord": 11
@@ -18,5 +18,6 @@
    "no_sdk_call": 30
   }
  },
- "note_2026_11_27": "BitAgent, memo jobs and Workflows enter the coverage with no SDK call placed by the op-map yet: 30 no_sdk_call cells, counted apart from the mapped markets' total"
+ "note_2026_11_27": "BitAgent, memo jobs and Workflows enter the coverage with no SDK call placed by the op-map yet: 30 no_sdk_call cells, counted apart from the mapped markets' total",
+ "note_2026_12_03": "mainnet settlements (source mainnet): the paid proof/tx read of the MCP, x402 and A2A payout transactions on Base and Monad, read keyless today; needs_payment 8 to 5, total 28 to 25"
 }

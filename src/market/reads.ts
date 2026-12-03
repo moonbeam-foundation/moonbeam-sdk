@@ -6,7 +6,7 @@
  *   LISTED   x402Bazaar · mcpRegistry · mcpServer · a2aRegistry · a2aAgent · virtualsSellers · olasMechs · mechDeployments
  *   BOUGHT   mechRequests · mechRequest · mechPlan (the unsigned approve + request calls of a devnet mech request)
  *   DELIVERED mechResult · chainTx (one transaction's decoded events)
- *   SETTLED  signerStatus (every sign purpose and its mode)
+ *   SETTLED  signerStatus (every sign purpose and its mode) · settlement (one recorded settlement and its transactions)
  *   PAID     reportSettled (an outside settler's report of the transaction it sent for a claimable envelope)
  */
 import type { OnboardTransport } from '../onboard/index.js';
@@ -93,6 +93,13 @@ export async function chainTx(t: OnboardTransport, chainId: number, tx: string):
   const events: { name: string; args?: Obj }[] = [];
   for (const e of rowsOf(row, 'events')) if (typeof e['event'] === 'string') events.push({ name: e['event'], ...(isObj(e['args']) ? { args: e['args'] } : {}) });
   return { status: typeof row['status'] === 'string' ? row['status'] : null, block: typeof row['block_number'] === 'number' ? row['block_number'] : null, events, body: j };
+}
+
+/** One recorded settlement (`GET /settle/:id`): the chain it settled on and each transaction of the sale with its role. Public. */
+export async function settlement(t: OnboardTransport, id: string): Promise<{ id: string; chain: number | null; source: string | null; txs: { role: string; hash: string }[]; body: Obj }> {
+  const j = await call<Obj>(t, 'GET', `/settle/${seg(hex32(id, 'a settlement id'))}`);
+  const txs = rowsOf(j, 'txs').filter((x) => typeof x['hash'] === 'string' && HEX32.test(x['hash'] as string)).map((x) => ({ role: String(x['role'] ?? ''), hash: String(x['hash']) }));
+  return { id: String(j['id'] ?? id), chain: typeof j['chainId'] === 'number' ? j['chainId'] : null, source: typeof j['source'] === 'string' ? j['source'] : null, txs, body: j };
 }
 
 // ── settled and paid ────────────────────────────────────────────────────────────────────────────────────────────────────

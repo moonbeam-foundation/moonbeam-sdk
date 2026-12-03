@@ -73,8 +73,39 @@ describe('_COORD_IO_COVERAGE_v1_ coverage: every kept market, every stage, both 
       if (Array.isArray(v)) v.forEach((x) => walk(x, `${p}[]`, f));
       else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) { if (DROP.test(k)) bad.push(`${f}: ${p}.${k}`); walk(x, `${p}.${k}`, f); }
     };
-    for (const [p, f] of fixtures) if (f.source === 'live') walk(f.response.body, '', p);
+    for (const [p, f] of fixtures) if (f.source === 'live' || f.source === 'mainnet') walk(f.response.body, '', p);
     expect(bad).toEqual([]);
+  });
+});
+
+describe('_MAINNET_SETTLEMENT_v1_ the mainnet fixtures: a real transaction, read as mined, with no wallet address', () => {
+  const mainnet = [...fixtures].filter(([, f]) => f.source === 'mainnet') as unknown as [string, { market: string; stage: string; op: string; chain: number; stage_tx: string; verified?: { hash: string; status: string }[]; response: { body: { txs?: { hash: string }[]; tx?: string } } }][];
+  it('every mainnet cell is a settled or paid stage with a transaction hash on a chain', () => {
+    expect(mainnet.length).toBeGreaterThan(0);
+    for (const [p, f] of mainnet) {
+      expect(['settled', 'paid'], p).toContain(f.stage);
+      expect(f.stage_tx, p).toMatch(/^0x[0-9a-f]{64}$/);
+      expect(Number.isSafeInteger(f.chain), p).toBe(true);
+    }
+  });
+  it('a settlement names its stage transaction and a public read found every one of its transactions mined', () => {
+    for (const [p, f] of mainnet.filter(([, x]) => x.op.startsWith('GET settle/'))) {
+      const hashes = (f.response.body.txs ?? []).map((x) => x.hash.toLowerCase());
+      expect(hashes, p).toContain(f.stage_tx.toLowerCase());
+      expect((f.verified ?? []).map((v) => v.hash.toLowerCase()).sort(), p).toEqual([...hashes].sort());
+      for (const v of f.verified ?? []) expect(v.status, `${p} ${v.hash}`).toBe('success');
+    }
+  });
+  it('a proof is of the stage transaction of the settlement of the same market and stage', () => {
+    for (const [p, f] of mainnet.filter(([, x]) => x.op.startsWith('GET proof/tx'))) {
+      const s = mainnet.find(([, x]) => x.market === f.market && x.stage === f.stage && x.op.startsWith('GET settle/'));
+      expect(s, `${p} has a settlement`).toBeTruthy();
+      expect(s![1].stage_tx, p).toBe(f.stage_tx);
+      expect(f.response.body.tx?.toLowerCase(), p).toBe(f.stage_tx);
+    }
+  });
+  it('no mainnet fixture carries a wallet address', () => {
+    for (const [p, f] of mainnet) expect(JSON.stringify(f).match(/0x[0-9a-fA-F]{40}(?![0-9a-fA-F])/g) ?? [], p).toEqual([]);
   });
 });
 
