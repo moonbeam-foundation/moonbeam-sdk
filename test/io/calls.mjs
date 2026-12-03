@@ -4,6 +4,7 @@
 // them), and what the SDK must make of the answer. `s` is the SDK's modules merged; `x` is { market, stage, op, fx, fixtures }.
 
 import { readFileSync } from 'node:fs';
+import { stageTxOf } from '../../scripts/io-coverage-lib.mjs';
 
 export const AGENT = '8453:1170141';
 export const DEVNET = 36927;
@@ -145,6 +146,21 @@ export const CALLS = {
       if (stage === 'paid') expect(acks.paid, 'the devnet job records no payout transaction: paid stays off').toBeUndefined();
       else expect(acks[stage]).toBe(want[stage]);
     } },
+  // _MAINNET_SETTLEMENT_v1_: the recorded settlement of one sale on a mainnet chain, by its id (x.args.id): the stage's transaction is one of its own
+  mainnetSettlement: { fn: 'market.settlement',
+    run: (s, t, x) => s.settlement(t, x.args.id),
+    check: ({ result, x, expect }) => {
+      const fx = x.fx;
+      expect(result.id.toLowerCase()).toBe(x.args.id.toLowerCase());
+      expect(result.chain).toBe(fx.chain);
+      expect(stageTxOf(x.stage, result.txs)).toBe(fx.stage_tx);
+      const mined = new Map(fx.verified.map((v) => [v.hash.toLowerCase(), v.status]));
+      for (const tx of result.txs) expect(mined.get(tx.hash.toLowerCase()), `${tx.hash} was read as mined`).toBe('success');
+    } },
+  // _MAINNET_SETTLEMENT_v1_: the proof of the transaction a mainnet settlement's stage rests on (the chain and transaction come from that fixture)
+  mainnetProof: { fn: 'proof.readProof', needs: 'mainnetSettlement', args: (dep) => ({ chain: dep.chain, tx: dep.stage_tx }),
+    run: (s, t, x) => s.readProof(t, x.args.tx, { chain: x.args.chain }),
+    check: ({ result, x, expect }) => { expect(result.tx.toLowerCase()).toBe(x.args.tx); expect(result.chain_id).toBe(x.args.chain); expect(result.proven).toBe(true); } },
   // the proof of the job's ending transaction on the devnet: what coordStream reads before it trusts any event
   readProof: { fn: 'proof.readProof', run: (s, t, x) => s.readProof(t, LEDGER_TX[x.stage], { chain: DEVNET }),
     check: ({ result, x, expect }) => { expect(result.tx.toLowerCase()).toBe(LEDGER_TX[x.stage]); expect(result.proven).toBe(Object.values(x.fx.response.body.checks ?? {}).length > 0 && Object.values(x.fx.response.body.checks).every(Boolean) && x.fx.response.body.blob !== null); } },

@@ -1,0 +1,80 @@
+{
+ "op": "GET settle/:id",
+ "market": "a2a",
+ "stage": "paid",
+ "dir": "read",
+ "sdk": "market.settlement",
+ "source": "mainnet",
+ "request": {
+  "method": "GET",
+  "path": "/v1/settle/0xa4cf2aa04fdff4f3cc7566f0512a60201b443382636e0d875bc500a4374960f2",
+  "query": {}
+ },
+ "response": {
+  "status": 200,
+  "body": {
+   "ok": true,
+   "id": "0xa4cf2aa04fdff4f3cc7566f0512a60201b443382636e0d875bc500a4374960f2",
+   "source": "x402",
+   "kind": "a2a-x402",
+   "chainId": 143,
+   "jobId": "0xa4cf2aa04fdff4f3cc7566f0512a60201b443382636e0d875bc500a4374960f2",
+   "price": "10000",
+   "token": "0x…",
+   "tenant": null,
+   "verdict": "complete",
+   "decision_id": null,
+   "jev_decision_id": null,
+   "operator_decision_id": null,
+   "decided_by": null,
+   "at": 1790874950,
+   "transition": null,
+   "txs": [
+    {
+     "role": "x402 payment (EIP-3009 transferWithAuthorization on Monad, sent by the seller’s facilitator)",
+     "hash": "0xa4cf2aa04fdff4f3cc7566f0512a60201b443382636e0d875bc500a4374960f2",
+     "link": "https://monadscan.com/tx/0xa4cf2aa04fdff4f3cc7566f0512a60201b443382636e0d875bc500a4374960f2"
+    }
+   ],
+   "handshake_id": "hs_872394824825b8f818204d6d",
+   "fee_usdc": "0.002000",
+   "fee_rule": "max(49 bps of the price, 0.002 USDC) = 0.002000 USDC (margin)",
+   "seller_whose": "outside",
+   "paid_on": "eip155:143",
+   "funded_from": "eip155:8453",
+   "ended_at": 1790874950,
+   "decided_by_now": {
+    "recorded": null,
+    "now": null,
+    "corrected": false
+   },
+   "corrections": []
+  }
+ },
+ "coord_sha": "1f9630bd68b515a7e1b0c7b6cb6c99da9f01c8e9",
+ "read_at": "2026-12-03T13:06:21.861Z",
+ "args": {
+  "id": "0xa4cf2aa04fdff4f3cc7566f0512a60201b443382636e0d875bc500a4374960f2"
+ },
+ "chain": 143,
+ "stage_tx": "0xa4cf2aa04fdff4f3cc7566f0512a60201b443382636e0d875bc500a4374960f2",
+ "verified": [
+  {
+   "hash": "0xa4cf2aa04fdff4f3cc7566f0512a60201b443382636e0d875bc500a4374960f2",
+   "role": "x402 payment (EIP-3009 transferWithAuthorization on Monad, sent by the seller’s facilitator)",
+   "block": 109665117,
+   "block_time": 1790874950,
+   "status": "success",
+   "final": true
+  }
+ ],
+ "notes": {
+  "dropped": [
+   "buyer (a wallet address)",
+   "seller (a wallet address)"
+  ],
+  "trimmed": [
+   "get_key (the free-key offer every keyless answer carries)"
+  ]
+ }
+}

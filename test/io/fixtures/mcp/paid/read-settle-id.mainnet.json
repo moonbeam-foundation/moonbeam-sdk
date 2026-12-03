@@ -1,0 +1,141 @@
+{
+ "op": "GET settle/:id",
+ "market": "mcp",
+ "stage": "paid",
+ "dir": "read",
+ "sdk": "market.settlement",
+ "source": "mainnet",
+ "request": {
+  "method": "GET",
+  "path": "/v1/settle/0xc4d4e7f3068e240b7a17a172bf2e77e623163e10032d2ae1f2598dfeea5eea12",
+  "query": {}
+ },
+ "response": {
+  "status": 200,
+  "body": {
+   "ok": true,
+   "id": "0xc4d4e7f3068e240b7a17a172bf2e77e623163e10032d2ae1f2598dfeea5eea12",
+   "source": "evaluator-leg",
+   "kind": null,
+   "chainId": 8453,
+   "jobId": "0xc4d4e7f3068e240b7a17a172bf2e77e623163e10032d2ae1f2598dfeea5eea12",
+   "price": "140000",
+   "token": "0x…",
+   "tenant": null,
+   "verdict": "complete",
+   "decision_id": null,
+   "jev_decision_id": null,
+   "operator_decision_id": null,
+   "decided_by": null,
+   "at": 1791246333,
+   "transition": "complete",
+   "txs": [
+    {
+     "role": "open (openJob: price + premium + fee escrowed)",
+     "hash": "0x30994ec2349fee668e5c1f041a116085f8c33fd728e688b756b67430dfd0264e",
+     "link": "https://basescan.org/tx/0x30994ec2349fee668e5c1f041a116085f8c33fd728e688b756b67430dfd0264e"
+    },
+    {
+     "role": "accept (seller of record, deposit)",
+     "hash": "0x3274e4849e8b3954a001853db67fbbbf4b25847336772808c2f6e2d7cebceeec",
+     "link": "https://basescan.org/tx/0x3274e4849e8b3954a001853db67fbbbf4b25847336772808c2f6e2d7cebceeec"
+    },
+    {
+     "role": "submit (delivery)",
+     "hash": "0x2223b305e1be3ba32fc3bf7f4464093445e7bd9979c9c18cefbc35deae1745df",
+     "link": "https://basescan.org/tx/0x2223b305e1be3ba32fc3bf7f4464093445e7bd9979c9c18cefbc35deae1745df"
+    },
+    {
+     "role": "ending (postVerdict: completed)",
+     "hash": "0x2db81999e0f2c195524687c84ced980339ea9ea44ac1ded7affc339555a0d429",
+     "link": "https://basescan.org/tx/0x2db81999e0f2c195524687c84ced980339ea9ea44ac1ded7affc339555a0d429"
+    },
+    {
+     "role": "doer payout (stand-in → doer: the price)",
+     "hash": "0x71360d4d79564620a2f1fc3d1d820cfc4cc217b5eba273e59b8fb2e1d6a07bd2",
+     "link": "https://basescan.org/tx/0x71360d4d79564620a2f1fc3d1d820cfc4cc217b5eba273e59b8fb2e1d6a07bd2"
+    }
+   ],
+   "handshake_id": "hs_8cbe911ad11437e3bc2e5f50",
+   "test_doer": true,
+   "doer_paid": "140000",
+   "premium": "113",
+   "fee": "13861",
+   "deposit": "300000",
+   "to_seller": "440000",
+   "to_buyer": "0",
+   "to_pool": "113",
+   "to_evaluator": "13861",
+   "opened_at": 1791246323,
+   "ended_at": 1791246333,
+   "class_id": "mcp.digest",
+   "decided_by_now": {
+    "recorded": null,
+    "now": null,
+    "corrected": false
+   },
+   "corrections": []
+  }
+ },
+ "coord_sha": "1f9630bd68b515a7e1b0c7b6cb6c99da9f01c8e9",
+ "read_at": "2026-12-03T13:06:12.820Z",
+ "args": {
+  "id": "0xc4d4e7f3068e240b7a17a172bf2e77e623163e10032d2ae1f2598dfeea5eea12"
+ },
+ "chain": 8453,
+ "stage_tx": "0x71360d4d79564620a2f1fc3d1d820cfc4cc217b5eba273e59b8fb2e1d6a07bd2",
+ "verified": [
+  {
+   "hash": "0x30994ec2349fee668e5c1f041a116085f8c33fd728e688b756b67430dfd0264e",
+   "role": "open (openJob: price + premium + fee escrowed)",
+   "block": 52228488,
+   "block_time": 1791246323,
+   "status": "success",
+   "final": true
+  },
+  {
+   "hash": "0x3274e4849e8b3954a001853db67fbbbf4b25847336772808c2f6e2d7cebceeec",
+   "role": "accept (seller of record, deposit)",
+   "block": 52228491,
+   "block_time": 1791246329,
+   "status": "success",
+   "final": true
+  },
+  {
+   "hash": "0x2223b305e1be3ba32fc3bf7f4464093445e7bd9979c9c18cefbc35deae1745df",
+   "role": "submit (delivery)",
+   "block": 52228492,
+   "block_time": 1791246331,
+   "status": "success",
+   "final": true
+  },
+  {
+   "hash": "0x2db81999e0f2c195524687c84ced980339ea9ea44ac1ded7affc339555a0d429",
+   "role": "ending (postVerdict: completed)",
+   "block": 52228493,
+   "block_time": 1791246333,
+   "status": "success",
+   "final": true
+  },
+  {
+   "hash": "0x71360d4d79564620a2f1fc3d1d820cfc4cc217b5eba273e59b8fb2e1d6a07bd2",
+   "role": "doer payout (stand-in → doer: the price)",
+   "block": 52228494,
+   "block_time": 1791246335,
+   "status": "success",
+   "final": true
+  }
+ ],
+ "notes": {
+  "dropped": [
+   "fee_to (a payee, requester, signer or treasury-like address field)",
+   "buyer (a wallet address)",
+   "seller (a wallet address)",
+   "doer (a wallet address)",
+   "pool (a wallet address)"
+  ],
+  "trimmed": [
+   "get_key (the free-key offer every keyless answer carries)"
+  ]
+ }
+}

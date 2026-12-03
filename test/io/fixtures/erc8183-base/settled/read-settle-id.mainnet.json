@@ -1,0 +1,99 @@
+{
+ "op": "GET settle/:id",
+ "market": "erc8183-base",
+ "stage": "settled",
+ "dir": "read",
+ "sdk": "market.settlement",
+ "source": "mainnet",
+ "request": {
+  "method": "GET",
+  "path": "/v1/settle/0xf3432a9ce9f3993247439605798f8a36c6d5b595da8038dad65e8e93cdf0a0fe",
+  "query": {}
+ },
+ "response": {
+  "status": 200,
+  "body": {
+   "ok": true,
+   "id": "0xf3432a9ce9f3993247439605798f8a36c6d5b595da8038dad65e8e93cdf0a0fe",
+   "source": "site",
+   "kind": null,
+   "chainId": 8453,
+   "jobId": "0xf3432a9ce9f3993247439605798f8a36c6d5b595da8038dad65e8e93cdf0a0fe",
+   "price": "10000",
+   "token": "0x…",
+   "tenant": null,
+   "verdict": "complete",
+   "decision_id": null,
+   "jev_decision_id": null,
+   "operator_decision_id": null,
+   "decided_by": null,
+   "at": 1794758165,
+   "transition": null,
+   "txs": [
+    {
+     "role": "JobFunded (hook 0x…)",
+     "hash": "0x91c168c9db1377fa62e27b0f09d37ec962ce6aa8bbe03ca2549ac71a4416d502",
+     "link": "https://basescan.org/tx/0x91c168c9db1377fa62e27b0f09d37ec962ce6aa8bbe03ca2549ac71a4416d502"
+    },
+    {
+     "role": "Submitted (hook 0x…)",
+     "hash": "0x2a47516b74eacf7e223cdbbbde2b76a7aea504bf26c9548a9c8f7e2901aaa7ab",
+     "link": "https://basescan.org/tx/0x2a47516b74eacf7e223cdbbbde2b76a7aea504bf26c9548a9c8f7e2901aaa7ab"
+    },
+    {
+     "role": "Completed (hook 0x…)",
+     "hash": "0x7d0e00d9689581a515bac8fcf431c80c58704e848b4f1795ca282fcd0e49bd21",
+     "link": "https://basescan.org/tx/0x7d0e00d9689581a515bac8fcf431c80c58704e848b4f1795ca282fcd0e49bd21"
+    }
+   ],
+   "decided_by_now": {
+    "recorded": null,
+    "now": null,
+    "corrected": false
+   },
+   "corrections": []
+  }
+ },
+ "coord_sha": "1f9630bd68b515a7e1b0c7b6cb6c99da9f01c8e9",
+ "read_at": "2026-12-03T13:06:25.169Z",
+ "args": {
+  "id": "0xf3432a9ce9f3993247439605798f8a36c6d5b595da8038dad65e8e93cdf0a0fe"
+ },
+ "chain": 8453,
+ "stage_tx": "0x7d0e00d9689581a515bac8fcf431c80c58704e848b4f1795ca282fcd0e49bd21",
+ "verified": [
+  {
+   "hash": "0x91c168c9db1377fa62e27b0f09d37ec962ce6aa8bbe03ca2549ac71a4416d502",
+   "role": "JobFunded (hook 0x…)",
+   "block": 51598911,
+   "block_time": 1789987169,
+   "status": "success",
+   "final": true
+  },
+  {
+   "hash": "0x2a47516b74eacf7e223cdbbbde2b76a7aea504bf26c9548a9c8f7e2901aaa7ab",
+   "role": "Submitted (hook 0x…)",
+   "block": 51599312,
+   "block_time": 1789987971,
+   "status": "success",
+   "final": true
+  },
+  {
+   "hash": "0x7d0e00d9689581a515bac8fcf431c80c58704e848b4f1795ca282fcd0e49bd21",
+   "role": "Completed (hook 0x…)",
+   "block": 51599324,
+   "block_time": 1789987995,
+   "status": "success",
+   "final": true
+  }
+ ],
+ "notes": {
+  "dropped": [
+   "seller (the address a fee payee or payTo names)",
+   "buyer (a wallet address)"
+  ],
+  "trimmed": [
+   "get_key (the free-key offer every keyless answer carries)"
+  ]
+ }
+}

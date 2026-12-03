@@ -10,10 +10,10 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { expandRows, fixturesOnDisk, loadCoord, pathRe, shapeIssues } from './io-coverage-lib.mjs';
+import { expandRows, fixturesOnDisk, loadCoord, pathRe, shapeIssues, stageTxOf } from './io-coverage-lib.mjs';
 import { liveGet } from './io-live.mjs';
 import { assertNoSecret, readRecorderKey } from './io-key.mjs';
-import { collect, mask } from './io-mask.mjs';
+import { collect, mask, maskMainnet } from './io-mask.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (k) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : undefined; };
@@ -62,12 +62,12 @@ function transport(source, def, x, recs) {
       const u = new URL(url);
       const req = { method: init?.method ?? 'GET', path: u.pathname, query: Object.fromEntries(u.searchParams), ...(init?.body ? { body: JSON.parse(init.body) } : {}) };
       let ans = null, read_at = null;
-      if (source === 'live') {
+      if (source === 'live' || source === 'mainnet') {
         if (req.method !== 'GET' || def.key) throw new Error(`live is GET without a key only: ${req.method} ${req.path}`);
         const k = keyOf(req);
         let got = liveCache.get(k);
         if (!got || (force && !got.fresh)) {
-          const r = await liveGet(root, `${u.pathname.replace(/^\/v1/, '')}${u.search}`);
+          const r = await liveGet(root, `${u.pathname.replace(/^\/v1/, '')}${u.search}`, { daily: source === 'mainnet' });
           collect(r.body);
           got = { status: r.status, body: r.body, read_at: r.read_at, refused: r.refused, fresh: true };
           liveCache.set(k, got);
@@ -81,6 +81,23 @@ function transport(source, def, x, recs) {
       return { ok: ans.status >= 200 && ans.status < 300, status: ans.status, headers: new Headers(), json: async () => structuredClone(ans.body), text: async () => JSON.stringify(ans.body) };
     },
   };
+}
+
+/**
+ * _MAINNET_SETTLEMENT_v1_: what a mainnet fixture adds to the settlement coord served: its chain, the transaction its stage rests on and a public
+ * read (GET /v1/chain/tx, one batch) that found every transaction of the settlement mined. Null, with the reason in `problems`, when any is not.
+ */
+async function mainnetProof(r, body, problems) {
+  const chain = body?.chainId, txs = Array.isArray(body?.txs) ? body.txs : [];
+  const stage_tx = stageTxOf(r.stage, txs);
+  if (!Number.isSafeInteger(chain) || !stage_tx) { problems.push(`${r.fixture}: the settlement names no ${r.stage} transaction on a chain`); return null; }
+  const got = await liveGet(root, `/chain/tx?chain=${chain}&hashes=${txs.map((x) => x.hash).join(',')}`);
+  if (got.status !== 200) { problems.push(`${r.fixture}: the public read of the transactions answered ${got.status}`); return null; }
+  const by = new Map((got.body?.txs ?? []).map((x) => [String(x.hash).toLowerCase(), x]));
+  const verified = txs.map((x) => { const v = by.get(x.hash.toLowerCase()); return { hash: x.hash, role: x.role, block: v?.block ?? null, block_time: v?.block_time ?? null, status: v?.status ?? 'not_found', final: v?.final === true }; });
+  const bad = verified.filter((v) => v.status !== 'success');
+  if (bad.length) { problems.push(`${r.fixture}: ${bad.map((v) => `${v.hash} is ${v.status}`).join(', ')}`); return null; }
+  return { chain, stage_tx, verified };
 }
 
 // --remask: apply the masking above to every live fixture on disk again (no call): a field it drops now is dropped and named
@@ -115,8 +132,10 @@ for (const row of rows) {
   if (!force && group.every((r) => existsSync(join(root, r.fixture)))) continue;
   const x = { market: row.market, stage: row.stage, op: row.op };
   if (def.args && !def.needs) x.args = def.args();
+  if (row.args) x.args = row.args;
   if (def.needs) {
-    const dep = expandRows(map).find((r) => r.call === def.needs && r.market === row.market && r.fixture && existsSync(join(root, r.fixture)));
+    const deps = expandRows(map).filter((r) => r.call === def.needs && r.market === row.market && r.fixture && existsSync(join(root, r.fixture)));
+    const dep = deps.find((r) => r.stage === row.stage) ?? deps[0];
     if (!dep) { problems.push(`${row.fixture}: needs ${def.needs} recorded first`); continue; }
     x.args = def.args(JSON.parse(readFileSync(join(root, dep.fixture), 'utf8')));
     if (Object.values(x.args).some((v) => v === undefined || v === null)) { problems.push(`${row.fixture}: ${def.needs} answered no ${Object.keys(x.args).join(', ')}`); continue; }
@@ -130,12 +149,15 @@ for (const row of rows) {
     const rec = recs.find((q) => q.req.method === r.op.split(' ')[0] && pathRe(name).test(q.req.path));
     if (!rec) { problems.push(`${r.fixture}: the SDK made no ${r.op} request (${recs.map((q) => `${q.req.method} ${q.req.path}`).join(', ') || 'none'}${error ? `; threw ${error.message}` : ''})`); continue; }
     const notes = { dropped: [], trimmed: [] };
-    const body = r.source === 'live' ? mask(rec.ans.body, '', notes) : rec.ans.body;
+    const body = r.source === 'live' ? mask(rec.ans.body, '', notes) : r.source === 'mainnet' ? maskMainnet(rec.ans.body, notes) : rec.ans.body;
+    const proof = r.source !== 'mainnet' ? null : /^GET settle\//.test(r.op) ? await mainnetProof(r, body, problems) : (body?.proven === true ? { chain: x.args.chain, stage_tx: x.args.tx } : (problems.push(`${r.fixture}: the proof is not proven`), null));
+    if (r.source === 'mainnet' && !proof) continue;
     const fx = {
       op: r.op, market: r.market, stage: r.stage, dir: r.dir, sdk: def.fn, source: r.source,
       request: rec.req, response: { status: rec.ans.status, body },
       coord_sha: c.sha, read_at: rec.read_at ?? new Date().toISOString(),
       ...(x.args ? { args: x.args } : {}),
+      ...(proof ?? {}),
       ...(notes.dropped.length || notes.trimmed.length ? { notes: { ...(notes.dropped.length ? { dropped: [...new Set(notes.dropped.map((d) => d.replace(/\[\d+\]/g, '[]')))] } : {}), ...(notes.trimmed.length ? { trimmed: notes.trimmed } : {}) } } : {}),
     };
     const issues = shapeIssues(c, fx).filter((i) => !(r.accept ?? []).includes(i));

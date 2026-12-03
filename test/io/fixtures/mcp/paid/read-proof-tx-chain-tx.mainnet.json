@@ -1,0 +1,140 @@
+{
+ "op": "GET proof/tx/:chain/:tx",
+ "market": "mcp",
+ "stage": "paid",
+ "dir": "read",
+ "sdk": "proof.readProof",
+ "source": "mainnet",
+ "request": {
+  "method": "GET",
+  "path": "/v1/proof/tx/8453/0x71360d4d79564620a2f1fc3d1d820cfc4cc217b5eba273e59b8fb2e1d6a07bd2",
+  "query": {}
+ },
+ "response": {
+  "status": 200,
+  "body": {
+   "ok": true,
+   "chain_id": 8453,
+   "tx": "0x71360d4d79564620a2f1fc3d1d820cfc4cc217b5eba273e59b8fb2e1d6a07bd2",
+   "block_number": 52228494,
+   "block_hash": "0x39f83f9196ac4b650e8027d7728f8e59429a2548fff4b0c09d306fffa048c3d2",
+   "is_finalized": true,
+   "proven": true,
+   "proof_state": "proven",
+   "super_root_hash": "e73a529c8595b082c115fce832f1326b693f1062f42f4fa6fbee95a74682fc0a",
+   "batch_id": 1791523145,
+   "finality_block": 52366231,
+   "finalized_block_hash": "0x5d40be049ebf8e7eb1c4b5709700ac36de1b3d655ba8013017e12dc7c7d83bb6",
+   "verifiable_block": 52342579,
+   "checks": {
+    "receipt_found": true,
+    "tx_succeeded": true,
+    "proof_served": true,
+    "block_hash_matches": true,
+    "within_verifiable_range": true
+   },
+   "source": "receipt read from chain; block proof from the producer; block hash compared between the two",
+   "blob": {
+    "superroot": {
+     "superrootHash": "0xe73a529c8595b082c115fce832f1326b693f1062f42f4fa6fbee95a74682fc0a",
+     "batchId": 1791523145,
+     "chainCount": 76,
+     "totalTwigs": 6615435
+    },
+    "chainHeaders": [
+     {
+      "chainId": 8453,
+      "chainType": 0,
+      "blockNumber": 52228494,
+      "blockHash": "0x39f83f9196ac4b650e8027d7728f8e59429a2548fff4b0c09d306fffa048c3d2",
+      "miniMmrRoot": "0x79d1875bbad183ef1b9cc0f8ef7407e9edcfd1bc4233627ba57d16526e7d05c2",
+      "twigCount": 6846831,
+      "stateRoot": "0x5d6271b1a2a130a5f64d6c38678677caa6f1076a73eae6c23b72cd7de198972a"
+     }
+    ],
+    "superrootProof": {
+     "targetChainIndex": 4,
+     "siblings": [
+      "0x907962e488730ff5bde4c621723925d0c864f6cd01ab85973fbaf77481feb0e3",
+      "0x9b8f3d4e1e658c41e28a08a1f814d923988d409a19d6b0ba4228ee65edfb5baa",
+      "0x331d516393f839f9c94e78c5e44c0583812a4b3ec2443981027f143766a9c886",
+      "0x4e8db577ec759108b7aa2239cb0be817567809bfc814594f1f1d83e5472f0a21",
+      "0x72f48c44972899b792aaece1a0a9ca38a5415f94844e2d478210b6674ef872e2",
+      "0xcfb13dbbc2174999da03ed382a75d3a7350ba62f885b3e9b67dde9c2b0547902",
+      "0xd8d4490a133d7615e3abf0507708376ddd5d67b8df6004406a0f92ada50bc50c"
+     ]
+    },
+    "blockProof": {
+     "blockIndex": 52228494,
+     "siblings": [],
+     "l4Status": "block is bound by `inclusion`: its hash folds to miniMmrRoot at index = block number; `siblings` is left empty because the deployed v5.0 verifier folds the snapshot-tip header's hash, not this block's",
+     "inclusion": {
+      "blockNumber": 52228494,
+      "blockHash": "0x39f83f9196ac4b650e8027d7728f8e59429a2548fff4b0c09d306fffa048c3d2",
+      "index": 52228494,
+      "siblings": [
+       "0xfdcb73253374a4a7ef18e8a9a39994c96a99ae0e178417895ecb0ec78655ec04",
+       "0x816d2beda18d4a872659d4791c33a4bd894ca8082175bba3183f068c1edadefd",
+       "0x55dfcd72e088f052e2031b6a3bda92518d53ca1a6d73c88870864dce7415c951",
+       "0xf55b87ce037f9ca59bd465d86d7be84d087ec51a4cc72df10a894a1cfa9f2af6",
+       "0x971ee47fa316b3b1def15d0170d44e39f9a781f3255f190d34b146d3589dee62",
+       "0x4004193fbba7f84c58ef084e35d7d110b3eb55dc875b086ec7e0e15cf3e81920",
+       "0xccb3f9b06b581227428eb8de1317734544ca6e2c4971344e13adafdd1072dc5c",
+       "0xce9eee6f5e0f411cc71e7772cc080495e5d81d5aa14f97f0e0bee68a2da32611",
+       "0xa7073cd1093a1df0613f3186b95e5b9aa953d599c60dbbde2c370d9bc3eb91e7",
+       "0x0eb1bb4abc8335de76a1dbf8b8d426eb8ef8d6f88f07c0a2317effaf6d946511",
+       "0x21684d506add1fc7c4494248e486f60b677267d771001db44fa171cfcf7c813c",
+       "0x4120f3fd0c3ac21073a2c7be57d8312f0e366fcead0c2686a7e0f21d034f7e48",
+       "0xf5b64d13f942dca494e912a8800aaae3ab1bbe3f1f2ba76dadccd6e9968844b4",
+       "0xbe274443599b37daa13ec0ab9065b97664ca8d2537b44eba7b01698ac3015ed8",
+       "0xc9c08b6c76bd73fed97eef51238b066f71919c46b509ae22f43d2e070289e42e",
+       "0x90fbaa91bc0c9d88469516590d27daf8e663e55f995262ff0078ddf3255c23b1",
+       "0x0a0902eac10a84eccdc720d93ae6d1e2d32fcdd2ae0012c1ccb1bf892514b6f2",
+       "0xa4f449992eb02a95337ad7e708c54f1e3f34e8f506eab6340f3c00804c14e912",
+       "0x3225f3443b8f2a4bd4c477b41a50ecec8dbd8711402a4a0d467506521760b727",
+       "0xf3caa6cd4f81a8db8adb52e9281239fc4c72a34785709fb01aa8877fda473ec5",
+       "0xb74cf83a9f2e3d365fff96f01b18c192b61c2a99c4c35c4244cbc2fbf9116e18",
+       "0xf4418588ed35a2458cffeb39b93d26f18d2ab13bdce6aee58e7b99359ec2dfd9",
+       "0x5a9c16dc00d6ef18b7933a6f8dc65ccb55667138776f7dea101070dc8796e377",
+       "0x4df84f40ae0c8229d0d6069e5c8f39a7c299677a09d367fc7b05e3bc380ee652",
+       "0xb863a0ce7902ee4f773f51c4e0606882d6890e17989bf7c06aa9227fa08546f4",
+       "0x0abf5ac974a1ed57f4050aa510dd9c74f508277b39d7973bb2dfccc5eeb0618d",
+       "0xb8cd74046ff337f0a7bf2c8e03e10f642c1886798d71806ab1e888d9e5ee87d0",
+       "0x838c5655cb21c6cb83313b5a631175dff4963772cce9108188b34ac87c81c41e",
+       "0x662ee4dd2dd7b2bc707961b1e646c4047669dcb6584f0d8d770daf5d7e7deb2e",
+       "0x388ab20e2573d171a88108e79d820e98f26c0b84aa8b2f4aa4968dbb818ea322",
+       "0x93237c50ba75ee485f4c22adf2f741400bdf8d6a9cc7df7ecae576221665d735",
+       "0x8448818bb4ae4562849e949e17ac16e0be16688e156b5cf15e098c627c0056a9"
+      ],
+      "root": "0x79d1875bbad183ef1b9cc0f8ef7407e9edcfd1bc4233627ba57d16526e7d05c2",
+      "tipBlockNumber": 52342579,
+      "tipBlockHash": "0xbe8fb65f311c61fabe82424491bde6e6c633e1f27f67354a8f9a8aa4fcf741c8",
+      "twigCount": 6846831,
+      "treeVersion": 43348
+     }
+    },
+    "event": {
+     "chainType": 0,
+     "encoded": "0x"
+    },
+    "finality": {
+     "chainId": 8453,
+     "blockNumber": 52228494,
+     "finalityType": 12,
+     "proof": "0x00000000000000000000000018242652b2bf0831e8e9c71ac4e3baffa930ba81ee77140f121cad83fb2ecdb71b1374d4dcd6f9a11be392c7debc1869ae1d2da800000000000000000000000000000000000000000000000000000000031bbc700000000000000000000000000000000000000000000000000000000000000002",
+     "finalizedBlockNumber": 52366231,
+     "finalizedBlockHash": "0x5d40be049ebf8e7eb1c4b5709700ac36de1b3d655ba8013017e12dc7c7d83bb6"
+    },
+    "verifiableBlock": 52342579
+   }
+  }
+ },
+ "coord_sha": "1f9630bd68b515a7e1b0c7b6cb6c99da9f01c8e9",
+ "read_at": "2026-12-03T13:07:38.877Z",
+ "args": {
+  "chain": 8453,
+  "tx": "0x71360d4d79564620a2f1fc3d1d820cfc4cc217b5eba273e59b8fb2e1d6a07bd2"
+ },
+ "chain": 8453,
+ "stage_tx": "0x71360d4d79564620a2f1fc3d1d820cfc4cc217b5eba273e59b8fb2e1d6a07bd2"
+}
