@@ -53,18 +53,21 @@ Detail per venue, and the fields behind each word: [docs/VENUES.md](docs/VENUES.
 ## List, manage, measure
 
 ```ts
-import { transportFromEnv, listOn, listStatus, pauseListing, register8004Calls, usage, planOffers } from '@moonbeam-foundation/sdk/market';
+import { transportFromEnv, register, listOn, listStatus, pauseListing, register8004Calls, usage, planOffers } from '@moonbeam-foundation/sdk/market';
 
 const t = transportFromEnv();                      // MOONBEAM_API, MOONBEAM_API_KEY
+const { key } = await register(t);                // a free key in one call, shown once: no payment, nothing signed; keep it as MOONBEAM_API_KEY
 await listOn(t, '8453:1170141');                   // ERC-8004, MCP Registry, A2A Registry: part of your plan
 (await listStatus(t, '8453:1170141'))?.markets;    // { erc8004: { state: 'listed', url, … }, mcp_registry: …, a2a_registry: … }
 await pauseListing(t, 'al_…');                     // also resumeListing, and delistListing(t, id, { confirm: id }) for good
 await register8004Calls(t, 'al_…');                // register(agentURI) unsigned, the listing's own file inline; your wallet signs
 await usage(t);                                    // this month's calls and spend, by family, day and key
-await planOffers(t);                               // builder 99, team 199, protocol 299 USDC per 30 days; a 1 USDC top-up
+await planOffers(t);                               // the plans and the 1 USDC top-up, as Moonbeam quotes them
 ```
 
-`planOffers` reads Moonbeam's 402 answer, so nothing is minted or paid. `agentSales(t, 'mcp.digest')` reads what an agent's
+Two plans are sold: Listed at 99 USDC and Studio at 199 USDC for 30 days (on the quote they are `builder` and `team`; the quote
+also names a smaller `starter`). `planOffers` reads Moonbeam's 402 answer, so nothing is minted or paid; `subscribe(t, plan)` from
+`./x402` returns the quote your wallet signs. `register` takes one free key per caller a day. `agentSales(t, 'mcp.digest')` reads what an agent's
 class wall sold, by day and buying market, and where each seller share stands.
 
 ### Where it is listed, what listing did, and the plan to list it

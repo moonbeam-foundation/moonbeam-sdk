@@ -162,6 +162,24 @@ export async function tenantKeys(t: OnboardTransport): Promise<{ keys: Record<st
   return { keys: j.keys ?? [], recentChanges: j.recent_changes ?? [], body: j as Record<string, unknown> };
 }
 
+// ── key ───────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+/** A free key and its tenant, as `POST /register` answers them. The keys are shown once: keep them. */
+export type Registered = { key: string; sandboxKey: string | null; tenantId: string | null; body: Record<string, unknown> };
+/**
+ * Your free key in one call (`POST /register`): no payment, nothing signed, no key needed. Moonbeam gives one free tenant per
+ * caller a day; a second call that day is refused (`already_registered`, a MarketError carrying how to recover with your wallet).
+ * Send the returned `key` as MOONBEAM_API_KEY; the plan that opens the list step is read with `planOffers` and `subscribe`.
+ */
+export async function register(t: OnboardTransport, o: { walletAddress?: string; agentId?: string } = {}): Promise<Registered> {
+  const body = { ...(o.walletAddress ? { wallet_address: o.walletAddress } : {}), ...(o.agentId ? { agent_id: o.agentId } : {}) };
+  const { apiKey: _held, ...keyless } = t;
+  const j = await call<{ tenant?: { id?: string }; keys?: { live?: string; sandbox?: string } }>(keyless, 'POST', '/register', body);
+  const key = j.keys?.live;
+  if (typeof key !== 'string' || !key) throw new MarketError(502, 'POST /register', { ok: false, code: 'no_key', error: 'the answer carries no key' });
+  return { key, sandboxKey: j.keys?.sandbox ?? null, tenantId: j.tenant?.id ?? null, body: j as Record<string, unknown> };
+}
+
 // ── plans ─────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 export type PlanOffer = { plan: string; usdc: number; includes_usdc: number | null; per_minute: number | null; days: number };
