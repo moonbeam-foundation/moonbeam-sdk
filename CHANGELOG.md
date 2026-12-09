@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.13.11 (2026-12-09)
+
+- **`register(t)` mints your free key** (`POST /register`: no payment, nothing signed, no key sent). A new developer goes from install
+  to a key to `planOffers` and `subscribe`'s quote in documented calls. The README says what is sold (Listed 99, Studio 199 USDC for 30
+  days) and no longer names a third plan; replay tests cover `register` and `subscribe`'s 402.
+
 ## 0.13.10 (2026-12-03)
 
 - **Mainnet settlements are recorded fixtures.** The I/O coverage matrix gains a fourth source beside live, devnet-ledger and contract:

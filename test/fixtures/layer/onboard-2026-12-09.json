@@ -1,0 +1,215 @@
+{
+ "schema": "moonbeam.sdk.layer-fixtures.v1",
+ "recorded": "2026-12-09",
+ "why": "The first steps of a new developer, replayed: a free key in one call, then the plan quote a wallet signs. subscribe-keyless is the layer's own 402 answer to the SDK's subscribePlan body (payTo masked). register-key has the shape the layer documents for POST /register (a free tenant is one per caller a day, so it is not re-recorded each run); its keys are placeholders.",
+ "fixtures": [
+  {
+   "name": "register-key",
+   "op": "POST register",
+   "source": "contract",
+   "request": {
+    "method": "POST",
+    "path": "/v1/register",
+    "body": {}
+   },
+   "response": {
+    "status": 201,
+    "body": {
+     "ok": true,
+     "tenant": {
+      "id": "tn_io_replay"
+     },
+     "keys": {
+      "live": "io-replay-live-key",
+      "sandbox": "io-replay-sandbox-key"
+     },
+     "cockpit_url": "https://example.invalid/cockpit"
+    }
+   }
+  },
+  {
+   "name": "register-twice",
+   "op": "POST register",
+   "source": "live",
+   "request": {
+    "method": "POST",
+    "path": "/v1/register",
+    "body": {}
+   },
+   "response": {
+    "status": 429,
+    "body": {
+     "ok": false,
+     "code": "already_registered",
+     "error": "one free tenant per caller a day",
+     "retry_after_seconds": 3600,
+     "recover": {
+      "how": "sign with your wallet and post the proof to /v1/register"
+     }
+    }
+   }
+  },
+  {
+   "name": "subscribe-keyless",
+   "op": "POST access/subscribe",
+   "source": "live",
+   "request": {
+    "method": "POST",
+    "path": "/v1/access/subscribe",
+    "body": {
+     "chainId": 8453,
+     "usdc": 1,
+     "create_key": false
+    }
+   },
+   "response": {
+    "status": 402,
+    "body": {
+     "ok": false,
+     "code": "payment_required",
+     "schema": "taifoon.access.subscribe.v1",
+     "subscribed": false,
+     "offer": {
+      "kind": "balance",
+      "id": "topup",
+      "usdc": 1,
+      "units": "1000000",
+      "buys": {
+       "read": 2000000
+      },
+      "what": "1 USDC on the key's balance, for every metered call at its list price: LLM inference on any model of GET https://coord.taifoon.dev/v1/models (its price per 1M tokens in and out; POST https://coord.taifoon.dev/v1/chat/completions with the key) or 2,000,000 RPC reads (every chain, the archive chains included, past the free 1,000 calls a day); it does not end"
+     },
+     "monthly": {
+      "how": "for steady use, a 30-day plan gives more use than the same dollars as a balance: the same POST with { \"plan\": \"<plan>\" }, paid the same way; it is spent before the balance",
+      "plans": [
+       {
+        "plan": "starter",
+        "usdc": 29,
+        "includes_usdc": 32,
+        "per_minute": 300,
+        "days": 30,
+        "body": {
+         "plan": "starter"
+        }
+       },
+       {
+        "plan": "builder",
+        "usdc": 99,
+        "includes_usdc": 110,
+        "per_minute": 1000,
+        "days": 30,
+        "body": {
+         "plan": "builder"
+        }
+       },
+       {
+        "plan": "team",
+        "usdc": 199,
+        "includes_usdc": 240,
+        "per_minute": 3000,
+        "days": 30,
+        "body": {
+         "plan": "team"
+        }
+       }
+      ]
+     },
+     "x402Version": 2,
+     "api_key": null,
+     "accepts": [
+      {
+       "scheme": "exact",
+       "network": "eip155:8453",
+       "amount": "1000000",
+       "maxAmountRequired": "1000000",
+       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+       "payTo": "0x1212121212121212121212121212121212121212",
+       "maxTimeoutSeconds": 300,
+       "description": "Prepaid credit for LLM inference on daisyrose-27b, deepseek-v3.1-base, deepseek-v3.2, deepseek-v4-flash, deepseek-v4-flash-0731, deepseek-v4-flash-vision-exp, deepseek-v4-pro, deepseek-v4-pro-0813 and every model of GET https://coord.taifoon.dev/v1/models. One x402 payment from 1 USDC credits the paying wallet, or the key that sends it; each call then draws from it (SIGN-IN-WITH-X or X-API-Key on POST https://coord.taifoon.dev/v1/chat/completions).",
+       "mimeType": "application/json",
+       "extra": {
+        "name": "USD Coin",
+        "version": "2"
+       }
+      },
+      {
+       "scheme": "exact",
+       "network": "eip155:42161",
+       "amount": "1000000",
+       "maxAmountRequired": "1000000",
+       "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+       "payTo": "0x1212121212121212121212121212121212121212",
+       "maxTimeoutSeconds": 300,
+       "description": "Prepaid credit for LLM inference on daisyrose-27b, deepseek-v3.1-base, deepseek-v3.2, deepseek-v4-flash, deepseek-v4-flash-0731, deepseek-v4-flash-vision-exp, deepseek-v4-pro, deepseek-v4-pro-0813 and every model of GET https://coord.taifoon.dev/v1/models. One x402 payment from 1 USDC credits the paying wallet, or the key that sends it; each call then draws from it (SIGN-IN-WITH-X or X-API-Key on POST https://coord.taifoon.dev/v1/chat/completions).",
+       "mimeType": "application/json",
+       "extra": {
+        "name": "USD Coin",
+        "version": "2"
+       }
+      },
+      {
+       "scheme": "exact",
+       "network": "eip155:5042",
+       "amount": "1000000",
+       "maxAmountRequired": "1000000",
+       "asset": "0x3600000000000000000000000000000000000000",
+       "payTo": "0x1212121212121212121212121212121212121212",
+       "maxTimeoutSeconds": 300,
+       "description": "Prepaid credit for LLM inference on daisyrose-27b, deepseek-v3.1-base, deepseek-v3.2, deepseek-v4-flash, deepseek-v4-flash-0731, deepseek-v4-flash-vision-exp, deepseek-v4-pro, deepseek-v4-pro-0813 and every model of GET https://coord.taifoon.dev/v1/models. One x402 payment from 1 USDC credits the paying wallet, or the key that sends it; each call then draws from it (SIGN-IN-WITH-X or X-API-Key on POST https://coord.taifoon.dev/v1/chat/completions).",
+       "mimeType": "application/json",
+       "extra": {
+        "name": "USDC",
+        "version": "2"
+       }
+      },
+      {
+       "scheme": "exact",
+       "network": "eip155:4663",
+       "amount": "1000000",
+       "maxAmountRequired": "1000000",
+       "asset": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+       "payTo": "0x1212121212121212121212121212121212121212",
+       "maxTimeoutSeconds": 300,
+       "description": "Prepaid credit for LLM inference on daisyrose-27b, deepseek-v3.1-base, deepseek-v3.2, deepseek-v4-flash, deepseek-v4-flash-0731, deepseek-v4-flash-vision-exp, deepseek-v4-pro, deepseek-v4-pro-0813 and every model of GET https://coord.taifoon.dev/v1/models. One x402 payment from 1 USDC credits the paying wallet, or the key that sends it; each call then draws from it (SIGN-IN-WITH-X or X-API-Key on POST https://coord.taifoon.dev/v1/chat/completions).",
+       "mimeType": "application/json",
+       "extra": {
+        "name": "Global Dollar",
+        "version": "1"
+       }
+      },
+      {
+       "scheme": "exact",
+       "network": "eip155:143",
+       "amount": "1000000",
+       "maxAmountRequired": "1000000",
+       "asset": "0x754704Bc059F8C67012fEd69BC8A327a5aafb603",
+       "payTo": "0x1212121212121212121212121212121212121212",
+       "maxTimeoutSeconds": 300,
+       "description": "Prepaid credit for LLM inference on daisyrose-27b, deepseek-v3.1-base, deepseek-v3.2, deepseek-v4-flash, deepseek-v4-flash-0731, deepseek-v4-flash-vision-exp, deepseek-v4-pro, deepseek-v4-pro-0813 and every model of GET https://coord.taifoon.dev/v1/models. One x402 payment from 1 USDC credits the paying wallet, or the key that sends it; each call then draws from it (SIGN-IN-WITH-X or X-API-Key on POST https://coord.taifoon.dev/v1/chat/completions).",
+       "mimeType": "application/json",
+       "extra": {
+        "name": "USDC",
+        "version": "2"
+       }
+      },
+      {
+       "scheme": "exact",
+       "network": "eip155:43114",
+       "amount": "1000000",
+       "maxAmountRequired": "1000000",
+       "asset": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
+       "payTo": "0x1212121212121212121212121212121212121212",
+       "maxTimeoutSeconds": 300,
+       "description": "Prepaid credit for LLM inference on daisyrose-27b, deepseek-v3.1-base, deepseek-v3.2, deepseek-v4-flash, deepseek-v4-flash-0731, deepseek-v4-flash-vision-exp, deepseek-v4-pro, deepseek-v4-pro-0813 and every model of GET https://coord.taifoon.dev/v1/models. One x402 payment from 1 USDC credits the paying wallet, or the key that sends it; each call then draws from it (SIGN-IN-WITH-X or X-API-Key on POST https://coord.taifoon.dev/v1/chat/completions).",
+       "mimeType": "application/json",
+       "extra": {
+        "name": "USD Coin",
+        "version": "2"
+       }
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

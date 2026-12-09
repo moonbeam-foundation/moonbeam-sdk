@@ -41,6 +41,7 @@
  *   listStatus(t, ref)            GET  /list/:id            where it stands on each of the three (null: never listed)
  *   pauseListing · resumeListing · delistListing   POST /agent-listings/:id[/publish]   pause, go live again, delist for good
  *   register8004Calls(t, id)      GET  /agent-listings/:id + POST /assurance/call   register(agentURI) unsigned, for your wallet
+ *   register(t)                   POST /register            your free key in one call: no payment, nothing signed (shown once)
  *   usage(t) · tenantKeys(t)      GET  /access/usage · /tenant/keys   what your key used; your tenant's keys (keyed)
  *   planOffers(t)                 POST /access/subscribe    the plans and the top-up from the 402 answer: nothing paid or minted
  *   agentSales(t, ref)            the sale run's slices     what an agent sold, by day and market, and where each share stands
@@ -269,7 +270,7 @@ export async function keyStanding(t: OnboardTransport): Promise<{ plan: Record<s
 }
 
 // ── the journey, the sale's reads, every venue, and one sale stop by stop ───────────────────────────────────────────────
-export { LIST_MARKETS, LIST_ALL_MARKETS, LIST_MARKET_OF, listApproval, listIdOf, listOn, listStatus, pauseListing, resumeListing, delistListing, MAX_INLINE_URI, inlineRegistration, register8004Calls, usage, tenantKeys, planOffers, agentSales, olasRequest } from './journey.js';
+export { LIST_MARKETS, LIST_ALL_MARKETS, LIST_MARKET_OF, listApproval, listIdOf, listOn, listStatus, pauseListing, resumeListing, delistListing, MAX_INLINE_URI, inlineRegistration, register8004Calls, register, usage, tenantKeys, planOffers, agentSales, olasRequest } from './journey.js';
 export type { ListMarket, ListRow, ListView, PlanOffer, Share, SaleRow, SaleSlice } from './journey.js';
 export { saleLedger, payoutQueues, vaultPolicy, vaultArmState, armVault, claimablePayouts, salePaid, saleRecord, agentPayTo } from './sale.js';
 export type { QueueDepth, VaultRule, ClaimablePayout, SalePaid, PayTo } from './sale.js';
