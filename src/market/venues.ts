@@ -32,7 +32,12 @@ export type RegisterCohorts = { source: string | null; approved_on: string | nul
   journey?: { source: string; agents: string[]; read_at: string | null } };
 /** _LIST_MARKET_v1_: per venue, the market id of the one list step that lists an agent there, and whether it is a directory (listed by default). */
 export type ListMarketRow = { market: string; directory: boolean };
-export type RegisterSnapshot = { source: string | null; read_on: string | null; cohorts?: RegisterCohorts; list_markets?: Record<string, ListMarketRow>; markets: RegisterMarket[] };
+/** _LIST_VENUES_v1_: a venue a listing reaches; `market` is null where the one list step has no market there. */
+export type ListVenueRow = { market: string | null; directory: boolean };
+/** _LIST_VENUES_v1_: the venues a listing reaches, read from coord (scripts/list-venues-lib.mjs): how many venues its register holds, how
+ *  many have a live list step, and the rows kept. */
+export type ListVenues = { rule: string; registry: number; list_live: number; rows: Record<string, ListVenueRow> };
+export type RegisterSnapshot = { source: string | null; read_on: string | null; cohorts?: RegisterCohorts; list_venues?: ListVenues; markets: RegisterMarket[] };
 
 export const VENUE_IDS = Object.freeze(['x402-base', 'erc8183-base', 'memoacp-base', 'bitagent-base', 'olas-base', 'near-agent-market', 'a2a', 'mcp', 'erc8004', 'workflow-nodes'] as const);
 export type VenueId = (typeof VENUE_IDS)[number];

@@ -7,14 +7,19 @@ import { MarketError, call, needKey, query, seg } from './http.js';
 import { jobCalls, publishListing, readListing, type Listing, type ListingView, type PlannedCall } from './index.js';
 import { keyedFetch } from '../core/keyed.js';
 import { VENUE_REGISTER } from './venues-data.js';
-import type { ListMarketRow } from './venues.js';
+import type { ListMarketRow, ListVenueRow } from './venues.js';
 
 // ── list ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-// _LIST_MARKET_v1_ (2026-11-22): the list step's markets are coord's venue rows that carry list_market (lang/cue/venues-registry.cue),
-// snapshotted in venues-register.json; nothing here types them. A directory row (ERC-8004, MCP Registry, A2A Registry) is listed by
-// default; a market row (Virtuals ACP) when it is named, and it also lists an outside seller by its board row.
-const LIST_ROWS: Readonly<Record<string, ListMarketRow>> = VENUE_REGISTER.list_markets ?? {};
+// _LIST_VENUES_v1_: the venues a listing reaches are coord's agent venues whose list step is live, and the venues coord's one list step
+// has a market on, snapshotted in venues-register.json list_venues (scripts/gen-venues.mjs, scripts/list-venues-lib.mjs); nothing here
+// types them. _LIST_MARKET_v1_ (2026-11-22): the list step's markets are those rows' list_market (lang/cue/venues-registry.cue). A
+// directory row (ERC-8004, MCP Registry, A2A Registry) is listed by default; a market row (Virtuals ACP) when it is named, and it also
+// lists an outside seller by its board row.
+const LIST_VENUE_ROWS: Readonly<Record<string, ListVenueRow>> = VENUE_REGISTER.list_venues?.rows ?? {};
+const LIST_ROWS: Readonly<Record<string, ListMarketRow>> = Object.fromEntries(Object.entries(LIST_VENUE_ROWS).filter((e): e is [string, ListMarketRow] => e[1].market !== null));
+/** Every venue a listing reaches, by its venue id: coord's agent venues whose list step is live, and each venue the list step has a market on. */
+export const LIST_STEP_VENUES: readonly string[] = Object.freeze(Object.keys(LIST_VENUE_ROWS));
 /** Every market the list step lists on, by the venue it lists on (`LIST_MARKET_OF['erc8183-base']` is Virtuals ACP's). */
 export const LIST_MARKET_OF: Readonly<Record<string, string>> = Object.freeze(Object.fromEntries(Object.entries(LIST_ROWS).map(([venue, r]) => [venue, r.market])));
 /** The markets the list step lists on when none is named: the directories, where agents are found (ERC-8004 on Base, MCP, A2A). */
@@ -89,6 +94,22 @@ export async function listStatus(t: OnboardTransport, ref: string): Promise<List
     if (e instanceof MarketError && e.status === 404) return null;
     throw e;
   }
+}
+/** Why the plan of a listing leaves out a venue it reaches: the one list step has no market there. */
+export type ListReachReason = 'no_list_market';
+/** One venue of a listing's plan: planned on the list step's market there (with its row when the step was asked), or refused with why. */
+export type ListReach = { venue: string; market: string | null; plan: 'planned' | 'refused'; reason: ListReachReason | null; row: ListRow | null };
+/** The plan of a listing on every venue it reaches (`LIST_STEP_VENUES`), from its list step's record, or none when never listed. Pure. */
+export function listReachOf(view: ListView | null): ListReach[] {
+  return LIST_STEP_VENUES.map((venue) => {
+    const market = LIST_VENUE_ROWS[venue]?.market ?? null;
+    if (market === null) return { venue, market, plan: 'refused', reason: 'no_list_market', row: null };
+    return { venue, market, plan: 'planned', reason: null, row: view?.markets?.[market] ?? null };
+  });
+}
+/** The plan of a listing on every venue it reaches, read from its list step (`GET /list/:id`). Public; nothing is asked or sent. */
+export async function listReach(t: OnboardTransport, ref: string): Promise<ListReach[]> {
+  return listReachOf(await listStatus(t, ref));
 }
 /** The one step a person takes on a venue's listing now (the account holder's approval), or null: its words, its link and when it ends. Pure. */
 export function listApproval(view: ListView | null, venue: string): { step: string; url: string; expires_at: string | null } | null {
