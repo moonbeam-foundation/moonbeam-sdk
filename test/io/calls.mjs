@@ -25,9 +25,9 @@ export const SELLER = '0x00000000000000000000000000000000000000b2';
 
 /** the market ids GET /venues/:id names */
 const VENUE_MARKET = { 'x402-base': 'x402', 'erc8183-base': 'erc8183' };
-/** the list step's market for each venue, from coord's venue rows (_LIST_MARKET_v1_: venues-register.json list_markets), never typed here */
-const LIST_ROWS = JSON.parse(readFileSync(new URL('../../src/market/venues-register.json', import.meta.url), 'utf8')).list_markets;
-const LIST_MARKET = Object.fromEntries(Object.entries(LIST_ROWS).map(([venue, r]) => [venue, r.market]));
+/** the list step's market for each venue, from coord's venue rows (_LIST_MARKET_v1_: venues-register.json list_venues), never typed here */
+const LIST_ROWS = JSON.parse(readFileSync(new URL('../../src/market/venues-register.json', import.meta.url), 'utf8')).list_venues.rows;
+const LIST_MARKET = Object.fromEntries(Object.entries(LIST_ROWS).filter(([, r]) => r.market).map(([venue, r]) => [venue, r.market]));
 /** the agent a market lists: the house agent's ERC-8004 id on a directory; an outside seller's board row on a market venue (ax1.vc, the first cohort) */
 export const BOARD_AGENT = 'x402:6571678d37f0';
 /** Moonbeam's house agent On-chain Reads (ERC-8004 8453:1176098): listed on the directories and markets by Moonbeam, read back on each */

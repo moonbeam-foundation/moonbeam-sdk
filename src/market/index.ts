@@ -39,6 +39,7 @@
  *   JOURNEY (./journey.ts: list, manage, register, measure, plans, sales)
  *   listOn(t, ref, markets?)      POST /list                list an agent on ERC-8004, the MCP Registry and the A2A Registry (plan key)
  *   listStatus(t, ref)            GET  /list/:id            where it stands on each of the three (null: never listed)
+ *   listReach(t, ref)             GET  /list/:id            the plan on every venue a listing reaches: planned on a list-step market, else refused with why
  *   pauseListing · resumeListing · delistListing   POST /agent-listings/:id[/publish]   pause, go live again, delist for good
  *   register8004Calls(t, id)      GET  /agent-listings/:id + POST /assurance/call   register(agentURI) unsigned, for your wallet
  *   register(t)                   POST /register            your free key in one call: no payment, nothing signed (shown once)
@@ -270,13 +271,13 @@ export async function keyStanding(t: OnboardTransport): Promise<{ plan: Record<s
 }
 
 // ── the journey, the sale's reads, every venue, and one sale stop by stop ───────────────────────────────────────────────
-export { LIST_MARKETS, LIST_ALL_MARKETS, LIST_MARKET_OF, listApproval, listIdOf, listOn, listStatus, pauseListing, resumeListing, delistListing, MAX_INLINE_URI, inlineRegistration, register8004Calls, register, usage, tenantKeys, planOffers, agentSales, olasRequest } from './journey.js';
-export type { ListMarket, ListRow, ListView, PlanOffer, Share, SaleRow, SaleSlice } from './journey.js';
+export { LIST_MARKETS, LIST_ALL_MARKETS, LIST_MARKET_OF, LIST_STEP_VENUES, listReach, listReachOf, listApproval, listIdOf, listOn, listStatus, pauseListing, resumeListing, delistListing, MAX_INLINE_URI, inlineRegistration, register8004Calls, register, usage, tenantKeys, planOffers, agentSales, olasRequest } from './journey.js';
+export type { ListMarket, ListReach, ListReachReason, ListRow, ListView, PlanOffer, Share, SaleRow, SaleSlice } from './journey.js';
 export { saleLedger, payoutQueues, vaultPolicy, vaultArmState, armVault, claimablePayouts, salePaid, saleRecord, agentPayTo } from './sale.js';
 export type { QueueDepth, VaultRule, ClaimablePayout, SalePaid, PayTo } from './sale.js';
 export { VENUES, VENUE_IDS, VENUE_STEPS, VENUES_READ_ON, VENUE_EVIDENCE_OF, MAINNET_IO_OF, MOONBEAM_LISTS_ON, listsOn, provenOnMainnet, venueById, venues } from './venues.js';
 export { VENUE_MAINNET } from './venue-mainnet-data.js';
-export type { Venue, VenueId, VenueLive, VenueState, VenueStep, VenueStepRow, ListedBy, SdkCall, RegisterWord, RegisterSnapshot, RegisterCohorts } from './venues.js';
+export type { Venue, VenueId, VenueLive, VenueState, VenueStep, VenueStepRow, ListedBy, SdkCall, RegisterWord, RegisterSnapshot, RegisterCohorts, ListVenueRow, ListVenues } from './venues.js';
 // _VENUE_TRUTH_v1_: each cohort's own list / take / settle on every venue
 export { COHORT_IDS, COHORT_ALIASES, COHORT_STEPS, PUBLIC_STATES, cohortIdOf, cohortOf, cohortsOf, withAliases, capState, publicStateOf, STEP_FEATURE, MARK_STATE, markOf } from './cohorts.js';
 export type { CohortId, DeprecatedCohortId, CohortRows, CohortState, CohortStep, CohortFacts, CohortStepRow, CohortSource, VenueCohort, PublicState, MainnetProof, MainnetProofs, FeatureId, FeatureMark, FeatureRead, JourneyRead } from './cohorts.js';
