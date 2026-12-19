@@ -1,21 +1,24 @@
 // _STATE_TABLE_v1_: the typed state table of the commerce machine, pure parts. scripts/gen-states.mjs does the reading and writing.
 // The machine is vendored in scripts/coord-lang/commerce-machine.public.json (never edited here). The table keeps only a state's id, step,
-// kind, led, label, its one GET read and the legal moves; every text field of the machine stays out of the published package.
+// kind, led, label, its one GET read, the one call that enters it (move) and the legal moves; every text field of the machine stays out of the published package.
 export const RULE = '_STATE_TABLE_v1_';
 export const SOURCE = 'scripts/coord-lang/commerce-machine.public.json';
 
-/** "GET /v1/listings/:id" -> { method: 'GET', path: '/v1/listings/:id' } */
-export function readOf(op) {
-  const m = /^(GET) (\/v1\/[A-Za-z0-9_\-/:.]+)$/.exec(op ?? '');
-  if (!m) throw new Error(`a state read must be a GET /v1 route, got ${JSON.stringify(op)}`);
+/** "GET /v1/listings/:id" -> { method: 'GET', path: '/v1/listings/:id' }; a `method` other than the one named is refused */
+export function opOf(op, method) {
+  const m = new RegExp(`^(${method}) (\\/v1\\/[A-Za-z0-9_\\-/:.]+)$`).exec(op ?? '');
+  if (!m) throw new Error(`a state ${method === 'GET' ? 'read' : 'move'} must be a ${method} /v1 route, got ${JSON.stringify(op)}`);
   return { method: m[1], path: m[2] };
 }
+export const readOf = (op) => opOf(op, 'GET');
+/** the call that enters a state ("POST /v1/settle"); null for a state the machine enters by no call of ours */
+export const moveOf = (op) => (op == null ? null : opOf(op, 'POST'));
 
 /** the state table from the machine's public projection: its states and moves, in its order */
 export function buildStates(machine) {
   if (machine?.schema !== 'moonbeam.machine.public.v1' || !Array.isArray(machine?.states) || !Array.isArray(machine?.moves)) throw new Error('not the public commerce machine (moonbeam.machine.public.v1: states, moves)');
   const states = machine.states.map((s) => ({
-    id: s.id, step: s.step, kind: s.kind, led: s.led ?? null, label: s.label, read: readOf(s.read),
+    id: s.id, step: s.step, kind: s.kind, led: s.led ?? null, label: s.label, read: readOf(s.read), move: moveOf(s.move),
   }));
   const ids = new Set(states.map((s) => s.id));
   if (ids.size !== states.length) throw new Error('duplicate state id in the machine');

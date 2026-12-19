@@ -48,8 +48,8 @@ describe('states: the table is the machine\'s', () => {
   it('every move joins two states of the table', () => {
     for (const m of MOVES) { expect(() => stateOf(m.from)).not.toThrow(); expect(() => stateOf(m.to)).not.toThrow(); }
   });
-  it('the published table carries no text but id, step, kind, led, label, read', () => {
-    for (const s of STATES) expect(Object.keys(s).sort()).toEqual(['id', 'kind', 'label', 'led', 'read', 'step']);
+  it('the published table carries no text but id, step, kind, led, label, read, move', () => {
+    for (const s of STATES) expect(Object.keys(s).sort()).toEqual(['id', 'kind', 'label', 'led', 'move', 'read', 'step']);
     for (const m of MOVES) expect(Object.keys(m).sort()).toEqual(['from', 'to']);
   });
   it('a read that is not a GET /v1 route is refused at generation', () => {

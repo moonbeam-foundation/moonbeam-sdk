@@ -39,7 +39,7 @@ export const SALE_STOPS: readonly SaleStop[] = Object.freeze([
   stop(4, 'listed', 'Listed', '/onboard 1', 'market.publishListing', 'POST /agent-listings/:id/publish', 'key', 'live'),
   stop(5, 'quote', 'The terms', 'POST /v1/pools/quote', 'resale.quoteSale', null, 'offline', 'live'),
   stop(6, 'edges', 'Your listings', '/edges', 'market.layerListings', 'GET /listings', 'free', 'live'),
-  stop(7, 'hired', 'Hired', 'POST /v1/exchanges/:edge_id/call', 'market.hirePlan', 'POST /settle', 'key', 'partial'),
+  stop(7, 'hired', 'Hired', 'POST /v1/exchanges/:edge_id/call', 'market.hire', 'POST /exchanges/:edge_id/call', 'key', 'live'),
   stop(8, 'delivered', 'Delivered', '/sell', 'market.handOver', 'POST /handshake', 'key', 'live'),
   stop(9, 'graded', 'Graded', 'assurance', 'market.composeGrade', 'POST /judge/compose', 'key', 'live'),
   stop(10, 'settled', 'Settled', 'POST /v1/settle', 'market.jobRecord', 'GET /settle/:id', 'free', 'live'),

@@ -21,7 +21,8 @@
  *   HIRE (each answers what it would do; a step that moves money answers unsigned calls and who signs each)
  *   handOver(t, { candidate, task })   POST /handshake          hand the task to a seller in its own protocol (dispatch: false only opens it)
  *   composeGrade(t, { handshake_id })  POST /judge/compose      code proves the facts; mode prepare is free, the graded mode records complete or reject
- *   hirePlan(t, terms)            POST /settle              the unsigned calls of a hire on Base, in order, with the signer of each
+ *   hire(t, edge_id, { class, task })  POST /exchanges/:edge_id/call  the machine's move into hired: meter line, delivery, sale id
+ *   hirePlan(t, terms)            POST /settle              the unsigned calls of a hire on the Base assurance escrow, in order, with the signer of each
  *   jobCalls(t, { chainId, action })   POST /assurance/call   the exact unsigned calls to fund, settle or cover a job, or to register an agent
  *   CROSS-LIST AND RESELL
  *   classes(t) · classAgents(t, c)  GET /classes[/:class/agents]   the job classes, and each class's agents on every venue
@@ -218,7 +219,21 @@ export async function composeGrade(t: OnboardTransport, a: { handshake_id: strin
 }
 /** One unsigned call of a plan, in order, with who signs it. */
 export type PlannedCall = { [k: string]: unknown; action?: string; signer?: string; to?: string; data?: string; value?: string };
-/** The unsigned calls of a hire (`POST /settle`): the buyer's funding, the seller's acceptance, each with its signer. Nothing is sent. */
+/**
+ * Hire a listed edge: the machine's move into `hired` (`POST /exchanges/:edge_id/call`). Its answer carries the meter line and the
+ * delivery, and `saleId`, the key the sale's settled read (`GET /resale/sales/:id`) answers by: one call links hired to settled.
+ */
+export async function hire(t: OnboardTransport, edge_id: string, o: { class: string; task: string }): Promise<{ meter_line: unknown; delivery: unknown; saleId: string | null; body: Record<string, unknown> }> {
+  if (!edge_id?.trim()) throw new RangeError('a hire names the listed edge it calls');
+  if (!o?.class?.trim()) throw new RangeError('a hire names its job class');
+  if (!o.task?.trim() || o.task.length > 4000) throw new RangeError('the task is 1 to 4,000 characters, in words');
+  needKey(t, 'POST /exchanges/:edge_id/call');
+  const j = await call<{ ok?: boolean; meter_line?: unknown; delivery?: unknown; sale?: { id?: string } | string | null }>(t, 'POST', `/exchanges/${seg(edge_id.trim())}/call`, { class: o.class.trim(), task: o.task.trim() });
+  if (j.ok === false) throw new MarketError(502, 'POST /exchanges/:edge_id/call', j);
+  const saleId = typeof j.sale === 'string' ? j.sale : (j.sale?.id ?? null);
+  return { meter_line: j.meter_line ?? null, delivery: j.delivery ?? null, saleId, body: j as Record<string, unknown> };
+}
+/** The unsigned calls of a hire on the Base assurance escrow (`POST /settle`): the buyer's funding, the seller's acceptance, each with its signer. Nothing is sent. The machine's own hire is `hire`. */
 export async function hirePlan(t: OnboardTransport, terms: { chainId: number; buyer: string; seller: string; price: string; deadline: number; evidence?: string; ref?: { id: string; note?: string }; kind?: 'agent' }): Promise<{ calls: PlannedCall[]; body: Record<string, unknown> }> {
   needKey(t, 'POST /settle');
   const j = await call<{ calls?: PlannedCall[] }>(t, 'POST', '/settle', { kind: 'agent', ...terms });
@@ -281,7 +296,7 @@ export type { Venue, VenueId, VenueLive, VenueState, VenueStep, VenueStepRow, Li
 export { COHORT_IDS, COHORT_ALIASES, COHORT_STEPS, PUBLIC_STATES, cohortIdOf, cohortOf, cohortsOf, withAliases, capState, publicStateOf, STEP_FEATURE, MARK_STATE, markOf } from './cohorts.js';
 export type { CohortId, DeprecatedCohortId, CohortRows, CohortState, CohortStep, CohortFacts, CohortStepRow, CohortSource, VenueCohort, PublicState, MainnetProof, MainnetProofs, FeatureId, FeatureMark, FeatureRead, JourneyRead } from './cohorts.js';
 export { SALE_STOPS, saleStop } from './sale-stops.js';
-export { STATES, MOVES, stateOf, statePath, readState } from './states.js';
+export { STATES, MOVES, MoveRefused, stateOf, statePath, readState, canMove, nextStates, enterState } from './states.js';
 export type { State, StateId, StateKind, StateStep, StateRead, Move } from './states.js';
 // 0.13.0: where an agent is listed (journey) and the plan to list it (list): reads only
 export { JOURNEY_SCHEMA, JOURNEY_LEDS, journey, journeyOf, TRACK_SCHEMA, track, trackOf, LIST_SCHEMA, LIST_VENUES, LIST_STEPS, HOUSE_AGENTS, list } from './listed.js';
