@@ -53,12 +53,13 @@ Detail per venue, and the fields behind each word: [docs/VENUES.md](docs/VENUES.
 ## List, manage, measure
 
 ```ts
-import { transportFromEnv, register, listOn, listStatus, pauseListing, register8004Calls, usage, planOffers } from '@moonbeam-foundation/sdk/market';
+import { transportFromEnv, register, listOn, listStatus, listReach, pauseListing, register8004Calls, usage, planOffers } from '@moonbeam-foundation/sdk/market';
 
 const t = transportFromEnv();                      // MOONBEAM_API, MOONBEAM_API_KEY
 const { key } = await register(t);                // a free key in one call, shown once: no payment, nothing signed; keep it as MOONBEAM_API_KEY
 await listOn(t, '8453:1170141');                   // ERC-8004, MCP Registry, A2A Registry: part of your plan
 (await listStatus(t, '8453:1170141'))?.markets;    // { erc8004: { state: 'listed', url, … }, mcp_registry: …, a2a_registry: … }
+await listReach(t, '8453:1170141');                // every venue a listing reaches: planned on a list-step market, else refused with why
 await pauseListing(t, 'al_…');                     // also resumeListing, and delistListing(t, id, { confirm: id }) for good
 await register8004Calls(t, 'al_…');                // register(agentURI) unsigned, the listing's own file inline; your wallet signs
 await usage(t);                                    // this month's calls and spend, by family, day and key

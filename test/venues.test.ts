@@ -215,6 +215,42 @@ describe('the journey as calls', () => {
     await expect(market.listOn(t, BOARD, [virtuals], { custom: { offerings: [{ name: 'x', priceUsdc: -1 }] } })).rejects.toThrow(/positive/);
     expect(seen).toHaveLength(2);
   });
+  it('_LIST_VENUES_v1_: a listing reaches every agent venue whose list step coord reads live, counted from the register', async () => {
+    const lv = VENUE_REGISTER.list_venues!;
+    // the snapshot's counts are coord's: its venue rows, those with a live list step, and the venues kept
+    expect(lv.registry).toBeGreaterThan(lv.list_live);
+    expect(market.LIST_STEP_VENUES).toEqual(Object.keys(lv.rows));
+    expect(market.LIST_STEP_VENUES.length).toBeGreaterThan(Object.keys(market.LIST_MARKET_OF).length);
+    for (const v of Object.keys(market.LIST_MARKET_OF)) expect(market.LIST_STEP_VENUES).toContain(v);
+    // the plan names every venue: planned on the list step's market, refused with its reason where the step has none
+    const plan = market.listReachOf(null);
+    expect(plan.map((p) => p.venue)).toEqual(market.LIST_STEP_VENUES);
+    for (const p of plan) expect(p).toEqual(lv.rows[p.venue]!.market
+      ? { venue: p.venue, market: lv.rows[p.venue]!.market, plan: 'planned', reason: null, row: null }
+      : { venue: p.venue, market: null, plan: 'refused', reason: 'no_list_market', row: null });
+    // read from the list step's record (public, nothing sent): a planned market carries its row
+    const mcp = market.LIST_MARKET_OF['mcp']!;
+    const row: market.ListRow = { state: 'listed', why: null, url: 'https://registry.example/x', tx: null };
+    const { t, seen } = transport(() => [200, { list: { id: lst(REF), agent: { ref: REF, name: 'x', class: null, offer_usdc: null }, markets: { [mcp]: row } } }], undefined);
+    const read = await market.listReach(t, REF);
+    expect(read.find((p) => p.venue === 'mcp')?.row).toEqual(row);
+    expect(seen).toEqual([expect.objectContaining({ method: 'GET', url: `https://api.example/v1/list/${lst(REF)}` })]);
+  });
+  it('_LIST_VENUES_v1_: the venues are chosen by register fields, never by name', async () => {
+    // @ts-expect-error a script module without types
+    const { listVenuesOf } = await import('../scripts/list-venues-lib.mjs');
+    const out = (list: string, standing = 'open') => ({ outbound: { steps: { list }, standing } });
+    const reg = { schema: 'taifoon.venues.registry.v1', venues: {
+      agents: { kind: 'onchain_market', pipeline: { id: 'agents' } }, dir: { kind: 'protocol', pipeline: { id: 'dir' }, list_market: 'm_dir' },
+      named: { kind: 'onchain_market', pipeline: { id: 'named' }, list_market: 'm_named' }, gpu: { kind: 'own' }, api: { kind: 'inference_api' },
+      bought: { kind: 'onchain_market', pipeline: { id: 'bought' } }, later: { kind: 'onchain_market', pipeline: { id: 'later' } }, n8n: { kind: 'workflow', pipeline: { id: 'n8n' } } } };
+    const onboard = { schema: 'taifoon.venue-onboard.v1', venues: {
+      agents: out('live'), dir: out('live'), named: out('partial'), gpu: out('live', 'ours'), api: out('live'), bought: out('live', 'buy_only'), later: out('partial'), n8n: out('live') } };
+    // live and an agent venue; or a market of the list step, its step live or not; the workflow venue under its public id
+    expect(listVenuesOf(reg, onboard)).toEqual({ rule: '_LIST_VENUES_v1_', registry: 8, list_live: 6, rows: {
+      agents: { market: null, directory: false }, dir: { market: 'm_dir', directory: true }, named: { market: 'm_named', directory: false }, 'workflow-nodes': { market: null, directory: false } } });
+    expect(() => listVenuesOf(reg, { ...onboard, venues: { ...onboard.venues, ghost: out('live') } })).toThrow(/ghost/);
+  });
   it('pause, go live again, delist (for good, confirmed)', async () => {
     const { t, seen } = transport((u, _m, b) => [200, { ok: true, listing: { id: AL, status: u.endsWith('/publish') ? 'live' : (b as { status: string }).status }, ...(u.endsWith('/publish') ? { probe: [] } : {}) }]);
     expect((await market.pauseListing(t, AL)).listing.status).toBe('paused');

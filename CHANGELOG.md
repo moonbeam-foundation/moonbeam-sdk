@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.13.12 (2026-12-16)
+
+- **A listing names every venue it reaches.** The venue snapshot reads coord's venue rows and its venue onboarding together
+  (`gen-venues.mjs --registry … --onboard …`): every agent venue whose list step coord reads live, and every venue the list step has a
+  market on, 22 of coord's 95 venues today. `LIST_STEP_VENUES` names them; `listReach(t, ref)` reads the listing's step
+  (`GET /list/:id`, public, nothing sent) and plans each one: planned on the list step's market there, with its row, or refused with
+  why (`no_list_market`). A compute, inference, RPC or own row is no agent venue in coord's register, so none is kept.
+  `LIST_MARKETS`, `LIST_ALL_MARKETS` and `LIST_MARKET_OF` are as in 0.13.11.
+
 ## 0.13.11 (2026-12-09)
 
 - **`register(t)` mints your free key** (`POST /register`: no payment, nothing signed, no key sent). A new developer goes from install

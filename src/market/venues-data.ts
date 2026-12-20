@@ -25,34 +25,99 @@ export const VENUE_REGISTER: RegisterSnapshot = {
    "read_at": "2026-11-15T20:10:22.621Z"
   }
  },
- "list_markets": {
-  "a2a": {
-   "market": "a2a_registry",
-   "directory": true
-  },
-  "bitagent-base": {
-   "market": "bitagent",
-   "directory": false
-  },
-  "erc8004": {
-   "market": "erc8004",
-   "directory": true
-  },
-  "erc8183-base": {
-   "market": "virtuals_acp",
-   "directory": false
-  },
-  "mcp": {
-   "market": "mcp_registry",
-   "directory": true
-  },
-  "near-agent-market": {
-   "market": "near_agent_market",
-   "directory": false
-  },
-  "olas-base": {
-   "market": "olas_mech",
-   "directory": false
+ "list_venues": {
+  "rule": "_LIST_VENUES_v1_",
+  "registry": 95,
+  "list_live": 34,
+  "rows": {
+   "a2a": {
+    "market": "a2a_registry",
+    "directory": true
+   },
+   "acpv3-robinhood": {
+    "market": null,
+    "directory": false
+   },
+   "bitagent-base": {
+    "market": "bitagent",
+    "directory": false
+   },
+   "erc8004": {
+    "market": "erc8004",
+    "directory": true
+   },
+   "erc8183-base": {
+    "market": "virtuals_acp",
+    "directory": false
+   },
+   "mcp": {
+    "market": "mcp_registry",
+    "directory": true
+   },
+   "moonbeam-acp": {
+    "market": null,
+    "directory": false
+   },
+   "morpheus": {
+    "market": null,
+    "directory": false
+   },
+   "workflow-nodes": {
+    "market": null,
+    "directory": false
+   },
+   "near-agent-market": {
+    "market": "near_agent_market",
+    "directory": false
+   },
+   "olas-base": {
+    "market": "olas_mech",
+    "directory": false
+   },
+   "olas-gnosis": {
+    "market": null,
+    "directory": false
+   },
+   "wormhole": {
+    "market": null,
+    "directory": false
+   },
+   "x402-arbitrum": {
+    "market": null,
+    "directory": false
+   },
+   "x402-arc": {
+    "market": null,
+    "directory": false
+   },
+   "x402-avalanche": {
+    "market": null,
+    "directory": false
+   },
+   "x402-base": {
+    "market": null,
+    "directory": false
+   },
+   "x402-incentiv": {
+    "market": null,
+    "directory": false
+   },
+   "x402-monad": {
+    "market": null,
+    "directory": false
+   },
+   "x402-robinhood": {
+    "market": null,
+    "directory": false
+   },
+   "x402-solana": {
+    "market": null,
+    "directory": false
+   },
+   "x402-starknet": {
+    "market": null,
+    "directory": false
+   }
   }
  },
  "markets": [
