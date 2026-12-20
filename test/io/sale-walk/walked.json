@@ -1,0 +1,10 @@
+{
+ "x402-base": ["listed", "hired", "delivered", "settled"],
+ "erc8183-base": ["listed", "hired", "delivered", "graded", "settled"],
+ "bitagent-base": ["graded"],
+ "olas-base": ["listed", "hired", "delivered", "settled"],
+ "erc8004": ["listed"],
+ "mcp": ["listed", "hired", "delivered", "settled"],
+ "a2a": ["listed", "hired", "delivered", "settled"],
+ "near-agent-market": ["listed", "hired", "delivered", "settled"]
+}

@@ -15,6 +15,9 @@
 //   node scripts/record-api-rung.mjs --rung live (--all | --market <id> --op <op>) --plan
 //   node scripts/record-api-rung.mjs --rung live (--all | --market <id> --op <op>) [--param name=value ...] [--force]
 //   <key on stdin> | node scripts/record-api-rung.mjs --rung live --market <id> --op <op> --key-stdin [--param name=value ...]
+//
+// _SALE_WALK_IO_v1_: --sale-walk records, unkeyed, the coord reads the sale walk test stands on (settle/core and the devnet rehearsal).
+//   node scripts/record-api-rung.mjs --sale-walk [--plan] [--force]
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -145,6 +148,47 @@ export async function recordApiRung({ root = here, paths, map, market, op, param
   return { wrote, skipped, stopped };
 }
 
+/** _SALE_WALK_IO_v1_: where the sale walk's coord reads are kept (outside test/io/fixtures: they prove machine moves, not op-map cells) */
+export const SALE_WALK_DIR = 'test/io/sale-walk';
+/** the verdicts of coord's devnet rehearsal the sale walk keeps one run of each */
+export const REHEARSAL_VERDICTS = Object.freeze(['complete', 'needs_review']);
+const runsOf = (body) => (Array.isArray(body) ? body : Array.isArray(body?.runs) ? body.runs : Array.isArray(body?.items) ? body.items : []);
+
+/**
+ * _SALE_WALK_IO_v1_: record the reads the sale walk (test/io/sale-walk-markets.test.ts) is served from, unkeyed, through io-live:
+ * coord's settlement table (GET /v1/settle/core), its devnet rehearsal list (GET /v1/settle/rehearse) and one run of each verdict
+ * in REHEARSAL_VERDICTS (GET /v1/settle/rehearse/:id). Each answer is masked and kept at test/io/sale-walk/<name>.json.
+ */
+export async function recordSaleWalk({ root = here, coordSha, fetchImpl, gapMs, force = false, now = () => new Date().toISOString() }) {
+  const wrote = [], skipped = [];
+  const keep = async (name, op, path, rung) => {
+    const file = `${SALE_WALK_DIR}/${name}.json`;
+    if (existsSync(join(root, file)) && !force) { skipped.push(`${file} is recorded (--force to record again)`); return JSON.parse(readFileSync(join(root, file), 'utf8')).response.body; }
+    const r = await liveGet(root, path, { fetchImpl, gapMs });
+    if (r.refused) throw new Error(`${r.status} on ${path}: the walk stops`);
+    if (r.status !== 200) { skipped.push(`${path}: answered ${r.status}, not kept`); return null; }
+    collect(r.body);
+    const notes = { dropped: [], trimmed: [] };
+    const body = mask(r.body, '', notes);
+    const fx = { op, source: 'live', rung, request: { method: 'GET', path: `/v1${path}`, query: {} }, response: { status: 200, body }, coord_sha: coordSha, read_at: r.read_at ?? now(),
+      ...(notes.dropped.length || notes.trimmed.length ? { notes: { ...(notes.dropped.length ? { dropped: [...new Set(notes.dropped.map((d) => d.replace(/\[\d+\]/g, '[]')))] } : {}), ...(notes.trimmed.length ? { trimmed: notes.trimmed } : {}) } } : {}) };
+    const text = `${JSON.stringify(fx, null, 1)}\n`;
+    assertNoSecret(text, file);
+    mkdirSync(dirname(join(root, file)), { recursive: true });
+    writeFileSync(join(root, file), text);
+    wrote.push(file);
+    return body;
+  };
+  await keep('settle-core', 'GET settle/core', '/settle/core', 'api');
+  const list = await keep('settle-rehearse', 'GET settle/rehearse', '/settle/rehearse', 'devnet');
+  for (const v of REHEARSAL_VERDICTS) {
+    const run = runsOf(list).find((x) => x?.verdict === v && typeof x?.id === 'string');
+    if (!run) { skipped.push(`no ${v} run in the rehearsal list`); continue; }
+    await keep(`settle-rehearse.${v}`, 'GET settle/rehearse/:id', `/settle/rehearse/${encodeURIComponent(run.id)}`, 'devnet');
+  }
+  return { wrote, skipped };
+}
+
 // ── command line ──────────────────────────────────────────────────────────────────────────────────────────────────────
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const argv = process.argv.slice(2);
@@ -154,6 +198,15 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const paths = JSON.parse(readFileSync(join(here, 'src/market/venue-paths.json'), 'utf8'));
   const map = JSON.parse(readFileSync(join(here, 'test/io/op-map.json'), 'utf8'));
   const ops = (m) => paths.rows.filter((r) => r.market === m).map((r) => r.op);
+  if (argv.includes('--sale-walk')) {
+    // _SALE_WALK_IO_v1_: unkeyed, GET only; the reads the sale walk test is served from
+    if (argv.includes('--plan')) { console.log('GET /v1/settle/core\nGET /v1/settle/rehearse'); for (const v of REHEARSAL_VERDICTS) console.log(`GET /v1/settle/rehearse/:id\t(the first ${v} run)`); process.exit(0); }
+    const r = await recordSaleWalk({ coordSha: paths.coord.sha, force: argv.includes('--force') });
+    console.log(`wrote ${r.wrote.length} fixture(s)`);
+    for (const f of r.wrote) console.log(`  ${f}`);
+    for (const s of r.skipped) console.log(`  not kept: ${s}`);
+    process.exit(0);
+  }
   const show = (w) => `${w.step.id}\t${w.stage}\t${w.method} ${w.path}${Object.keys(w.query).length ? `?${decodeURIComponent(new URLSearchParams(w.query).toString())}` : ''}${w.missing.length ? `\tneeds ${w.missing.join(', ')}` : ''}`;
   if (arg('--rung') === 'live') {
     // _MAINNET_IO_v1_: the mainnet runs of the snapshot, one path or all of them

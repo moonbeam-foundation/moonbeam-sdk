@@ -203,12 +203,6 @@ A grade top-up.
 
 Not built: no devnet grades vault. No plan is made for it on either network.
 
-## The gaps
-
-- **devnet**: none.
-- **base**, evaluator: no coord sign purpose yet. Refused: `delivered-accepted`, `rejected` (finalize), `rejected` (arbitrated), `rejected` (stale), `rejection-overturned`.
-- **base**, arbitrator: no coord sign purpose yet. Refused: `rejected` (arbitrated), `rejection-overturned`, `cheated`.
-
 ## The lights
 
 Each light of a sale turns on only from an ack on the coord pipe plus an event on chain:

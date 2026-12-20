@@ -628,6 +628,30 @@
       "at": "2026-12-03T13:07:42.278Z",
       "path": "/proof/tx/8453/0x7d0e00d9689581a515bac8fcf431c80c58704e848b4f1795ca282fcd0e49bd21",
       "status": 200
+    },
+    {
+      "n": 101,
+      "at": "2026-12-20T16:51:42.973Z",
+      "path": "/settle/core",
+      "status": 200
+    },
+    {
+      "n": 102,
+      "at": "2026-12-20T16:51:48.745Z",
+      "path": "/settle/rehearse",
+      "status": 200
+    },
+    {
+      "n": 103,
+      "at": "2026-12-20T16:51:49.995Z",
+      "path": "/settle/rehearse/rh_c37c8af52263be3a",
+      "status": 200
+    },
+    {
+      "n": 104,
+      "at": "2026-12-20T16:51:51.349Z",
+      "path": "/settle/rehearse/rh_602e7aaf2b19a949",
+      "status": 200
     }
   ]
 }

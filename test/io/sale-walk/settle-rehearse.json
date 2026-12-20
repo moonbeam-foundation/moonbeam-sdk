@@ -1,0 +1,396 @@
+{
+ "op": "GET settle/rehearse",
+ "source": "live",
+ "rung": "devnet",
+ "request": {
+  "method": "GET",
+  "path": "/v1/settle/rehearse",
+  "query": {}
+ },
+ "response": {
+  "status": 200,
+  "body": {
+   "ok": true,
+   "network": 36927,
+   "devnet": true,
+   "read_at": "2026-12-20T16:51:49.301Z",
+   "runs": [
+    {
+     "id": "rh_c37c8af52263be3a",
+     "state": "released",
+     "started_at": "2026-12-06T17:14:08.202Z",
+     "class": "text.summary",
+     "force_reject": false,
+     "job_id": "0x2b1a31026d3233293777846a40f2850e552eba5021ed3ebb30682b66b320d8bf",
+     "verdict": "complete",
+     "steps": [
+      "quote",
+      "hire",
+      "deliver",
+      "grade",
+      "release",
+      "receipt"
+     ],
+     "read": "/v1/settle/rehearse/rh_c37c8af52263be3a"
+    },
+    {
+     "id": "rh_602e7aaf2b19a949",
+     "state": "released",
+     "started_at": "2026-12-06T17:10:54.272Z",
+     "class": "text.summary",
+     "force_reject": false,
+     "job_id": "0xcdc2d53424cf8304d9a9f4203989d6b8394935b3515bdacb7bee668b7c0c2c36",
+     "verdict": "needs_review",
+     "steps": [
+      "quote",
+      "hire",
+      "deliver",
+      "grade",
+      "release",
+      "receipt"
+     ],
+     "read": "/v1/settle/rehearse/rh_602e7aaf2b19a949"
+    },
+    {
+     "id": "rh_da9f39660fb20dff",
+     "state": "running",
+     "started_at": "2026-12-06T14:48:31.092Z",
+     "class": "text.summary",
+     "force_reject": false,
+     "job_id": "0x3295e6963133e670bd270d5e919ac3dc288f87885d5609a605dfbeeb2a661fd0",
+     "verdict": "reject",
+     "steps": [
+      "quote",
+      "hire",
+      "deliver",
+      "grade"
+     ],
+     "read": "/v1/settle/rehearse/rh_da9f39660fb20dff"
+    },
+    {
+     "id": "rh_23a5efe8e88e4c7b",
+     "state": "running",
+     "started_at": "2026-12-06T14:47:58.701Z",
+     "class": "text.summary",
+     "force_reject": false,
+     "job_id": "0x8547e45918539e353d94b2c1b370b694c7ac5bb5695f360b8c724a5791a13bc1",
+     "verdict": "reject",
+     "steps": [
+      "quote",
+      "hire",
+      "deliver",
+      "grade"
+     ],
+     "read": "/v1/settle/rehearse/rh_23a5efe8e88e4c7b"
+    },
+    {
+     "id": "rh_05235ad74c27f641",
+     "state": "running",
+     "started_at": "2026-12-06T14:34:15.150Z",
+     "class": "text.summary",
+     "force_reject": false,
+     "job_id": "0x85d0931e4a78d618a563c1c28118f3f6cd72c00d8d34151184686ab1e7418794",
+     "verdict": "reject",
+     "steps": [
+      "quote",
+      "hire",
+      "deliver",
+      "grade"
+     ],
+     "read": "/v1/settle/rehearse/rh_05235ad74c27f641"
+    },
+    {
+     "id": "rh_7da44f8ea46434bc",
+     "state": "released",
+     "started_at": "2026-12-06T14:15:01.316Z",
+     "class": "text.summary",
+     "force_reject": false,
+     "job_id": "0x5583079c267dda6a4c8666bd1ac1db0d1cb49b446fb57c288cd550f48c21f1a5",
+     "verdict": "needs_review",
+     "steps": [
+      "quote",
+      "hire",
+      "deliver",
+      "grade",
+      "release",
+      "receipt"
+     ],
+     "read": "/v1/settle/rehearse/rh_7da44f8ea46434bc"
+    },
+    {
+     "id": "rh_9ac02928ba624c09",
+     "state": "released",
+     "started_at": "2026-12-06T14:14:15.567Z",
+     "class": "text.summary",
+     "force_reject": false,
+     "job_id": "0xc112c62d4cb837609d5347377b06adedd364a3fe67a3860c88c2080d1141ed95",
+     "verdict": "needs_review",
+     "steps": [
+      "quote",
+      "hire",
+      "deliver",
+      "grade",
+      "release",
+      "receipt"
+     ],
+     "read": "/v1/settle/rehearse/rh_9ac02928ba624c09"
+    },
+    {
+     "id": "rh_c0fb78a52b180c7d",
+     "state": "running",
+     "started_at": "2026-12-06T12:53:48.546Z",
+     "class": "text.summary",
+     "force_reject": true,
+     "job_id": "0x6396bd105946c381bcf84faed9bf7ed45cf4c442f3555448b3fac7a13f974a9a",
+     "verdict": "reject",
+     "steps": [
+      "quote",
+      "hire",
+      "deliver",
+      "grade"
+     ],
+     "read": "/v1/settle/rehearse/rh_c0fb78a52b180c7d"
+    },
+    {
+     "id": "rh_9de25b56c2be62b4",
+     "state": "running",
+     "started_at": "2026-12-06T12:50:49.936Z",
+     "class": "text.summary",
+     "force_reject": true,
+     "job_id": "0x87560aa4c3837091cf19d1fe6283c61355d061573912c795b8d6f83966eadf99",
+     "verdict": "reject",
+     "steps": [
+      "quote",
+      "hire",
+      "deliver",
+      "grade"
+     ],
+     "read": "/v1/settle/rehearse/rh_9de25b56c2be62b4"
+    },
+    {
+     "id": "rh_5bd77d3170aa155e",
+     "state": "released",
+     "started_at": "2026-12-06T12:50:10.092Z",
+     "class": "text.summary",
+     "force_reject": false,
+     "job_id": "0x144b576f1a411e3012c97edb3487e82be2950d1e36d22b48168b1e066bce21c3",
+     "verdict": "needs_review",
+     "steps": [
+      "quote",
+      "hire",
+      "deliver",
+      "grade",
+      "release",
+      "receipt"
+     ],
+     "read": "/v1/settle/rehearse/rh_5bd77d3170aa155e"
+    },
+    {
+     "id": "rh_0af89cf603550d90",
+     "state": "released",
+     "started_at": "2026-12-06T12:49:10.645Z",
+     "class": "text.summary",
+     "force_reject": false,
+     "job_id": "0xf11994fcb526fb07aec25e3b70d23d21efcf68d5e7c4dbd7c423a78f925a6457",
+     "verdict": "complete",
+     "steps": [
+      "quote",
+      "hire",
+      "deliver",
+      "grade",
+      "release",
+      "receipt"
+     ],
+     "read": "/v1/settle/rehearse/rh_0af89cf603550d90"
+    },
+    {
+     "id": "rh_5ff8e8541d78ab28",
+     "state": "running",
+     "started_at": "2026-12-06T12:41:26.692Z",
+     "class": "text.summary",
+     "force_reject": true,
+     "job_id": "0xde0c3fdc3571390584c196d4312174b8d92efd765189db62af50c0c825c76d83",
+     "verdict": "reject",
+     "steps": [
+      "quote",
+      "hire",
+      "deliver",
+      "grade"
+     ],
+     "read": "/v1/settle/rehearse/rh_5ff8e8541d78ab28"
+    },
+    {
+     "id": "rh_26d4521e4ad6b5ce",
+     "state": "released",
+     "started_at": "2026-12-06T12:40:47.949Z",
+     "class": "text.summary",
+     "force_reject": false,
+     "job_id": "0xcc341727fc2f424d13aeb4fbde101b6bc43a22b45e50b07d86cc10e3a070e1b8",
+     "verdict": "complete",
+     "steps": [
+      "quote",
+      "hire",
+      "deliver",
+      "grade",
+      "release",
+      "receipt"
+     ],
+     "read": "/v1/settle/rehearse/rh_26d4521e4ad6b5ce"
+    },
+    {
+     "id": "rh_4b3a4d2f1c9796cb",
+     "state": "released",
+     "started_at": "2026-12-06T10:53:05.518Z",
+     "class": "text.summary",
+     "force_reject": false,
+     "job_id": "0xdc982e1d3dcc3c70414252f5c5941313baeaa9cba829757dd2cd3a535d772df2",
+     "verdict": "complete",
+     "steps": [
+      "quote",
+      "hire",
+      "deliver",
+      "grade",
+      "release",
+      "receipt"
+     ],
+     "read": "/v1/settle/rehearse/rh_4b3a4d2f1c9796cb"
+    },
+    {
+     "id": "rh_bf232254e6ff3823",
+     "state": "running",
+     "started_at": "2026-12-06T10:48:00.139Z",
+     "class": "text.summary",
+     "force_reject": true,
+     "job_id": "0xd715c054e1d98426752411cdcbdfadce9966bfa587402c45e6eecd17fae9e622",
+     "verdict": "reject",
+     "steps": [
+      "quote",
+      "hire",
+      "deliver",
+      "grade"
+     ],
+     "read": "/v1/settle/rehearse/rh_bf232254e6ff3823"
+    },
+    {
+     "id": "rh_e10b93cfd43bdbba",
+     "state": "released",
+     "started_at": "2026-12-06T10:47:18.078Z",
+     "class": "text.summary",
+     "force_reject": false,
+     "job_id": "0x2fc0dcedad1f7f9dd538761eba16a78c48744d92f324cb8847aeca47c5c2ff2e",
+     "verdict": "needs_review",
+     "steps": [
+      "quote",
+      "hire",
+      "deliver",
+      "grade",
+      "release",
+      "receipt"
+     ],
+     "read": "/v1/settle/rehearse/rh_e10b93cfd43bdbba"
+    },
+    {
+     "id": "rh_fb1a96fe76bb6a73",
+     "state": "released",
+     "started_at": "2026-12-06T10:34:36.526Z",
+     "class": "text.summary",
+     "force_reject": false,
+     "job_id": "0xd4aeedf4176ece9eedf28210a9d378de1989dd235af22df9f5b409966da27d41",
+     "verdict": "complete",
+     "steps": [
+      "quote",
+      "hire",
+      "deliver",
+      "grade",
+      "release",
+      "receipt"
+     ],
+     "read": "/v1/settle/rehearse/rh_fb1a96fe76bb6a73"
+    },
+    {
+     "id": "rh_4d542e7c1c6d0a93",
+     "state": "released",
+     "started_at": "2026-12-06T05:54:15.063Z",
+     "class": "text.summary",
+     "force_reject": false,
+     "job_id": "0xb4a20f12c7ef38af04cbac3d7856a2830c87b56d862e613e6091c7a37257e5fb",
+     "verdict": "complete",
+     "steps": [
+      "quote",
+      "hire",
+      "deliver",
+      "grade",
+      "release",
+      "receipt"
+     ],
+     "read": "/v1/settle/rehearse/rh_4d542e7c1c6d0a93"
+    },
+    {
+     "id": "rh_6c9c4a09053c485f",
+     "state": "released",
+     "started_at": "2026-12-04T13:48:15.234Z",
+     "class": "text.summary",
+     "force_reject": false,
+     "job_id": "0x08e63a603a65eff19fc48f6d32b24b9ca99cbab1903209067bec89f0e773243b",
+     "verdict": "complete",
+     "steps": [
+      "quote",
+      "hire",
+      "deliver",
+      "grade",
+      "release",
+      "receipt"
+     ],
+     "read": "/v1/settle/rehearse/rh_6c9c4a09053c485f"
+    },
+    {
+     "id": "rh_0e735997b208535a",
+     "state": "released",
+     "started_at": "2026-12-04T13:11:36.566Z",
+     "class": "text.summary",
+     "force_reject": false,
+     "job_id": "0x2257f61699d33f33977f7fa2a8591d71735da00e7100f86a6a0f65ea2ba8ea50",
+     "verdict": "complete",
+     "steps": [
+      "quote",
+      "hire",
+      "deliver",
+      "grade",
+      "release",
+      "receipt"
+     ],
+     "read": "/v1/settle/rehearse/rh_0e735997b208535a"
+    }
+   ],
+   "start": {
+    "method": "POST",
+    "url": "/v1/settle/rehearse",
+    "body": {
+     "class": [
+      "text.summary",
+      "data.extract"
+     ],
+     "task": "(optional) the job in words",
+     "force_reject": "true runs the reject → refund path",
+     "delivery": "(optional) the seller's reply to grade"
+    },
+    "auth": "X-API-Key: any valid layer key"
+   },
+   "grade_gate": {
+    "gated_by": "JudgeAdapter.postVerdict (only the job’s named evaluator may complete or reject it): the Jev-graded verdict, recorded on the devnet JevDecisionLog before it is posted",
+    "not_grade_gated": [
+     "claimAutoComplete: after the review window with no verdict, anyone may complete the job and the seller is paid with no grade",
+     "on the devnet the V4 JudgeAdapter checks only that the poster is a registered evaluator; the Jev anchor is checked off chain (this run waits for it)"
+    ],
+    "core": "/v1/settle/core?venue=taifoon-hooks&network=36927"
+   }
+  }
+ },
+ "coord_sha": "969ebd049d003eb27301cf94f977f8bb1e8dd20c",
+ "read_at": "2026-12-20T16:51:48.745Z",
+ "notes": {
+  "trimmed": [
+   "get_key (the free-key offer every keyless answer carries)"
+  ]
+ }
+}

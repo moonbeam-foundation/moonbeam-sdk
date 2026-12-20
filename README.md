@@ -142,15 +142,16 @@ const run = await pg.run('no-show', { market: 'erc8183-base', quote, salt, deadl
 ```
 
 Moonbeam's own steps (the evaluator, the arbitrator, the keeper, the payout) are sign requests on the coord pipe, never a key.
-[docs/playground.md](docs/playground.md) has who signs each role per network, every case's steps, and the gaps.
+[docs/playground.md](docs/playground.md) has who signs each role per network and every case's steps.
 
 ## Coord I/O coverage, every market and stage
 
 Every market Moonbeam lists on, every stage of a sale (listed, bought, delivered, settled, paid) and both directions (read,
 write) is one cell of `test/io/coverage.json`. Each cell holds coord operations with a recorded fixture (a public read, the devnet
-ledger, or a request and answer built only from coord's declared fields), or a named gap: `needs_key`, `needs_payment`,
-`needs_owner_arm`, `no_devnet_twin` or `not_in_coord`. `test/io/replay.test.ts` feeds every fixture through the SDK function
-that makes or reads that call; the gap count may only go down. The table per market is [docs/io-coverage.md](docs/io-coverage.md).
+ledger, or a request and answer built only from coord's declared fields). `test/io/replay.test.ts` feeds every fixture through
+the SDK function that makes or reads that call. The fixtures per market are in [docs/io-coverage.md](docs/io-coverage.md).
+`test/io/sale-walk-markets.test.ts` walks each market's sale (listed, hired, delivered, graded, settled) through the commerce
+machine, each step served from the recorded coord read that proves it (`node scripts/record-api-rung.mjs --sale-walk`).
 
 When coord ships, check the matrix against its new catalogue (a coord checkout at the new sha):
 

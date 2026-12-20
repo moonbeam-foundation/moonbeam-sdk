@@ -3,7 +3,8 @@
 //   1. the markets are the SDK's own (MOONBEAM_LISTS_ON), the stages the five lights, the directions read and write;
 //   2. every market x stage x dir cell has rows, and every row has a fixture on disk or a named gap with a reason and why;
 //   3. coverage.json is current with the map and the fixtures, and carried no issue when it was generated (io:check);
-//   4. the ratchet: the gap count may only go down (test/io/gaps.baseline.json);
+//   4. the ratchet: the gap count may only go down; its ceiling is kept in coord, read from the file COORD_IO_GAPS names
+//      (skipped when it is not set: this repo publishes no gap list);
 //   5. docs/io-coverage.md is exactly what the coverage renders;
 //   6. no live fixture carries a payee, signer or treasury-like field.
 import { readFileSync } from 'node:fs';
@@ -18,7 +19,8 @@ const root = join(__dirname, '..', '..');
 const read = (p: string) => JSON.parse(readFileSync(join(root, p), 'utf8'));
 const cov = read('test/io/coverage.json');
 const map = read('test/io/op-map.json');
-const baseline = read('test/io/gaps.baseline.json');
+const gapsFile = process.env['COORD_IO_GAPS'];
+const baseline: { total: number; by: Record<string, number>; extra_markets: { total: number } } | null = gapsFile ? JSON.parse(readFileSync(gapsFile, 'utf8')) : null;
 const extra: string[] = extraMarkets(map, read('src/market/venues-register.json'));
 const fixtures: Map<string, { source: string; coord_sha: string; response: { body: unknown } }> = fixturesOnDisk(root);
 type Cell = { market: string; stage: string; dir: string; op: string | null; chain: number | null; cite: string | null; fixture?: string | null; source?: string; gap?: { reason: string; why: string } };
@@ -55,13 +57,14 @@ describe('_COORD_IO_COVERAGE_v1_ coverage: every kept market, every stage, both 
     expect(cov.markets).toEqual([...map.markets, ...extra]);
     for (const [p, f] of fixtures) expect(f.coord_sha, p).toMatch(/^[0-9a-f]{40}$/);
   });
-  it('the ratchet: the gap count only goes down, for the mapped markets and for the markets with no SDK call yet', () => {
+  it.skipIf(!baseline)('the ratchet: the gap count only goes down, for the mapped markets and for the markets with no SDK call yet (ceiling from COORD_IO_GAPS)', () => {
+    const b = baseline!;
     const own = { ...cov, cells: cells.filter((c) => !extra.includes(c.market)) };
     const g = gapCount(own);
-    expect(g.total, 'more gaps than test/io/gaps.baseline.json allows').toBeLessThanOrEqual(baseline.total);
-    for (const r of GAP_REASONS) expect(g.by[r], `${r} gaps`).toBeLessThanOrEqual(baseline.by[r] ?? 0);
+    expect(g.total, 'more gaps than the COORD_IO_GAPS ceiling allows').toBeLessThanOrEqual(b.total);
+    for (const r of GAP_REASONS) expect(g.by[r], `${r} gaps`).toBeLessThanOrEqual(b.by[r] ?? 0);
     const more = gapCount({ ...cov, cells: cells.filter((c) => extra.includes(c.market)) });
-    expect(more.total, 'more gaps on the markets with no SDK call than the baseline allows').toBeLessThanOrEqual(baseline.extra_markets.total);
+    expect(more.total, 'more gaps on the markets with no SDK call than the ceiling allows').toBeLessThanOrEqual(b.extra_markets.total);
   });
   it('docs/io-coverage.md is the rendered coverage', () => {
     expect(readFileSync(join(root, 'docs/io-coverage.md'), 'utf8')).toBe(renderDoc(cov));

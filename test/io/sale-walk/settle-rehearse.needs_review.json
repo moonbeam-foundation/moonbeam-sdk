@@ -1,0 +1,1100 @@
+{
+ "op": "GET settle/rehearse/:id",
+ "source": "live",
+ "rung": "devnet",
+ "request": {
+  "method": "GET",
+  "path": "/v1/settle/rehearse/rh_602e7aaf2b19a949",
+  "query": {}
+ },
+ "response": {
+  "status": 200,
+  "body": {
+   "devnet": true,
+   "error": null,
+   "grade_gate": {
+    "core": "/v1/settle/core?venue=taifoon-hooks&network=36927",
+    "gated_by": "JudgeAdapter.postVerdict (only the job’s named evaluator may complete or reject it): the Jev-graded verdict, recorded on the devnet JevDecisionLog before it is posted",
+    "not_grade_gated": [
+     "claimAutoComplete: after the review window with no verdict, anyone may complete the job and the seller is paid with no grade",
+     "on the devnet the V4 JudgeAdapter checks only that the poster is a registered evaluator; the Jev anchor is checked off chain (this run waits for it)"
+    ],
+    "this_run": "released to the seller by the Jev-graded verdict (complete) through our JudgeAdapter, inside the review window"
+   },
+   "id": "rh_602e7aaf2b19a949",
+   "job_id": "0xcdc2d53424cf8304d9a9f4203989d6b8394935b3515bdacb7bee668b7c0c2c36",
+   "line": {
+    "adapter": "0xe26E6C5Cb47167627d6bC24705ddDc5a6ec22ACE",
+    "decimals": 18,
+    "hook": "0x944F40c11fe1F32bF8284Ce6371837846F81999C",
+    "key": "36927:moonbeam",
+    "symbol": "dGLMR",
+    "token": "0x1762c42d8e88F66c4966Ca982c7C6D23f26aD85A"
+   },
+   "links": {
+    "core": "/v1/settle/core?venue=taifoon-hooks&network=36927",
+    "decision": "/v1/judge/decisions/decision-1796577085525-fab52cd01d",
+    "explorer": "/scan/36927",
+    "jev_records": "/v1/jev/records?ids=decision-1796577085525-fab52cd01d",
+    "read": "/v1/settle/rehearse/rh_602e7aaf2b19a949",
+    "settle_row": null
+   },
+   "network": 36927,
+   "ok": true,
+   "read_at": "2026-12-20T16:51:51.859Z",
+   "receipt": {
+    "conserved": true,
+    "legs": [
+     {
+      "amount": {
+       "decimals": 18,
+       "display": "3.000000000000000001 dGLMR",
+       "symbol": "dGLMR",
+       "units": "3000000000000000001"
+      },
+      "how": "the hook pays the seller its price and returns its deposit (P + D) on a complete; on a rejection that stood only its deposit D comes back",
+      "leg": "seller",
+      "to": "seller",
+      "tx": "0x43336a1ab7ead11730714ea1f839aa817fe01e5bed17d656761178a9c5dc48bb"
+     },
+     {
+      "amount": {
+       "decimals": 18,
+       "display": "0 dGLMR",
+       "symbol": "dGLMR",
+       "units": "0"
+      },
+      "how": "the hook returns the buyer its escrow (P + π) on a rejection that stood",
+      "leg": "buyer_refund",
+      "to": "buyer",
+      "tx": null
+     },
+     {
+      "amount": {
+       "decimals": 18,
+       "display": "0 dGLMR",
+       "symbol": "dGLMR",
+       "units": "0"
+      },
+      "how": "our own hook: the venue takes no fee",
+      "leg": "venue_fee",
+      "to": "venue",
+      "tx": null
+     },
+     {
+      "amount": {
+       "decimals": 18,
+       "display": "0.01 dGLMR",
+       "symbol": "dGLMR",
+       "units": "10000000000000000"
+      },
+      "how": "the evaluator fee (1 % of P) the hook pays our JudgeAdapter, which forwards (complete) or sweeps (reject) its balance to the Taifoon treasury",
+      "leg": "our_fee",
+      "to": "treasury",
+      "tx": "0x43336a1ab7ead11730714ea1f839aa817fe01e5bed17d656761178a9c5dc48bb"
+     },
+     {
+      "amount": {
+       "decimals": 18,
+       "display": "0 dGLMR",
+       "symbol": "dGLMR",
+       "units": "0"
+      },
+      "how": "the premium to the pool that covered the seller (no pool on this run: π = 0)",
+      "leg": "pool_premium",
+      "to": "pool",
+      "tx": null
+     }
+    ],
+    "settle_row": null
+   },
+   "request": {
+    "class": "text.summary",
+    "delivery": null,
+    "force_reject": false,
+    "task": "Summarise this note in one plain sentence and reply with that sentence only: \"The Taifoon devnet 36927 holds test tokens only, its gas is free, and every key that signs there is a public test key.\""
+   },
+   "schema": "taifoon.settle.rehearsal.v1",
+   "started_at": "2026-12-06T17:10:54.272Z",
+   "state": "released",
+   "steps": [
+    {
+     "amount": {
+      "decimals": 18,
+      "display": "1 dGLMR",
+      "symbol": "dGLMR",
+      "units": "1000000000000000000"
+     },
+     "at": "2026-12-06T17:10:56.641Z",
+     "detail": {
+      "deposit": {
+       "decimals": 18,
+       "display": "2.000000000000000001 dGLMR",
+       "symbol": "dGLMR",
+       "units": "2000000000000000001"
+      },
+      "dispute_window_s": 60,
+      "escrow": {
+       "decimals": 18,
+       "display": "1.01 dGLMR",
+       "symbol": "dGLMR",
+       "units": "1010000000000000000"
+      },
+      "fee": {
+       "decimals": 18,
+       "display": "0.01 dGLMR",
+       "symbol": "dGLMR",
+       "units": "10000000000000000"
+      },
+      "job_id": "0xcdc2d53424cf8304d9a9f4203989d6b8394935b3515bdacb7bee668b7c0c2c36",
+      "premium": {
+       "decimals": 18,
+       "display": "0 dGLMR",
+       "symbol": "dGLMR",
+       "units": "0"
+      },
+      "quote_error": null,
+      "review_window_s": 600,
+      "terms": {
+       "arbiter": {
+        "address": null,
+        "basis": "no arbiter adapter is named for this hook: no arbiter assumed"
+       },
+       "arbitrator": false,
+       "auto_complete_eligible": false,
+       "auto_complete_rule": "price ≤ 50 USDC and a calibrated record (n ≥ 5, width ≤ 0.35)",
+       "chain": "Taifoon Devnet",
+       "chainId": 36927,
+       "class": null,
+       "class_pool": null,
+       "class_record_source": null,
+       "deposit": "2000000000000000000",
+       "deposit_rule": "2 × price: 4 incorrect jobs on record; the hook requires D > P",
+       "deposit_rung": "2x",
+       "economy": null,
+       "factory": "0xf0763843C72465cAceD4c94d73A3aa7e4cb36de0",
+       "guaranteed": false,
+       "hook": "0x685392545f7883cd8D505bA5Ef596ca5F8AC7f81",
+       "line": {
+        "evaluator_adapter": null,
+        "factory": "0xf0763843C72465cAceD4c94d73A3aa7e4cb36de0",
+        "hook": "0x685392545f7883cd8D505bA5Ef596ca5F8AC7f81",
+        "key": "36927:moonbeam",
+        "name": "Taifoon Devnet · moonbeam",
+        "settles_through": "POST /v1/settle (no via): the chain’s direct hook line",
+        "token": "0x1762c42d8e88F66c4966Ca982c7C6D23f26aD85A",
+        "via": "direct"
+       },
+       "next": "POST /v1/settle with { chainId: 36927, seller, price: \"1000000000000000000\", deposit: \"2000000000000000000\", tenant: \"moonbeam\" } — deposit-only terms, no pool",
+       "note": "Terms are re-derived from the record and the vault on every call; nothing here is reserved or signed. The buyer never picks a pool: cover is the seller’s pool when it can carry the price, the class pool when one is configured for the class and the worker is within the class failure budget (BACKLOG 20 — none configured today), the protocol vault when one is configured, else none.",
+       "ok": true,
+       "pool": {
+        "basis": null,
+        "encumbered": null,
+        "free": null,
+        "total": null,
+        "vault": null
+       },
+       "pool_free": null,
+       "pool_id": null,
+       "pool_rule": "cover only when a pool can carry the price and π ÷ P ≤ 30.0%; a named pool first, then the class pool under its per-worker cap, then the protocol vault; the buyer never picks the pool",
+       "premium": "296813000000000000",
+       "premium_label": "5.3%–29.7%",
+       "premium_ratio": 0.29681326682036296,
+       "premium_rule": "π = the upper bound of the 95% Wilson interval on the seller’s incorrect rate × price (coordination-premium)",
+       "price": "1000000000000000000",
+       "price_usdc": null,
+       "protocol_cover": null,
+       "rails": [
+        "taifoon-v5",
+        "jev-1.13.0"
+       ],
+       "record": {
+        "calibrated": true,
+        "incorrect": 4,
+        "insurable": true,
+        "n": 30,
+        "settled": 26,
+        "thin": false,
+        "width_pp": 24.37,
+        "wilson": [
+         0.05309655484054744,
+         0.29681326682036296
+        ]
+       },
+       "record_source": "observatory verdicts over every ERC-8183 job this seller took (31): 26 correct (completed and paid), 4 incorrect (delivered then rejected, proven cheated, or paid and never delivered)",
+       "seller": "0x2df1648e09c1dd1fc72632103530b74eac74d919",
+       "tenant": "moonbeam",
+       "token": {
+        "address": "0x1762c42d8e88F66c4966Ca982c7C6D23f26aD85A",
+        "decimals": 18,
+        "symbol": "dGLMR"
+       },
+       "why": [
+        "the seller has no pool on this chain/tenant",
+        "no ProtocolCover vault is configured on this chain (BACKLOG 18), so nothing backs an uncovered seller yet",
+        "auto-complete withheld: price not known in USDC, so the auto-complete cap cannot be checked"
+       ]
+      }
+     },
+     "events": [],
+     "from": "buyer",
+     "note": "price 1 dGLMR · premium 0 dGLMR · our fee 0.01 dGLMR (1 %) · seller deposit 2.000000000000000001 dGLMR",
+     "ok": true,
+     "step": "quote",
+     "to": "escrow",
+     "tx": null,
+     "txs": []
+    },
+    {
+     "amount": {
+      "decimals": 18,
+      "display": "1.01 dGLMR",
+      "symbol": "dGLMR",
+      "units": "1010000000000000000"
+     },
+     "at": "2026-12-06T17:11:19.370Z",
+     "events": [
+      {
+       "address": "0x1762c42d8e88f66c4966ca982c7c6d23f26ad85a",
+       "args": {
+        "spender": "0x944F40c11fe1F32bF8284Ce6371837846F81999C",
+        "value": "1010000000000000000"
+       },
+       "event": "Approval",
+       "family": "erc20",
+       "label": "dGLMR (devnet test token)",
+       "log_index": 0,
+       "topic0": "0x8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b925"
+      },
+      {
+       "address": "0x944f40c11fe1f32bf8284ce6371837846f81999c",
+       "args": {
+        "jobId": "0xcdc2d53424cf8304d9a9f4203989d6b8394935b3515bdacb7bee668b7c0c2c36",
+        "specDigest": "0x2b4f1d5e52567162c38b68995ffd0df17ab23d3849239ee35ad38d8d86b648ab",
+        "specURI": ""
+       },
+       "event": "JobSpecCommitted",
+       "family": "hook-v4",
+       "label": "AssuranceHook V4 (devnet, GLMR line)",
+       "log_index": 0,
+       "topic0": "0xf3d1b8a678656f8087eff29a83adb430233b05d7e2c7d69c1e879afd8ff472d3"
+      },
+      {
+       "address": "0x1762c42d8e88f66c4966ca982c7c6d23f26ad85a",
+       "args": {
+        "from": "0x09896FDd75a346D6D17966FAf87D7043763C6C90",
+        "to": "0x944F40c11fe1F32bF8284Ce6371837846F81999C",
+        "value": "1010000000000000000"
+       },
+       "event": "Transfer",
+       "family": "erc20",
+       "label": "dGLMR (devnet test token)",
+       "log_index": 1,
+       "topic0": "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
+      },
+      {
+       "address": "0x944f40c11fe1f32bf8284ce6371837846f81999c",
+       "args": {
+        "buyer": "0x09896FDd75a346D6D17966FAf87D7043763C6C90",
+        "deposit": "2000000000000000001",
+        "evaluator": "0xe26E6C5Cb47167627d6bC24705ddDc5a6ec22ACE",
+        "evaluatorFee": "10000000000000000",
+        "jobId": "0xcdc2d53424cf8304d9a9f4203989d6b8394935b3515bdacb7bee668b7c0c2c36",
+        "pool": "0x0000000000000000000000000000000000000000",
+        "premium": "0",
+        "price": "1000000000000000000",
+        "seller": "0x2dF1648e09c1dD1FC72632103530B74eac74d919"
+       },
+       "event": "JobOpened",
+       "family": "hook-v4",
+       "label": "AssuranceHook V4 (devnet, GLMR line)",
+       "log_index": 2,
+       "topic0": "0x2e4f883a5c2c2abf1c2f4fcf57f4db5a733b0aaca531a69e031af95dd7d5f1a8"
+      },
+      {
+       "address": "0x1762c42d8e88f66c4966ca982c7c6d23f26ad85a",
+       "args": {
+        "spender": "0x944F40c11fe1F32bF8284Ce6371837846F81999C",
+        "value": "2000000000000000001"
+       },
+       "event": "Approval",
+       "family": "erc20",
+       "label": "dGLMR (devnet test token)",
+       "log_index": 0,
+       "topic0": "0x8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b925"
+      },
+      {
+       "address": "0x1762c42d8e88f66c4966ca982c7c6d23f26ad85a",
+       "args": {
+        "from": "0x2dF1648e09c1dD1FC72632103530B74eac74d919",
+        "to": "0x944F40c11fe1F32bF8284Ce6371837846F81999C",
+        "value": "2000000000000000001"
+       },
+       "event": "Transfer",
+       "family": "erc20",
+       "label": "dGLMR (devnet test token)",
+       "log_index": 0,
+       "topic0": "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
+      },
+      {
+       "address": "0x944f40c11fe1f32bf8284ce6371837846f81999c",
+       "args": {
+        "jobId": "0xcdc2d53424cf8304d9a9f4203989d6b8394935b3515bdacb7bee668b7c0c2c36",
+        "seller": "0x2dF1648e09c1dD1FC72632103530B74eac74d919"
+       },
+       "event": "JobAccepted",
+       "family": "hook-v4",
+       "label": "AssuranceHook V4 (devnet, GLMR line)",
+       "log_index": 1,
+       "topic0": "0x8cd40df77c7e62e517c29fe28dbc9cc5f986c00f7e4c7007242dd0acefdf86de"
+      },
+      {
+       "address": "0x944f40c11fe1f32bf8284ce6371837846f81999c",
+       "args": {
+        "buyer": "0x09896FDd75a346D6D17966FAf87D7043763C6C90",
+        "deposit": "2000000000000000001",
+        "jobId": "0xcdc2d53424cf8304d9a9f4203989d6b8394935b3515bdacb7bee668b7c0c2c36",
+        "pool": "0x0000000000000000000000000000000000000000",
+        "premium": "0",
+        "price": "1000000000000000000",
+        "seller": "0x2dF1648e09c1dD1FC72632103530B74eac74d919"
+       },
+       "event": "JobFunded",
+       "family": "hook",
+       "label": "AssuranceHook V4 (devnet, GLMR line)",
+       "log_index": 2,
+       "topic0": "0xfcad7cbe4f520c21ffeaad4a58cef5b8c4833b8ce23f507f3799be89454474f2"
+      }
+     ],
+     "from": "buyer",
+     "note": "the buyer escrows 1.01 dGLMR; the seller locks 2.000000000000000001 dGLMR; evaluator = our JudgeAdapter",
+     "ok": true,
+     "step": "hire",
+     "to": "escrow",
+     "tx": "0xea1d20b12c0882cf41db840f0a5a63a83e93a055b1af1eb879454ccd05c6b494",
+     "txs": [
+      {
+       "action": "approve-escrow",
+       "block": 3960546,
+       "events": [
+        {
+         "address": "0x1762c42d8e88f66c4966ca982c7c6d23f26ad85a",
+         "args": {
+          "spender": "0x944F40c11fe1F32bF8284Ce6371837846F81999C",
+          "value": "1010000000000000000"
+         },
+         "event": "Approval",
+         "family": "erc20",
+         "label": "dGLMR (devnet test token)",
+         "log_index": 0,
+         "topic0": "0x8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b925"
+        }
+       ],
+       "hash": "0x2dd61068971c9c7eba6b17f320a5fc82d618152ccf499c116d3ad450d72ad7b7",
+       "status": "success"
+      },
+      {
+       "action": "open-job",
+       "block": 3960548,
+       "events": [
+        {
+         "address": "0x944f40c11fe1f32bf8284ce6371837846f81999c",
+         "args": {
+          "jobId": "0xcdc2d53424cf8304d9a9f4203989d6b8394935b3515bdacb7bee668b7c0c2c36",
+          "specDigest": "0x2b4f1d5e52567162c38b68995ffd0df17ab23d3849239ee35ad38d8d86b648ab",
+          "specURI": ""
+         },
+         "event": "JobSpecCommitted",
+         "family": "hook-v4",
+         "label": "AssuranceHook V4 (devnet, GLMR line)",
+         "log_index": 0,
+         "topic0": "0xf3d1b8a678656f8087eff29a83adb430233b05d7e2c7d69c1e879afd8ff472d3"
+        },
+        {
+         "address": "0x1762c42d8e88f66c4966ca982c7c6d23f26ad85a",
+         "args": {
+          "from": "0x09896FDd75a346D6D17966FAf87D7043763C6C90",
+          "to": "0x944F40c11fe1F32bF8284Ce6371837846F81999C",
+          "value": "1010000000000000000"
+         },
+         "event": "Transfer",
+         "family": "erc20",
+         "label": "dGLMR (devnet test token)",
+         "log_index": 1,
+         "topic0": "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
+        },
+        {
+         "address": "0x944f40c11fe1f32bf8284ce6371837846f81999c",
+         "args": {
+          "buyer": "0x09896FDd75a346D6D17966FAf87D7043763C6C90",
+          "deposit": "2000000000000000001",
+          "evaluator": "0xe26E6C5Cb47167627d6bC24705ddDc5a6ec22ACE",
+          "evaluatorFee": "10000000000000000",
+          "jobId": "0xcdc2d53424cf8304d9a9f4203989d6b8394935b3515bdacb7bee668b7c0c2c36",
+          "pool": "0x0000000000000000000000000000000000000000",
+          "premium": "0",
+          "price": "1000000000000000000",
+          "seller": "0x2dF1648e09c1dD1FC72632103530B74eac74d919"
+         },
+         "event": "JobOpened",
+         "family": "hook-v4",
+         "label": "AssuranceHook V4 (devnet, GLMR line)",
+         "log_index": 2,
+         "topic0": "0x2e4f883a5c2c2abf1c2f4fcf57f4db5a733b0aaca531a69e031af95dd7d5f1a8"
+        }
+       ],
+       "hash": "0xea1d20b12c0882cf41db840f0a5a63a83e93a055b1af1eb879454ccd05c6b494",
+       "status": "success"
+      },
+      {
+       "action": "approve-deposit",
+       "block": 3960550,
+       "events": [
+        {
+         "address": "0x1762c42d8e88f66c4966ca982c7c6d23f26ad85a",
+         "args": {
+          "spender": "0x944F40c11fe1F32bF8284Ce6371837846F81999C",
+          "value": "2000000000000000001"
+         },
+         "event": "Approval",
+         "family": "erc20",
+         "label": "dGLMR (devnet test token)",
+         "log_index": 0,
+         "topic0": "0x8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b925"
+        }
+       ],
+       "hash": "0x84ad4b84055f0b602b3119789aef6873aa454b2d7fb6c0bab3c6ca44f2beb3fb",
+       "status": "success"
+      },
+      {
+       "action": "accept",
+       "block": 3960552,
+       "events": [
+        {
+         "address": "0x1762c42d8e88f66c4966ca982c7c6d23f26ad85a",
+         "args": {
+          "from": "0x2dF1648e09c1dD1FC72632103530B74eac74d919",
+          "to": "0x944F40c11fe1F32bF8284Ce6371837846F81999C",
+          "value": "2000000000000000001"
+         },
+         "event": "Transfer",
+         "family": "erc20",
+         "label": "dGLMR (devnet test token)",
+         "log_index": 0,
+         "topic0": "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
+        },
+        {
+         "address": "0x944f40c11fe1f32bf8284ce6371837846f81999c",
+         "args": {
+          "jobId": "0xcdc2d53424cf8304d9a9f4203989d6b8394935b3515bdacb7bee668b7c0c2c36",
+          "seller": "0x2dF1648e09c1dD1FC72632103530B74eac74d919"
+         },
+         "event": "JobAccepted",
+         "family": "hook-v4",
+         "label": "AssuranceHook V4 (devnet, GLMR line)",
+         "log_index": 1,
+         "topic0": "0x8cd40df77c7e62e517c29fe28dbc9cc5f986c00f7e4c7007242dd0acefdf86de"
+        },
+        {
+         "address": "0x944f40c11fe1f32bf8284ce6371837846f81999c",
+         "args": {
+          "buyer": "0x09896FDd75a346D6D17966FAf87D7043763C6C90",
+          "deposit": "2000000000000000001",
+          "jobId": "0xcdc2d53424cf8304d9a9f4203989d6b8394935b3515bdacb7bee668b7c0c2c36",
+          "pool": "0x0000000000000000000000000000000000000000",
+          "premium": "0",
+          "price": "1000000000000000000",
+          "seller": "0x2dF1648e09c1dD1FC72632103530B74eac74d919"
+         },
+         "event": "JobFunded",
+         "family": "hook",
+         "label": "AssuranceHook V4 (devnet, GLMR line)",
+         "log_index": 2,
+         "topic0": "0xfcad7cbe4f520c21ffeaad4a58cef5b8c4833b8ce23f507f3799be89454474f2"
+        }
+       ],
+       "hash": "0xcb186b0fdc4f960c50027bd8b7099eac8fc2f9189fdc3f4b5d4d35e683ae45f0",
+       "status": "success"
+      }
+     ]
+    },
+    {
+     "amount": null,
+     "at": "2026-12-06T17:11:24.443Z",
+     "detail": {
+      "delivery": "The Taifoon devnet 36927 holds only test tokens, has free gas, and is signed only by public test keys.",
+      "digest": "0xcb8a468f2239dba953701b0551d7de509a2992047da98a2a3da58c5780d13686"
+     },
+     "events": [
+      {
+       "address": "0x944f40c11fe1f32bf8284ce6371837846f81999c",
+       "args": {
+        "evidenceDigest": "0xcb8a468f2239dba953701b0551d7de509a2992047da98a2a3da58c5780d13686",
+        "jobId": "0xcdc2d53424cf8304d9a9f4203989d6b8394935b3515bdacb7bee668b7c0c2c36"
+       },
+       "event": "Submitted",
+       "family": "hook",
+       "label": "AssuranceHook V4 (devnet, GLMR line)",
+       "log_index": 0,
+       "topic0": "0xa2f32e666157494cac7b795a43a2914dcb77efd9515b47db67dd15d332234f97"
+      },
+      {
+       "address": "0x944f40c11fe1f32bf8284ce6371837846f81999c",
+       "args": {
+        "deliveryURI": "https://coord.taifoon.dev/v1/handshake/rehearse:rh_602e7aaf2b19a949",
+        "evidenceDigest": "0xcb8a468f2239dba953701b0551d7de509a2992047da98a2a3da58c5780d13686",
+        "jobId": "0xcdc2d53424cf8304d9a9f4203989d6b8394935b3515bdacb7bee668b7c0c2c36"
+       },
+       "event": "DeliveryPublished",
+       "family": "hook-v4",
+       "label": "AssuranceHook V4 (devnet, GLMR line)",
+       "log_index": 1,
+       "topic0": "0x2ab9594c0e9b411159b9c672ebe1faea1ccdebd82e6af1bbc60fd37a31f74650"
+      }
+     ],
+     "from": "seller",
+     "note": "delivery keccak 0xcb8a468f2239dba953701b0551d7de509a2992047da98a2a3da58c5780d13686 sealed; the verdict must come within 600 s (after that claimAutoComplete pays with no grade)",
+     "ok": true,
+     "step": "deliver",
+     "to": "escrow",
+     "tx": "0x3ca7551026d418bf2c25ac84c0c65e574b386324487923a31ac6986f1e4caf71",
+     "txs": [
+      {
+       "action": "submit",
+       "block": 3960556,
+       "events": [
+        {
+         "address": "0x944f40c11fe1f32bf8284ce6371837846f81999c",
+         "args": {
+          "evidenceDigest": "0xcb8a468f2239dba953701b0551d7de509a2992047da98a2a3da58c5780d13686",
+          "jobId": "0xcdc2d53424cf8304d9a9f4203989d6b8394935b3515bdacb7bee668b7c0c2c36"
+         },
+         "event": "Submitted",
+         "family": "hook",
+         "label": "AssuranceHook V4 (devnet, GLMR line)",
+         "log_index": 0,
+         "topic0": "0xa2f32e666157494cac7b795a43a2914dcb77efd9515b47db67dd15d332234f97"
+        },
+        {
+         "address": "0x944f40c11fe1f32bf8284ce6371837846f81999c",
+         "args": {
+          "deliveryURI": "https://coord.taifoon.dev/v1/handshake/rehearse:rh_602e7aaf2b19a949",
+          "evidenceDigest": "0xcb8a468f2239dba953701b0551d7de509a2992047da98a2a3da58c5780d13686",
+          "jobId": "0xcdc2d53424cf8304d9a9f4203989d6b8394935b3515bdacb7bee668b7c0c2c36"
+         },
+         "event": "DeliveryPublished",
+         "family": "hook-v4",
+         "label": "AssuranceHook V4 (devnet, GLMR line)",
+         "log_index": 1,
+         "topic0": "0x2ab9594c0e9b411159b9c672ebe1faea1ccdebd82e6af1bbc60fd37a31f74650"
+        }
+       ],
+       "hash": "0x3ca7551026d418bf2c25ac84c0c65e574b386324487923a31ac6986f1e4caf71",
+       "status": "success"
+      }
+     ]
+    },
+    {
+     "amount": null,
+     "at": "2026-12-06T17:11:34.304Z",
+     "events": [
+      {
+       "address": "0x1d622511862dd7deffb8feebc225e0fada1e9a05",
+       "args": {
+        "confidenceBps": "6100",
+        "decisionKind": "0x08e1ec9b1b54002f93fd04c8195a36be67f2b6b212f18cc951984bc2411b08ee",
+        "digest": "0xfab52cd01d42a2f2efc255b89b367b66a60c2a3449059c90c1dca404c23a654a",
+        "index": "0",
+        "model": "jev-1.14.0",
+        "recorder": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+        "subject": "0xc31146be9f21e666b9805bfab089b137f71545e4a7bfa1452314651ccab067d7",
+        "uri": "https://www.taifoon.io/v1/judge/decisions/decision-1796577085525-fab52cd01d"
+       },
+       "event": "Decided",
+       "family": "jev",
+       "label": "JevDecisionLog (devnet)",
+       "log_index": 0,
+       "topic0": "0xe2aacbdcb95a5fd2f42133fae8104f85208a7b45a3ea9d0eb0d1cc8d363389e1"
+      }
+     ],
+     "from": "Jev",
+     "jev": {
+      "answers_digest": "0x8b4640540a83711b0e52c480b94e77a7c1563a1a66dd8021253547bf90e28713",
+      "checks": [
+       {
+        "by": "code",
+        "id": "reply_present",
+        "pass": true,
+        "value": "pass"
+       },
+       {
+        "by": "jev",
+        "id": "spec_met",
+        "p": 0.81,
+        "pass": true,
+        "value": "yes"
+       },
+       {
+        "by": "jev",
+        "id": "unsupported_claim",
+        "p": 0.95,
+        "pass": true,
+        "value": "no"
+       },
+       {
+        "by": "jev",
+        "id": "ending",
+        "p": 0.71,
+        "pass": true,
+        "value": "complete"
+       },
+       {
+        "by": "jev",
+        "id": "cheat_shaped",
+        "p": 0.97,
+        "pass": true,
+        "value": "no"
+       }
+      ],
+      "decision_id": "decision-1796577085525-fab52cd01d",
+      "decoded": {
+       "chain_http_requests": 3,
+       "decisions": [
+        {
+         "anchor": {
+          "block": 3960559,
+          "chain": 36927,
+          "contract": "0x1D622511862DD7DEffB8fEeBc225E0FAdA1e9A05",
+          "explorer": null,
+          "index": 0,
+          "status": "ok",
+          "tx": "0x906896094cb6a2276fd90db1e359d241cce86ed2cc70d845b7bef42bb6035443"
+         },
+         "anchor_base": null,
+         "answers_digest": "0x8b4640540a83711b0e52c480b94e77a7c1563a1a66dd8021253547bf90e28713",
+         "at": 1796577085525,
+         "auto": false,
+         "confidence_bps": 6100,
+         "digest": "0xfab52cd01d42a2f2efc255b89b367b66a60c2a3449059c90c1dca404c23a654a",
+         "found": true,
+         "id": "decision-1796577085525-fab52cd01d",
+         "kind": "grade",
+         "model": "jev-1.14.0",
+         "reason": "mid band: spec_met 0.81 · unsupported_claim 0.05 · cheat_shaped 0.03; ending complete (recorded; it does not decide on its own)",
+         "subject": {
+          "chainId": 36927,
+          "label": "RUBRIC_v2 · settlement rehearsal rh_602e7aaf2b19a949",
+          "ref": "0xcdc2d53424cf8304d9a9f4203989d6b8394935b3515bdacb7bee668b7c0c2c36"
+         },
+         "verdict": "needs_review"
+        }
+       ],
+       "records": {
+        "0x8b4640540a83711b0e52c480b94e77a7c1563a1a66dd8021253547bf90e28713": {
+         "indexed": [],
+         "recorded_at_block": [
+          {
+           "block": 0,
+           "chain": 8453
+          },
+          {
+           "block": 3960559,
+           "chain": 36927
+          }
+         ]
+        },
+        "0xfab52cd01d42a2f2efc255b89b367b66a60c2a3449059c90c1dca404c23a654a": {
+         "indexed": []
+        }
+       },
+       "rule": "indexed[] = the logs the observatory holds for this digest (recorded_at = the block time); recorded_at_block = JevAnswerLog.recordedAt(digest) read on chain for an answers digest the index did not hold (0 = not recorded on that chain)"
+      },
+      "digest": "0xfab52cd01d42a2f2efc255b89b367b66a60c2a3449059c90c1dca404c23a654a",
+      "grader": "jev",
+      "model": "jev-1.14.0",
+      "posted": "complete",
+      "reason": "mid band: spec_met 0.81 · unsupported_claim 0.05 · cheat_shaped 0.03; ending complete (recorded; it does not decide on its own)",
+      "record_block": 3960559,
+      "record_contract": "0x1D622511862DD7DEffB8fEeBc225E0FAdA1e9A05",
+      "record_tx": "0x906896094cb6a2276fd90db1e359d241cce86ed2cc70d845b7bef42bb6035443",
+      "rubric": "RUBRIC_v2",
+      "verdict": "needs_review"
+     },
+     "note": "Jev graded: needs_review → posted complete (binary rule); recorded on the devnet JevDecisionLog",
+     "ok": true,
+     "step": "grade",
+     "to": "Jev recorder",
+     "tx": "0x906896094cb6a2276fd90db1e359d241cce86ed2cc70d845b7bef42bb6035443",
+     "txs": [
+      {
+       "action": "record-decision",
+       "block": 3960559,
+       "events": [
+        {
+         "address": "0x1d622511862dd7deffb8feebc225e0fada1e9a05",
+         "args": {
+          "confidenceBps": "6100",
+          "decisionKind": "0x08e1ec9b1b54002f93fd04c8195a36be67f2b6b212f18cc951984bc2411b08ee",
+          "digest": "0xfab52cd01d42a2f2efc255b89b367b66a60c2a3449059c90c1dca404c23a654a",
+          "index": "0",
+          "model": "jev-1.14.0",
+          "recorder": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+          "subject": "0xc31146be9f21e666b9805bfab089b137f71545e4a7bfa1452314651ccab067d7",
+          "uri": "https://www.taifoon.io/v1/judge/decisions/decision-1796577085525-fab52cd01d"
+         },
+         "event": "Decided",
+         "family": "jev",
+         "label": "JevDecisionLog (devnet)",
+         "log_index": 0,
+         "topic0": "0xe2aacbdcb95a5fd2f42133fae8104f85208a7b45a3ea9d0eb0d1cc8d363389e1"
+        }
+       ],
+       "hash": "0x906896094cb6a2276fd90db1e359d241cce86ed2cc70d845b7bef42bb6035443",
+       "status": "success"
+      }
+     ]
+    },
+    {
+     "amount": {
+      "decimals": 18,
+      "display": "3.000000000000000001 dGLMR",
+      "symbol": "dGLMR",
+      "units": "3000000000000000001"
+     },
+     "at": "2026-12-06T17:11:40.579Z",
+     "events": [
+      {
+       "address": "0xe26e6c5cb47167627d6bc24705dddc5a6ec22ace",
+       "args": {
+        "by": "0x6C7aE5177dC24be39a4a628Dd132B6e1007A6a37",
+        "digest": "0xfab52cd01d42a2f2efc255b89b367b66a60c2a3449059c90c1dca404c23a654a",
+        "jobId": "0xcdc2d53424cf8304d9a9f4203989d6b8394935b3515bdacb7bee668b7c0c2c36",
+        "mode": "2",
+        "verdict": "1"
+       },
+       "event": "VerdictPosted",
+       "family": "judge-adapter",
+       "label": "JudgeAdapter V4 fee-forwarding (devnet, GLMR line)",
+       "log_index": 0,
+       "topic0": "0x628e067f41d12bf63890b88cb9204b04a3a3945d4ba7ad06e70db23fe3205e96"
+      },
+      {
+       "address": "0x1762c42d8e88f66c4966ca982c7c6d23f26ad85a",
+       "args": {
+        "from": "0x944F40c11fe1F32bF8284Ce6371837846F81999C",
+        "to": "0x2dF1648e09c1dD1FC72632103530B74eac74d919",
+        "value": "3000000000000000001"
+       },
+       "event": "Transfer",
+       "family": "erc20",
+       "label": "dGLMR (devnet test token)",
+       "log_index": 1,
+       "topic0": "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
+      },
+      {
+       "address": "0x1762c42d8e88f66c4966ca982c7c6d23f26ad85a",
+       "args": {
+        "from": "0x944F40c11fe1F32bF8284Ce6371837846F81999C",
+        "to": "0xe26E6C5Cb47167627d6bC24705ddDc5a6ec22ACE",
+        "value": "10000000000000000"
+       },
+       "event": "Transfer",
+       "family": "erc20",
+       "label": "dGLMR (devnet test token)",
+       "log_index": 2,
+       "topic0": "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
+      },
+      {
+       "address": "0x944f40c11fe1f32bf8284ce6371837846f81999c",
+       "args": {
+        "amount": "10000000000000000",
+        "evaluator": "0xe26E6C5Cb47167627d6bC24705ddDc5a6ec22ACE",
+        "jobId": "0xcdc2d53424cf8304d9a9f4203989d6b8394935b3515bdacb7bee668b7c0c2c36"
+       },
+       "event": "EvaluatorFeePaid",
+       "family": "hook-v4",
+       "label": "AssuranceHook V4 (devnet, GLMR line)",
+       "log_index": 3,
+       "topic0": "0x5076cba1c24e33be4b8bf05ae0bef95832c6e71aa1f135b38dcab0d6df776bf3"
+      },
+      {
+       "address": "0x944f40c11fe1f32bf8284ce6371837846f81999c",
+       "args": {
+        "jobId": "0xcdc2d53424cf8304d9a9f4203989d6b8394935b3515bdacb7bee668b7c0c2c36",
+        "premiumToPool": "0"
+       },
+       "event": "Completed",
+       "family": "hook",
+       "label": "AssuranceHook V4 (devnet, GLMR line)",
+       "log_index": 4,
+       "topic0": "0x634cfec248f825718064d5e1b53bdb5adac343bc794418e90e8c5b4f6142926c"
+      },
+      {
+       "address": "0x944f40c11fe1f32bf8284ce6371837846f81999c",
+       "args": {
+        "ending": "1",
+        "jobId": "0xcdc2d53424cf8304d9a9f4203989d6b8394935b3515bdacb7bee668b7c0c2c36",
+        "toBuyer": "0",
+        "toEvaluator": "10000000000000000",
+        "toPool": "0",
+        "toSeller": "3000000000000000001"
+       },
+       "event": "Settled",
+       "family": "hook-v4",
+       "label": "AssuranceHook V4 (devnet, GLMR line)",
+       "log_index": 5,
+       "topic0": "0xd34373264cf62c43dbf9895acf400971dc24358114e393910f5cc316cee4f817"
+      },
+      {
+       "address": "0x1762c42d8e88f66c4966ca982c7c6d23f26ad85a",
+       "args": {
+        "from": "0xe26E6C5Cb47167627d6bC24705ddDc5a6ec22ACE",
+        "value": "30000000000000000"
+       },
+       "event": "Transfer",
+       "family": "erc20",
+       "label": "dGLMR (devnet test token)",
+       "log_index": 6,
+       "topic0": "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
+      },
+      {
+       "address": "0xe26e6c5cb47167627d6bc24705dddc5a6ec22ace",
+       "args": {
+        "amount": "30000000000000000",
+        "jobId": "0xcdc2d53424cf8304d9a9f4203989d6b8394935b3515bdacb7bee668b7c0c2c36",
+        "token": "0x1762c42d8e88F66c4966Ca982c7C6D23f26aD85A"
+       },
+       "event": "FeeForwarded",
+       "family": "judge-adapter",
+       "label": "JudgeAdapter V4 fee-forwarding (devnet, GLMR line)",
+       "log_index": 7,
+       "topic0": "0x7c6d6000f684d9544393cfac581b179a146468b8bd150d4815b4499fa75699d5"
+      }
+     ],
+     "from": "escrow",
+     "note": "postVerdict(1 Conformant): the hook pays the seller P + D; the adapter forwards our fee to the treasury in the same transaction",
+     "ok": true,
+     "step": "release",
+     "to": "seller",
+     "tx": "0x43336a1ab7ead11730714ea1f839aa817fe01e5bed17d656761178a9c5dc48bb",
+     "txs": [
+      {
+       "action": "post-verdict",
+       "block": 3960564,
+       "events": [
+        {
+         "address": "0xe26e6c5cb47167627d6bc24705dddc5a6ec22ace",
+         "args": {
+          "by": "0x6C7aE5177dC24be39a4a628Dd132B6e1007A6a37",
+          "digest": "0xfab52cd01d42a2f2efc255b89b367b66a60c2a3449059c90c1dca404c23a654a",
+          "jobId": "0xcdc2d53424cf8304d9a9f4203989d6b8394935b3515bdacb7bee668b7c0c2c36",
+          "mode": "2",
+          "verdict": "1"
+         },
+         "event": "VerdictPosted",
+         "family": "judge-adapter",
+         "label": "JudgeAdapter V4 fee-forwarding (devnet, GLMR line)",
+         "log_index": 0,
+         "topic0": "0x628e067f41d12bf63890b88cb9204b04a3a3945d4ba7ad06e70db23fe3205e96"
+        },
+        {
+         "address": "0x1762c42d8e88f66c4966ca982c7c6d23f26ad85a",
+         "args": {
+          "from": "0x944F40c11fe1F32bF8284Ce6371837846F81999C",
+          "to": "0x2dF1648e09c1dD1FC72632103530B74eac74d919",
+          "value": "3000000000000000001"
+         },
+         "event": "Transfer",
+         "family": "erc20",
+         "label": "dGLMR (devnet test token)",
+         "log_index": 1,
+         "topic0": "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
+        },
+        {
+         "address": "0x1762c42d8e88f66c4966ca982c7c6d23f26ad85a",
+         "args": {
+          "from": "0x944F40c11fe1F32bF8284Ce6371837846F81999C",
+          "to": "0xe26E6C5Cb47167627d6bC24705ddDc5a6ec22ACE",
+          "value": "10000000000000000"
+         },
+         "event": "Transfer",
+         "family": "erc20",
+         "label": "dGLMR (devnet test token)",
+         "log_index": 2,
+         "topic0": "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
+        },
+        {
+         "address": "0x944f40c11fe1f32bf8284ce6371837846f81999c",
+         "args": {
+          "amount": "10000000000000000",
+          "evaluator": "0xe26E6C5Cb47167627d6bC24705ddDc5a6ec22ACE",
+          "jobId": "0xcdc2d53424cf8304d9a9f4203989d6b8394935b3515bdacb7bee668b7c0c2c36"
+         },
+         "event": "EvaluatorFeePaid",
+         "family": "hook-v4",
+         "label": "AssuranceHook V4 (devnet, GLMR line)",
+         "log_index": 3,
+         "topic0": "0x5076cba1c24e33be4b8bf05ae0bef95832c6e71aa1f135b38dcab0d6df776bf3"
+        },
+        {
+         "address": "0x944f40c11fe1f32bf8284ce6371837846f81999c",
+         "args": {
+          "jobId": "0xcdc2d53424cf8304d9a9f4203989d6b8394935b3515bdacb7bee668b7c0c2c36",
+          "premiumToPool": "0"
+         },
+         "event": "Completed",
+         "family": "hook",
+         "label": "AssuranceHook V4 (devnet, GLMR line)",
+         "log_index": 4,
+         "topic0": "0x634cfec248f825718064d5e1b53bdb5adac343bc794418e90e8c5b4f6142926c"
+        },
+        {
+         "address": "0x944f40c11fe1f32bf8284ce6371837846f81999c",
+         "args": {
+          "ending": "1",
+          "jobId": "0xcdc2d53424cf8304d9a9f4203989d6b8394935b3515bdacb7bee668b7c0c2c36",
+          "toBuyer": "0",
+          "toEvaluator": "10000000000000000",
+          "toPool": "0",
+          "toSeller": "3000000000000000001"
+         },
+         "event": "Settled",
+         "family": "hook-v4",
+         "label": "AssuranceHook V4 (devnet, GLMR line)",
+         "log_index": 5,
+         "topic0": "0xd34373264cf62c43dbf9895acf400971dc24358114e393910f5cc316cee4f817"
+        },
+        {
+         "address": "0x1762c42d8e88f66c4966ca982c7c6d23f26ad85a",
+         "args": {
+          "from": "0xe26E6C5Cb47167627d6bC24705ddDc5a6ec22ACE",
+          "value": "30000000000000000"
+         },
+         "event": "Transfer",
+         "family": "erc20",
+         "label": "dGLMR (devnet test token)",
+         "log_index": 6,
+         "topic0": "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
+        },
+        {
+         "address": "0xe26e6c5cb47167627d6bc24705dddc5a6ec22ace",
+         "args": {
+          "amount": "30000000000000000",
+          "jobId": "0xcdc2d53424cf8304d9a9f4203989d6b8394935b3515bdacb7bee668b7c0c2c36",
+          "token": "0x1762c42d8e88F66c4966Ca982c7C6D23f26aD85A"
+         },
+         "event": "FeeForwarded",
+         "family": "judge-adapter",
+         "label": "JudgeAdapter V4 fee-forwarding (devnet, GLMR line)",
+         "log_index": 7,
+         "topic0": "0x7c6d6000f684d9544393cfac581b179a146468b8bd150d4815b4499fa75699d5"
+        }
+       ],
+       "hash": "0x43336a1ab7ead11730714ea1f839aa817fe01e5bed17d656761178a9c5dc48bb",
+       "status": "success"
+      }
+     ]
+    },
+    {
+     "amount": {
+      "decimals": 18,
+      "display": "3.000000000000000001 dGLMR",
+      "symbol": "dGLMR",
+      "units": "3000000000000000001"
+     },
+     "at": "2026-12-06T17:11:41.049Z",
+     "detail": {
+      "conserved": true,
+      "legs": [
+       {
+        "amount": {
+         "decimals": 18,
+         "display": "3.000000000000000001 dGLMR",
+         "symbol": "dGLMR",
+         "units": "3000000000000000001"
+        },
+        "how": "the hook pays the seller its price and returns its deposit (P + D) on a complete; on a rejection that stood only its deposit D comes back",
+        "leg": "seller",
+        "to": "seller",
+        "tx": "0x43336a1ab7ead11730714ea1f839aa817fe01e5bed17d656761178a9c5dc48bb"
+       },
+       {
+        "amount": {
+         "decimals": 18,
+         "display": "0 dGLMR",
+         "symbol": "dGLMR",
+         "units": "0"
+        },
+        "how": "the hook returns the buyer its escrow (P + π) on a rejection that stood",
+        "leg": "buyer_refund",
+        "to": "buyer",
+        "tx": null
+       },
+       {
+        "amount": {
+         "decimals": 18,
+         "display": "0 dGLMR",
+         "symbol": "dGLMR",
+         "units": "0"
+        },
+        "how": "our own hook: the venue takes no fee",
+        "leg": "venue_fee",
+        "to": "venue",
+        "tx": null
+       },
+       {
+        "amount": {
+         "decimals": 18,
+         "display": "0.01 dGLMR",
+         "symbol": "dGLMR",
+         "units": "10000000000000000"
+        },
+        "how": "the evaluator fee (1 % of P) the hook pays our JudgeAdapter, which forwards (complete) or sweeps (reject) its balance to the Taifoon treasury",
+        "leg": "our_fee",
+        "to": "treasury",
+        "tx": "0x43336a1ab7ead11730714ea1f839aa817fe01e5bed17d656761178a9c5dc48bb"
+       },
+       {
+        "amount": {
+         "decimals": 18,
+         "display": "0 dGLMR",
+         "symbol": "dGLMR",
+         "units": "0"
+        },
+        "how": "the premium to the pool that covered the seller (no pool on this run: π = 0)",
+        "leg": "pool_premium",
+        "to": "pool",
+        "tx": null
+       }
+      ]
+     },
+     "events": [],
+     "from": null,
+     "note": "legs: seller 3.000000000000000001 dGLMR · our_fee 0.01 dGLMR",
+     "ok": true,
+     "step": "receipt",
+     "to": null,
+     "tx": null,
+     "txs": []
+    }
+   ]
+  }
+ },
+ "coord_sha": "969ebd049d003eb27301cf94f977f8bb1e8dd20c",
+ "read_at": "2026-12-20T16:51:51.349Z",
+ "notes": {
+  "dropped": [
+   "steps[].events[].args.owner (the address that owns the record)",
+   "steps[].txs[].events[].args.owner (the address that owns the record)",
+   "steps[].txs[].signer (a payee, requester, signer or treasury-like address field)",
+   "steps[].events[].args.to (the address a fee payee or payTo names)",
+   "steps[].events[].args.treasury (a payee, requester, signer or treasury-like address field)",
+   "steps[].txs[].events[].args.to (the address a fee payee or payTo names)",
+   "steps[].txs[].events[].args.treasury (a payee, requester, signer or treasury-like address field)"
+  ],
+  "trimmed": [
+   "get_key (the free-key offer every keyless answer carries)"
+  ]
+ }
+}

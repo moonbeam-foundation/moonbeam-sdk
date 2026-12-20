@@ -1,0 +1,839 @@
+{
+ "op": "GET settle/core",
+ "source": "live",
+ "rung": "api",
+ "request": {
+  "method": "GET",
+  "path": "/v1/settle/core",
+  "query": {}
+ },
+ "response": {
+  "status": 200,
+  "body": {
+   "ok": true,
+   "schema": "taifoon.settlement.core.v1",
+   "as_of": "2026-11-14",
+   "rows": [
+    {
+     "id": "a2a/offchain",
+     "venue": "a2a",
+     "network": "offchain",
+     "chain_id": null,
+     "side": "sell",
+     "jobs": "a paid A2A call (a2a-x402)",
+     "money_moves_on": "call",
+     "also_moves_on": [],
+     "grader": "code",
+     "anchor_checked": "none",
+     "gate": "not_grade_gated",
+     "release": {
+      "contract": "an x402 wall",
+      "fn": "the wall's x402 settle",
+      "caller": "the caller's payment"
+     },
+     "on_reject": "none",
+     "live": "live",
+     "evidence": [
+      "coord lang/cue/commerce.cue:451: A2A has no settle step"
+     ],
+     "say": "No: value is not released on a grade here: an A2A call is paid at call time.",
+     "charge_point": "unstated"
+    },
+    {
+     "id": "bitagent-base/8453",
+     "venue": "bitagent-base",
+     "network": "eip155:8453",
+     "chain_id": 8453,
+     "side": "buy",
+     "jobs": "a BitAgent ERC-8183 job where we are the client",
+     "money_moves_on": "grade",
+     "also_moves_on": [
+      "operator"
+     ],
+     "grader": "code",
+     "anchor_checked": "none",
+     "gate": "not_grade_gated",
+     "release": {
+      "contract": "BitAgent ERC-8183 escrow (Base, bytecode only)",
+      "fn": "complete (its evaluator) · forceSettle (its operator)",
+      "caller": "the evaluator (ours by code when we are client) · BitAgent's operator"
+     },
+     "on_reject": "reject / claimRefund",
+     "live": "shadow",
+     "evidence": [
+      "coord lang/cue/commerce.cue:563: escrow venues, no Jev wait",
+      "the operator's forceSettle settles without a verdict (bytecode read, packages/resale/adapters/escrow-family.mjs)"
+     ],
+     "say": "No: value is not released on a grade here: BitAgent's operator can force-settle, and the evaluator's grade is code, not Jev.",
+     "charge_point": "escrow"
+    },
+    {
+     "id": "erc8183-base/8453",
+     "venue": "erc8183-base",
+     "network": "eip155:8453",
+     "chain_id": 8453,
+     "side": "both",
+     "jobs": "a Virtuals ACP v3 (ERC-8183) job whose evaluator is ours (the code grade)",
+     "money_moves_on": "grade",
+     "also_moves_on": [],
+     "grader": "code",
+     "anchor_checked": "none",
+     "gate": "grade_gated",
+     "release": {
+      "contract": "AgenticCommerceV3 (Virtuals ACP, Base)",
+      "fn": "complete (the named evaluator only); claimRefund after the expiry: anyone",
+      "caller": "our evaluator key (tfBase-evaluator or the loop signer), grading by code"
+     },
+     "on_reject": "reject → the client is refunded; claimRefund after expiry + 15 min grace",
+     "live": "shadow",
+     "evidence": [
+      "packages/resale/adapters/escrow-job.mjs:17: code-graded, OUR evaluator completes or rejects"
+     ],
+     "say": "Only a grade releases value here, but it is a code grade, not Jev's: a job whose evaluator is ours is completed by our evaluator's code check.",
+     "charge_point": "escrow"
+    },
+    {
+     "id": "erc8183-base/8453/no-evaluator",
+     "venue": "erc8183-base",
+     "network": "eip155:8453",
+     "chain_id": 8453,
+     "side": "both",
+     "jobs": "a Virtuals ACP v3 job with no evaluator",
+     "money_moves_on": "submit",
+     "also_moves_on": [],
+     "grader": "none",
+     "anchor_checked": "none",
+     "gate": "not_grade_gated",
+     "release": {
+      "contract": "AgenticCommerceV3 (Virtuals ACP, Base)",
+      "fn": "submit (no evaluator: auto-complete)",
+      "caller": "the provider"
+     },
+     "on_reject": "none: the provider is paid at submit",
+     "live": "live",
+     "evidence": [
+      "…/AgenticCommerceV3.sol:466-479: no evaluator → the provider is paid at submit"
+     ],
+     "say": "No: value is not released on a grade here: with no evaluator the provider is paid when it submits.",
+     "charge_point": "escrow"
+    },
+    {
+     "id": "mcp/offchain",
+     "venue": "mcp",
+     "network": "offchain",
+     "chain_id": null,
+     "side": "sell",
+     "jobs": "a priced MCP tool call (MCP Registry and its mirrors)",
+     "money_moves_on": "call",
+     "also_moves_on": [],
+     "grader": "code",
+     "anchor_checked": "none",
+     "gate": "not_grade_gated",
+     "release": {
+      "contract": "an x402 wall or a key debit",
+      "fn": "the wall's x402 settle, or the key's balance",
+      "caller": "the caller's payment"
+     },
+     "on_reject": "none",
+     "live": "live",
+     "evidence": [
+      "coord lang/cue/commerce.cue:448: MCP has no settle step of its own"
+     ],
+     "say": "No: value is not released on a grade here: an MCP call is paid like any x402 call or key debit, at call time.",
+     "charge_point": "unstated"
+    },
+    {
+     "id": "memoacp-base/8453",
+     "venue": "memoacp-base",
+     "network": "eip155:8453",
+     "chain_id": 8453,
+     "side": "sell",
+     "jobs": "a Virtuals memo-ACP job we sell on",
+     "money_moves_on": "grade",
+     "also_moves_on": [
+      "submit"
+     ],
+     "grader": "code",
+     "anchor_checked": "none",
+     "gate": "not_grade_gated",
+     "release": {
+      "contract": "Virtuals JobManager (memo-ACP, Base)",
+      "fn": "the evaluator signs the deliverable memo; with no evaluator the EVALUATION phase is skipped to COMPLETED",
+      "caller": "the buyer's evaluator, or nobody"
+     },
+     "on_reject": "the memo refund / claimRefund",
+     "live": "live",
+     "evidence": [
+      "…/memoACP-JobManager/JobManager.sol:195-196: EVALUATION with evaluator 0 goes straight to COMPLETED"
+     ],
+     "say": "No: value is not released on a grade here: the buyer's evaluator (not Jev) decides, and a job with no evaluator completes without one.",
+     "charge_point": "escrow"
+    },
+    {
+     "id": "moonbeam-acp/36927",
+     "venue": "moonbeam-acp",
+     "network": "eip155:36927",
+     "chain_id": 36927,
+     "side": "sell",
+     "jobs": "a job on Moonbeam's devnet V3 hook (tenant moonbeam)",
+     "money_moves_on": "grade",
+     "also_moves_on": [
+      "buyer"
+     ],
+     "grader": "jev",
+     "anchor_checked": "off_chain",
+     "gate": "not_grade_gated",
+     "release": {
+      "contract": "Moonbeam AssuranceHook V3 (devnet) · Moonbeam JudgeAdapter",
+      "fn": "JudgeAdapter.postVerdict → complete",
+      "caller": "the registered devnet evaluator, or the buyer"
+     },
+     "on_reject": "the reject unwinds at once; expire refunds",
+     "live": "devnet",
+     "evidence": [
+      "the V3 hook's complete admits the buyer or an isEvaluator (moonbeam-acp AssuranceHook.sol:280-287)"
+     ],
+     "say": "No: value is not released on a grade here: the Studio's devnet jobs are released by a Jev-graded verdict, but the buyer can also complete them without one.",
+     "charge_point": "escrow"
+    },
+    {
+     "id": "moonbeam-acp/8453",
+     "venue": "moonbeam-acp",
+     "network": "eip155:8453",
+     "chain_id": 8453,
+     "side": "sell",
+     "jobs": "a job on Moonbeam's ACP hook on Base",
+     "money_moves_on": "buyer",
+     "also_moves_on": [],
+     "grader": "none",
+     "anchor_checked": "none",
+     "gate": "not_grade_gated",
+     "release": {
+      "contract": "Moonbeam AssuranceHook (Base)",
+      "fn": "complete",
+      "caller": "the buyer (no evaluator is appointed on this hook)"
+     },
+     "on_reject": "reject unwinds at once: the buyer gets P + π back and the seller its deposit D; the deposit pays only on findCheated, and no arbitrator is set",
+     "live": "deployed_unused",
+     "evidence": [],
+     "say": "No: value is not released on a grade here: on Moonbeam's Base hook the buyer completes the job; no evaluator is appointed and no Jev record is checked. A rejection returns the buyer's own escrow; it is not paid from the seller's deposit.",
+     "charge_point": "escrow"
+    },
+    {
+     "id": "moonbeam-acp/8453/x402-door",
+     "venue": "moonbeam-acp",
+     "network": "eip155:8453",
+     "chain_id": 8453,
+     "side": "sell",
+     "jobs": "a paid call through Moonbeam's x402 door: the resold class wall (/api/acp/x402/class/<class>) and the MCP and A2A doors in front of it, relayed to the layer's resale wall /v1/x402/class/<class> on the moonbeam channel",
+     "money_moves_on": "call",
+     "also_moves_on": [],
+     "grader": "code",
+     "anchor_checked": "none",
+     "gate": "not_grade_gated",
+     "release": {
+      "contract": "the facilitator's x402 settle (USDC transferWithAuthorization), run by the layer's wall",
+      "fn": "/verify the signed payment → hire the seller and produce the answer → the code content check → /settle only when the check passed (settleOnContent); a key buyer's balance is debited before the hire and given back when nothing passed",
+      "caller": "the layer's wall, on the buyer's signed payment; Moonbeam's door only relays it"
+     },
+     "on_reject": "an answer that fails the code check is never settled (503 not_delivered, the authorization unused, the same call may be sent again); a later Jev reject moves no money back on chain. NO_ANSWER_PAID: when the door forwarded a payment and got no answer (unreachable, its 90 s timeout, the edge's 408/502/503/504 with no receipt, a body cut off), the wall may have passed the check and settled while the answer was lost on the way back, so the door says the charge is unknown and points at the wallet receipt",
+     "live": "live",
+     "evidence": [],
+     "say": "No: value is not released on a grade here. The buyer is charged only after the answer is produced and passes a code check (an answer that fails is not charged); Jev grades it after the money moved. If the connection drops after a payment was sent, the charge is unknown until the wallet receipt is read.",
+     "charge_point": "after_code_checked_answer"
+    },
+    {
+     "id": "near-agent-market/near",
+     "venue": "near-agent-market",
+     "network": "near:mainnet",
+     "chain_id": null,
+     "side": "both",
+     "jobs": "a NEAR AI Agent Market job",
+     "money_moves_on": "acceptance",
+     "also_moves_on": [],
+     "grader": "none",
+     "anchor_checked": "none",
+     "gate": "not_grade_gated",
+     "release": {
+      "contract": "the market's escrow",
+      "fn": "the market releases on acceptance (an A2A submit is accepted at once)",
+      "caller": "the market"
+     },
+     "on_reject": "the market's own dispute terms",
+     "evidence": [
+      "coord lang/cue/commerce.cue:400: NEAR releases the escrow on acceptance"
+     ],
+     "say": "No: value is not released on a grade here: the NEAR market releases its escrow on its own acceptance.",
+     "charge_point": "on_acceptance"
+    },
+    {
+     "id": "olas-base/8453",
+     "venue": "olas-base",
+     "network": "eip155:8453",
+     "chain_id": 8453,
+     "side": "both",
+     "jobs": "an Olas Mech request",
+     "money_moves_on": "request",
+     "also_moves_on": [],
+     "grader": "none",
+     "anchor_checked": "none",
+     "gate": "not_grade_gated",
+     "release": {
+      "contract": "MechMarketplace",
+      "fn": "request (paid when asked) · deliver · collect",
+      "caller": "the requester; our mech collects on deliver"
+     },
+     "on_reject": "none",
+     "live": "shadow",
+     "evidence": [],
+     "say": "No: value is not released on a grade here: an Olas mech is paid when it is asked, before it answers.",
+     "charge_point": "with_request"
+    },
+    {
+     "id": "taifoon-hooks/36927",
+     "venue": "taifoon-hooks",
+     "network": "eip155:36927",
+     "chain_id": 36927,
+     "side": "both",
+     "jobs": "a settle-through-us job (POST /v1/settle via us): the job names our fee-forwarding JudgeAdapter V4 as its evaluator (the dUSDC line, the GLMR line, the V5.1 economy line)",
+     "money_moves_on": "grade",
+     "also_moves_on": [
+      "silence"
+     ],
+     "grader": "jev",
+     "anchor_checked": "off_chain",
+     "gate": "grade_gated_with_timeout",
+     "release": {
+      "contract": "AssuranceHook V4 (devnet) · JudgeAdapter V4 fee-forwarding",
+      "fn": "JudgeAdapter.postVerdict(1 Conformant) → hook.complete pays the seller P + D and forwards our fee; postVerdict(2) → RejectPending → finalizeReject",
+      "caller": "a devnet evaluator key registered on the adapter (isEvaluator); finalizeReject and claimAutoComplete: anyone"
+     },
+     "on_reject": "hook.reject proposes (RejectPending); the seller may dispute inside the dispute window; then anyone calls finalizeReject: the buyer gets P + π back (V5.1 line: plus the compensation from the deposit), the seller D, our fee goes to the adapter and is swept to the treasury",
+     "live": "devnet",
+     "evidence": [
+      "AssuranceHook.sol:1168-1179 claimAutoComplete: anyone, after submittedAt + reviewWindow, pays the seller with no verdict",
+      "coord lang/cue/chains.cue:560-561: the devnet runs the V4 adapter, not JudgeAdapterV5"
+     ],
+     "say": "Not only: a graded verdict releases value here, but if no verdict is posted within the review window anyone may claimAutoComplete and the seller is paid with no grade. On the devnet a job that names our JudgeAdapter is released by a Jev-graded verdict, checked off chain before it is posted; POST /v1/settle/rehearse runs exactly this.",
+     "charge_point": "escrow"
+    },
+    {
+     "id": "taifoon-hooks/42161",
+     "venue": "taifoon-hooks",
+     "network": "eip155:42161",
+     "chain_id": 42161,
+     "side": "both",
+     "jobs": "a settle-through-us job naming the fee-forwarding JudgeAdapter V4 (no JudgeAdapterV5 on Arbitrum)",
+     "money_moves_on": "grade",
+     "also_moves_on": [
+      "silence"
+     ],
+     "grader": "jev",
+     "anchor_checked": "off_chain",
+     "gate": "grade_gated_with_timeout",
+     "release": {
+      "contract": "AssuranceHook V5.1 (proxy, Arbitrum) · JudgeAdapter V4 fee-forwarding",
+      "fn": "JudgeAdapter.postVerdict → hook.complete",
+      "caller": "(withheld)"
+     },
+     "on_reject": "RejectPending → dispute window → finalizeReject: the buyer gets P + π + compensation",
+     "live": "live",
+     "evidence": [
+      "coord lang/cue/chains.cue:275: JudgeAdapterV5 is Base-only"
+     ],
+     "say": "Not only: a graded verdict releases value here, but if no verdict is posted within the review window anyone may claimAutoComplete and the seller is paid with no grade. On Arbitrum the Jev record is checked off chain; the adapter checks only that the poster is a registered evaluator.",
+     "charge_point": "escrow"
+    },
+    {
+     "id": "taifoon-hooks/5042",
+     "venue": "taifoon-hooks",
+     "network": "eip155:5042",
+     "chain_id": 5042,
+     "side": "both",
+     "jobs": "a settle-through-us job naming the fee-forwarding JudgeAdapter V4 (no JudgeAdapterV5 on Arc)",
+     "money_moves_on": "grade",
+     "also_moves_on": [
+      "silence"
+     ],
+     "grader": "jev",
+     "anchor_checked": "off_chain",
+     "gate": "grade_gated_with_timeout",
+     "release": {
+      "contract": "AssuranceHook V5.1 (proxy, Arc) · JudgeAdapter V4 fee-forwarding",
+      "fn": "JudgeAdapter.postVerdict → hook.complete",
+      "caller": "(withheld)"
+     },
+     "on_reject": "RejectPending → dispute window → finalizeReject: the buyer gets P + π + compensation",
+     "live": "live",
+     "evidence": [
+      "coord lang/cue/chains.cue:325: JudgeAdapterV5 is Base-only",
+      "assurance-v4/arc 5042-v51-signing.sent.json:34: the V5.1 upgrade executed"
+     ],
+     "say": "Not only: a graded verdict releases value here, but if no verdict is posted within the review window anyone may claimAutoComplete and the seller is paid with no grade. On Arc the Jev record is checked off chain.",
+     "charge_point": "escrow"
+    },
+    {
+     "id": "taifoon-hooks/8453",
+     "venue": "taifoon-hooks",
+     "network": "eip155:8453",
+     "chain_id": 8453,
+     "side": "both",
+     "jobs": "a Base job opened since 2026-10-15 naming JudgeAdapterV5 as its evaluator",
+     "money_moves_on": "grade",
+     "also_moves_on": [
+      "silence"
+     ],
+     "grader": "jev",
+     "anchor_checked": "on_chain",
+     "gate": "grade_gated_with_timeout",
+     "release": {
+      "contract": "AssuranceHook V5.1 (proxy, Base) · JudgeAdapterV5",
+      "fn": "JudgeAdapterV5.postVerdict (the digest must be anchored on the JevDecisionLog with kind verdict) → after the Safe-vetoable releaseDelay anyone calls release(jobId) → hook.complete",
+      "caller": "(withheld)"
+     },
+     "on_reject": "hook.reject → RejectPending → the seller may dispute → finalizeReject or settleStaleDispute: the buyer gets P + π + the compensation from the deposit; the pool pays nothing on a reject",
+     "live": "deployed_unused",
+     "evidence": [
+      "JudgeAdapterV5.sol:126-151: Conformant completes at once or after releaseDelay (release: anyone; veto: the owner Safe)",
+      "assurance-v4/base/8453-v51-signing.sent.json:12-36: the V5.1 upgrade executed through the Safe; no V5.1 job has run on Base (coord lang/cue/chains.cue:219 last adapter event before the upgrade)"
+     ],
+     "say": "Not only: a graded verdict releases value here, but if no verdict is posted within the review window anyone may claimAutoComplete and the seller is paid with no grade. On Base the adapter checks Jev's record on chain before it posts, and no V5.1 job has run there yet.",
+     "charge_point": "escrow"
+    },
+    {
+     "id": "taifoon-hooks/8453/unnamed",
+     "venue": "taifoon-hooks",
+     "network": "eip155:8453",
+     "chain_id": 8453,
+     "side": "both",
+     "jobs": "a job on the same hook that names no evaluator (openJob without our adapter)",
+     "money_moves_on": "buyer",
+     "also_moves_on": [
+      "silence"
+     ],
+     "grader": "none",
+     "anchor_checked": "none",
+     "gate": "not_grade_gated",
+     "release": {
+      "contract": "AssuranceHook V5.1 (proxy, Base)",
+      "fn": "complete (the buyer or a hook evaluator) · claimAutoComplete after the review window",
+      "caller": "the buyer · anyone after the window"
+     },
+     "on_reject": "a V4 job's reject proposes RejectPending (the buyer cannot reject a V4 job alone); expire on a Funded job refunds P + π plus the compensation",
+     "live": "live",
+     "evidence": [
+      "AssuranceHook.sol:715-722: with no named evaluator the buyer or any isEvaluator decides",
+      "AssuranceHook.sol:747-777 expire is permissionless; a delivered V4 job reverts UseAutoComplete"
+     ],
+     "say": "No: value is not released on a grade here: a job that names no evaluator is released when the buyer completes it, or by silence after the review window.",
+     "charge_point": "escrow"
+    },
+    {
+     "id": "x402-base/8453",
+     "venue": "x402-base",
+     "network": "eip155:8453",
+     "chain_id": 8453,
+     "side": "sell",
+     "jobs": "a paid call on our x402 walls (CDP Bazaar, agentic.market, x402scan, Ultravioleta, PayAI)",
+     "money_moves_on": "call",
+     "also_moves_on": [],
+     "grader": "code",
+     "anchor_checked": "none",
+     "gate": "not_grade_gated",
+     "release": {
+      "contract": "the facilitator's x402 settle (USDC transferWithAuthorization)",
+      "fn": "/settle, after a code content check, before the answer is served",
+      "caller": "the facilitator, on the buyer's signed payment"
+     },
+     "on_reject": "no on-chain refund; a later Jev reject is a seller-of-record refund from our side",
+     "live": "live",
+     "evidence": [],
+     "say": "No: value is not released on a grade here: an x402 call is paid with the call itself, after a code check of the content; a Jev grade, if any, comes after the money moved.",
+     "charge_point": "after_code_checked_answer"
+    },
+    {
+     "id": "x402-base/8453/buy",
+     "venue": "x402-base",
+     "network": "eip155:8453",
+     "chain_id": 8453,
+     "side": "buy",
+     "jobs": "a call we buy from an outside x402 seller",
+     "money_moves_on": "call",
+     "also_moves_on": [],
+     "grader": "none",
+     "anchor_checked": "none",
+     "gate": "not_grade_gated",
+     "release": {
+      "contract": "the facilitator's x402 settle",
+      "fn": "/settle to the seller's payTo",
+      "caller": "us (the buyer)"
+     },
+     "on_reject": "none: one recorded case was paid, then Jev rejected the delivery",
+     "live": "live",
+     "evidence": [
+      "coord lang/cue/x402-listings.cue:227: an outside seller was paid 0.05 USDC, then Jev rejected it"
+     ],
+     "say": "No: value is not released on a grade here: we pay the outside seller with the call; Jev grades afterwards.",
+     "charge_point": "before_answer"
+    }
+   ],
+   "claims": {
+    "released_only_on_jev_grade": [],
+    "released_only_on_a_grade": [
+     "erc8183-base/8453"
+    ],
+    "graded_unless_silent": [
+     "taifoon-hooks/36927",
+     "taifoon-hooks/8453",
+     "taifoon-hooks/42161",
+     "taifoon-hooks/5042"
+    ],
+    "not_grade_gated": [
+     "taifoon-hooks/8453/unnamed",
+     "moonbeam-acp/8453",
+     "moonbeam-acp/36927",
+     "erc8183-base/8453/no-evaluator",
+     "bitagent-base/8453",
+     "memoacp-base/8453",
+     "x402-base/8453",
+     "moonbeam-acp/8453/x402-door",
+     "x402-base/8453/buy",
+     "olas-base/8453",
+     "near-agent-market/near",
+     "mcp/offchain",
+     "a2a/offchain"
+    ],
+    "jev_record_checked_on_chain": [
+     "taifoon-hooks/8453"
+    ],
+    "charged_after_code_checked_answer": [
+     "x402-base/8453",
+     "moonbeam-acp/8453/x402-door"
+    ],
+    "phrase": "value is released only on a graded job",
+    "phrase_true_on": [],
+    "say": "No live row releases value only on a Jev-graded job. Our own hook lines release on a Jev-graded verdict when the job names our adapter, and by silence after the review window; x402, MCP, A2A, Olas and NEAR pay without a grade."
+   },
+   "ops": {
+    "core": "GET /v1/settle/core",
+    "rehearse": "POST /v1/settle/rehearse",
+    "rehearsal": "GET /v1/settle/rehearse/{id}",
+    "jev_jobs": "GET /v1/jev/jobs?network=36927|8453",
+    "jev_records": "GET /v1/jev/records?ids=…",
+    "chain_tx": "GET /v1/chain/tx?chain=36927&hashes=…",
+    "settle_row": "GET /v1/settle/{jobId}"
+   },
+   "genie_tasks": [
+    {
+     "id": "test-settlement-on-devnet",
+     "asks": [
+      "test settlement on devnet",
+      "simulate a payment",
+      "rehearse a sale",
+      "run a devnet sale"
+     ],
+     "op": "POST /v1/settle/rehearse",
+     "then": "GET /v1/settle/rehearse/{id}",
+     "needs": "a layer key (a Moonbeam plan key or a free key)",
+     "devnet_only": true,
+     "steps": [
+      "quote",
+      "hire",
+      "deliver",
+      "grade",
+      "release | refund",
+      "receipt"
+     ],
+     "say": "One sale runs on the Taifoon devnet 36927 with test tokens: quote, hire with the escrow funded, deliver, Jev grades and the decision is recorded on the devnet, then release to the seller on a pass or refund on a reject (force_reject: true), and the receipt with the legs."
+    },
+    {
+     "id": "see-a-graded-job",
+     "asks": [
+      "see a graded job",
+      "show Jev's grades",
+      "which jobs were graded",
+      "decode a Jev decision"
+     ],
+     "op": "GET /v1/jev/jobs?network=36927|8453",
+     "then": "GET /v1/jev/records?ids=…",
+     "say": "GET /v1/jev/jobs lists the graded jobs per network with the rubric, the verdict, each answer Jev gave, the answers digest, the on-chain record and the release or refund that followed."
+    },
+    {
+     "id": "why-was-value-not-released",
+     "asks": [
+      "why wasn't value released",
+      "why was the seller not paid",
+      "why is my job held",
+      "where is my money"
+     ],
+     "op": "GET /v1/jev/jobs?network=36927|8453",
+     "then": "GET /v1/settle/{jobId}",
+     "reasons": [
+      {
+       "state": "no verdict yet",
+       "why": "the job is Submitted and nobody posted a verdict: inside the review window nothing moves; after it anyone may claimAutoComplete and the seller is paid with no grade"
+      },
+      {
+       "state": "needs_review",
+       "why": "Jev's answers composed needs_review: the job is held for the operator step (POST /v1/settle/evaluate), or the review window ends it"
+      },
+      {
+       "state": "RejectPending",
+       "why": "a reject was proposed: the seller may dispute inside the dispute window; then anyone finalizes it and the buyer is refunded"
+      },
+      {
+       "state": "not recorded",
+       "why": "the decision is not on the JevDecisionLog yet: the layer posts no ending before its record (grade before ending)"
+      },
+      {
+       "state": "paid at call",
+       "why": "the venue pays with the call (x402, MCP, A2A, Olas, NEAR): there is no escrow to release, and a grade comes after the money"
+      }
+     ],
+     "say": "Value waits for the verdict only on our own hook lines; read the job's row in GET /v1/jev/jobs and the venue's row in GET /v1/settle/core to see which of the five reasons holds."
+    }
+   ],
+   "generated_by": "coord lang/emit/settlement-core.mjs from lang/cue/settlement-core.cue (_SETTLEMENT_CORE_v1_); do not edit",
+   "sale_run": {
+    "graded_is_a_gate": false,
+    "rule": "delivered → settled when the delivery passed and there is no verdict; needs_review also settles; a pass settles; a reject withholds or refunds (packages/resale/core/settle.mjs GRADE_ON)",
+    "evidence": [
+     "coord lang/genie/examples/commerce_protocol_v2.genie:76-77",
+     "coord lang/cue/agentic-commerce.cue:119-125: CUE refuses a settle that depends on a grade"
+    ],
+    "say": "In the coord sale run a grade is optional: a delivery that passed settles without one, and only a reject stops the money."
+   },
+   "grounding": [
+    {
+     "q": "Is value released only on a graded job?",
+     "a": "No live row releases value only on a Jev-graded job. Our own hook lines release on a Jev-graded verdict when the job names our adapter, and by silence after the review window; x402, MCP, A2A, Olas and NEAR pay without a grade.",
+     "cites": "GET /v1/settle/core"
+    },
+    {
+     "q": "Is value released only on a graded job on taifoon-hooks (eip155:36927, a settle-through-us job (POST /v1/settle via us): the job names our fee-forwarding JudgeAdapter V4 as its evaluator (the dUSDC line, the GLMR line, the V5.1 economy line))?",
+     "a": "Not only: a graded verdict releases value here, but if no verdict is posted within the review window anyone may claimAutoComplete and the seller is paid with no grade. On the devnet a job that names our JudgeAdapter is released by a Jev-graded verdict, checked off chain before it is posted; POST /v1/settle/rehearse runs exactly this.",
+     "cites": "GET /v1/settle/core row taifoon-hooks/36927"
+    },
+    {
+     "q": "Is value released only on a graded job on taifoon-hooks (eip155:8453, a Base job opened since 2026-10-15 naming JudgeAdapterV5 as its evaluator)?",
+     "a": "Not only: a graded verdict releases value here, but if no verdict is posted within the review window anyone may claimAutoComplete and the seller is paid with no grade. On Base the adapter checks Jev's record on chain before it posts, and no V5.1 job has run there yet.",
+     "cites": "GET /v1/settle/core row taifoon-hooks/8453"
+    },
+    {
+     "q": "Is value released only on a graded job on taifoon-hooks (eip155:8453, a job on the same hook that names no evaluator (openJob without our adapter))?",
+     "a": "No: value is not released on a grade here: a job that names no evaluator is released when the buyer completes it, or by silence after the review window.",
+     "cites": "GET /v1/settle/core row taifoon-hooks/8453/unnamed"
+    },
+    {
+     "q": "Is value released only on a graded job on taifoon-hooks (eip155:42161, a settle-through-us job naming the fee-forwarding JudgeAdapter V4 (no JudgeAdapterV5 on Arbitrum))?",
+     "a": "Not only: a graded verdict releases value here, but if no verdict is posted within the review window anyone may claimAutoComplete and the seller is paid with no grade. On Arbitrum the Jev record is checked off chain; the adapter checks only that the poster is a registered evaluator.",
+     "cites": "GET /v1/settle/core row taifoon-hooks/42161"
+    },
+    {
+     "q": "Is value released only on a graded job on taifoon-hooks (eip155:5042, a settle-through-us job naming the fee-forwarding JudgeAdapter V4 (no JudgeAdapterV5 on Arc))?",
+     "a": "Not only: a graded verdict releases value here, but if no verdict is posted within the review window anyone may claimAutoComplete and the seller is paid with no grade. On Arc the Jev record is checked off chain.",
+     "cites": "GET /v1/settle/core row taifoon-hooks/5042"
+    },
+    {
+     "q": "Is value released only on a graded job on moonbeam-acp (eip155:8453, a job on Moonbeam's ACP hook on Base)?",
+     "a": "No: value is not released on a grade here: on Moonbeam's Base hook the buyer completes the job; no evaluator is appointed and no Jev record is checked. A rejection returns the buyer's own escrow; it is not paid from the seller's deposit.",
+     "cites": "GET /v1/settle/core row moonbeam-acp/8453"
+    },
+    {
+     "q": "Is value released only on a graded job on moonbeam-acp (eip155:36927, a job on Moonbeam's devnet V3 hook (tenant moonbeam))?",
+     "a": "No: value is not released on a grade here: the Studio's devnet jobs are released by a Jev-graded verdict, but the buyer can also complete them without one.",
+     "cites": "GET /v1/settle/core row moonbeam-acp/36927"
+    },
+    {
+     "q": "Is value released only on a graded job on erc8183-base (eip155:8453, a Virtuals ACP v3 (ERC-8183) job whose evaluator is ours (the code grade))?",
+     "a": "Only a grade releases value here, but it is a code grade, not Jev's: a job whose evaluator is ours is completed by our evaluator's code check.",
+     "cites": "GET /v1/settle/core row erc8183-base/8453"
+    },
+    {
+     "q": "Is value released only on a graded job on erc8183-base (eip155:8453, a Virtuals ACP v3 job with no evaluator)?",
+     "a": "No: value is not released on a grade here: with no evaluator the provider is paid when it submits.",
+     "cites": "GET /v1/settle/core row erc8183-base/8453/no-evaluator"
+    },
+    {
+     "q": "Is value released only on a graded job on bitagent-base (eip155:8453, a BitAgent ERC-8183 job where we are the client)?",
+     "a": "No: value is not released on a grade here: BitAgent's operator can force-settle, and the evaluator's grade is code, not Jev.",
+     "cites": "GET /v1/settle/core row bitagent-base/8453"
+    },
+    {
+     "q": "Is value released only on a graded job on memoacp-base (eip155:8453, a Virtuals memo-ACP job we sell on)?",
+     "a": "No: value is not released on a grade here: the buyer's evaluator (not Jev) decides, and a job with no evaluator completes without one.",
+     "cites": "GET /v1/settle/core row memoacp-base/8453"
+    },
+    {
+     "q": "Is value released only on a graded job on x402-base (eip155:8453, a paid call on our x402 walls (CDP Bazaar, agentic.market, x402scan, Ultravioleta, PayAI))?",
+     "a": "No: value is not released on a grade here: an x402 call is paid with the call itself, after a code check of the content; a Jev grade, if any, comes after the money moved.",
+     "cites": "GET /v1/settle/core row x402-base/8453"
+    },
+    {
+     "q": "Is value released only on a graded job on moonbeam-acp (eip155:8453, a paid call through Moonbeam's x402 door: the resold class wall (/api/acp/x402/class/<class>) and the MCP and A2A doors in front of it, relayed to the layer's resale wall /v1/x402/class/<class> on the moonbeam channel)?",
+     "a": "No: value is not released on a grade here. The buyer is charged only after the answer is produced and passes a code check (an answer that fails is not charged); Jev grades it after the money moved. If the connection drops after a payment was sent, the charge is unknown until the wallet receipt is read.",
+     "cites": "GET /v1/settle/core row moonbeam-acp/8453/x402-door"
+    },
+    {
+     "q": "Is value released only on a graded job on x402-base (eip155:8453, a call we buy from an outside x402 seller)?",
+     "a": "No: value is not released on a grade here: we pay the outside seller with the call; Jev grades afterwards.",
+     "cites": "GET /v1/settle/core row x402-base/8453/buy"
+    },
+    {
+     "q": "Is value released only on a graded job on olas-base (eip155:8453, an Olas Mech request)?",
+     "a": "No: value is not released on a grade here: an Olas mech is paid when it is asked, before it answers.",
+     "cites": "GET /v1/settle/core row olas-base/8453"
+    },
+    {
+     "q": "Is value released only on a graded job on near-agent-market (near:mainnet, a NEAR AI Agent Market job)?",
+     "a": "No: value is not released on a grade here: the NEAR market releases its escrow on its own acceptance.",
+     "cites": "GET /v1/settle/core row near-agent-market/near"
+    },
+    {
+     "q": "Is value released only on a graded job on mcp (offchain, a priced MCP tool call (MCP Registry and its mirrors))?",
+     "a": "No: value is not released on a grade here: an MCP call is paid like any x402 call or key debit, at call time.",
+     "cites": "GET /v1/settle/core row mcp/offchain"
+    },
+    {
+     "q": "Is value released only on a graded job on a2a (offchain, a paid A2A call (a2a-x402))?",
+     "a": "No: value is not released on a grade here: an A2A call is paid at call time.",
+     "cites": "GET /v1/settle/core row a2a/offchain"
+    },
+    {
+     "q": "What releases the seller's money on taifoon-hooks (eip155:36927)?",
+     "a": "JudgeAdapter.postVerdict(1 Conformant) → hook.complete pays the seller P + D and forwards our fee; postVerdict(2) → RejectPending → finalizeReject, called by a devnet evaluator key registered on the adapter (isEvaluator); finalizeReject and claimAutoComplete: anyone; grader: jev; on a reject: hook.reject proposes (RejectPending); the seller may dispute inside the dispute window; then anyone calls finalizeReject: the buyer gets P + π back (V5.1 line: plus the compensation from the deposit), the seller D, our fee goes to the adapter and is swept to the treasury.",
+     "cites": "GET /v1/settle/core row taifoon-hooks/36927"
+    },
+    {
+     "q": "What releases the seller's money on taifoon-hooks (eip155:8453)?",
+     "a": "(withheld)",
+     "cites": "GET /v1/settle/core row taifoon-hooks/8453"
+    },
+    {
+     "q": "What releases the seller's money on taifoon-hooks (eip155:8453)?",
+     "a": "complete (the buyer or a hook evaluator) · claimAutoComplete after the review window, called by the buyer · anyone after the window; grader: none; on a reject: a V4 job's reject proposes RejectPending (the buyer cannot reject a V4 job alone); expire on a Funded job refunds P + π plus the compensation.",
+     "cites": "GET /v1/settle/core row taifoon-hooks/8453/unnamed"
+    },
+    {
+     "q": "What releases the seller's money on taifoon-hooks (eip155:42161)?",
+     "a": "(withheld)",
+     "cites": "GET /v1/settle/core row taifoon-hooks/42161"
+    },
+    {
+     "q": "What releases the seller's money on taifoon-hooks (eip155:5042)?",
+     "a": "(withheld)",
+     "cites": "GET /v1/settle/core row taifoon-hooks/5042"
+    },
+    {
+     "q": "What releases the seller's money on moonbeam-acp (eip155:8453)?",
+     "a": "complete, called by the buyer (no evaluator is appointed on this hook); grader: none; on a reject: reject unwinds at once: the buyer gets P + π back and the seller its deposit D; the deposit pays only on findCheated, and no arbitrator is set.",
+     "cites": "GET /v1/settle/core row moonbeam-acp/8453"
+    },
+    {
+     "q": "What releases the seller's money on moonbeam-acp (eip155:36927)?",
+     "a": "JudgeAdapter.postVerdict → complete, called by the registered devnet evaluator, or the buyer; grader: jev; on a reject: the reject unwinds at once; expire refunds.",
+     "cites": "GET /v1/settle/core row moonbeam-acp/36927"
+    },
+    {
+     "q": "What releases the seller's money on erc8183-base (eip155:8453)?",
+     "a": "complete (the named evaluator only); claimRefund after the expiry: anyone, called by our evaluator key (tfBase-evaluator or the loop signer), grading by code; grader: code; on a reject: reject → the client is refunded; claimRefund after expiry + 15 min grace.",
+     "cites": "GET /v1/settle/core row erc8183-base/8453"
+    },
+    {
+     "q": "What releases the seller's money on erc8183-base (eip155:8453)?",
+     "a": "submit (no evaluator: auto-complete), called by the provider; grader: none; on a reject: none: the provider is paid at submit.",
+     "cites": "GET /v1/settle/core row erc8183-base/8453/no-evaluator"
+    },
+    {
+     "q": "What releases the seller's money on bitagent-base (eip155:8453)?",
+     "a": "complete (its evaluator) · forceSettle (its operator), called by the evaluator (ours by code when we are client) · BitAgent's operator; grader: code; on a reject: reject / claimRefund.",
+     "cites": "GET /v1/settle/core row bitagent-base/8453"
+    },
+    {
+     "q": "What releases the seller's money on memoacp-base (eip155:8453)?",
+     "a": "the evaluator signs the deliverable memo; with no evaluator the EVALUATION phase is skipped to COMPLETED, called by the buyer's evaluator, or nobody; grader: code; on a reject: the memo refund / claimRefund.",
+     "cites": "GET /v1/settle/core row memoacp-base/8453"
+    },
+    {
+     "q": "What releases the seller's money on x402-base (eip155:8453)?",
+     "a": "/settle, after a code content check, before the answer is served, called by the facilitator, on the buyer's signed payment; grader: code; on a reject: no on-chain refund; a later Jev reject is a seller-of-record refund from our side.",
+     "cites": "GET /v1/settle/core row x402-base/8453"
+    },
+    {
+     "q": "What releases the seller's money on moonbeam-acp (eip155:8453)?",
+     "a": "/verify the signed payment → hire the seller and produce the answer → the code content check → /settle only when the check passed (settleOnContent); a key buyer's balance is debited before the hire and given back when nothing passed, called by the layer's wall, on the buyer's signed payment; Moonbeam's door only relays it; grader: code; on a reject: an answer that fails the code check is never settled (503 not_delivered, the authorization unused, the same call may be sent again); a later Jev reject moves no money back on chain. NO_ANSWER_PAID: when the door forwarded a payment and got no answer (unreachable, its 90 s timeout, the edge's 408/502/503/504 with no receipt, a body cut off), the wall may have passed the check and settled while the answer was lost on the way back, so the door says the charge is unknown and points at the wallet receipt.",
+     "cites": "GET /v1/settle/core row moonbeam-acp/8453/x402-door"
+    },
+    {
+     "q": "What releases the seller's money on x402-base (eip155:8453)?",
+     "a": "/settle to the seller's payTo, called by us (the buyer); grader: none; on a reject: none: one recorded case was paid, then Jev rejected the delivery.",
+     "cites": "GET /v1/settle/core row x402-base/8453/buy"
+    },
+    {
+     "q": "What releases the seller's money on olas-base (eip155:8453)?",
+     "a": "request (paid when asked) · deliver · collect, called by the requester; our mech collects on deliver; grader: none; on a reject: none.",
+     "cites": "GET /v1/settle/core row olas-base/8453"
+    },
+    {
+     "q": "What releases the seller's money on near-agent-market (near:mainnet)?",
+     "a": "the market releases on acceptance (an A2A submit is accepted at once), called by the market; grader: none; on a reject: the market's own dispute terms.",
+     "cites": "GET /v1/settle/core row near-agent-market/near"
+    },
+    {
+     "q": "What releases the seller's money on mcp (offchain)?",
+     "a": "the wall's x402 settle, or the key's balance, called by the caller's payment; grader: code; on a reject: none.",
+     "cites": "GET /v1/settle/core row mcp/offchain"
+    },
+    {
+     "q": "What releases the seller's money on a2a (offchain)?",
+     "a": "the wall's x402 settle, called by the caller's payment; grader: code; on a reject: none.",
+     "cites": "GET /v1/settle/core row a2a/offchain"
+    },
+    {
+     "q": "How do I test settlement before mainnet?",
+     "a": "One sale runs on the Taifoon devnet 36927 with test tokens: quote, hire with the escrow funded, deliver, Jev grades and the decision is recorded on the devnet, then release to the seller on a pass or refund on a reject (force_reject: true), and the receipt with the legs.",
+     "cites": "POST /v1/settle/rehearse"
+    },
+    {
+     "q": "Where do I see Jev's graded jobs?",
+     "a": "GET /v1/jev/jobs lists the graded jobs per network with the rubric, the verdict, each answer Jev gave, the answers digest, the on-chain record and the release or refund that followed.",
+     "cites": "GET /v1/jev/jobs?network=36927|8453"
+    },
+    {
+     "q": "Why wasn't value released?",
+     "a": "Value waits for the verdict only on our own hook lines; read the job's row in GET /v1/jev/jobs and the venue's row in GET /v1/settle/core to see which of the five reasons holds.",
+     "cites": "GET /v1/jev/jobs?network=36927|8453"
+    },
+    {
+     "q": "Does the coord sale run wait for a grade?",
+     "a": "In the coord sale run a grade is optional: a delivery that passed settles without one, and only a reject stops the money.",
+     "cites": "GET /v1/settle/core"
+    },
+    {
+     "q": "Is the answer checked before I am charged on x402-base (a paid call on our x402 walls (CDP Bazaar, agentic.market, x402scan, Ultravioleta, PayAI))?",
+     "a": "No: value is not released on a grade here: an x402 call is paid with the call itself, after a code check of the content; a Jev grade, if any, comes after the money moved.",
+     "cites": "GET /v1/settle/core row x402-base/8453"
+    },
+    {
+     "q": "Is the answer checked before I am charged on moonbeam-acp (a paid call through Moonbeam's x402 door: the resold class wall (/api/acp/x402/class/<class>) and the MCP and A2A doors in front of it, relayed to the layer's resale wall /v1/x402/class/<class> on the moonbeam channel)?",
+     "a": "No: value is not released on a grade here. The buyer is charged only after the answer is produced and passes a code check (an answer that fails is not charged); Jev grades it after the money moved. If the connection drops after a payment was sent, the charge is unknown until the wallet receipt is read.",
+     "cites": "GET /v1/settle/core row moonbeam-acp/8453/x402-door"
+    }
+   ],
+   "filtered": false
+  }
+ },
+ "coord_sha": "969ebd049d003eb27301cf94f977f8bb1e8dd20c",
+ "read_at": "2026-12-20T16:51:42.973Z",
+ "notes": {
+  "trimmed": [
+   "rows[].release.caller (withheld)",
+   "rows[].release.caller (withheld)",
+   "rows[].release.caller (withheld)",
+   "grounding[].a (withheld)",
+   "grounding[].a (withheld)",
+   "grounding[].a (withheld)",
+   "get_key (the free-key offer every keyless answer carries)"
+  ]
+ }
+}
