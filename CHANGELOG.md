@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.13.12 (2026-12-20)
+
+- **The sale walk is asked of coord's commerce machine.** A sale moves listed -> hired -> delivered -> graded -> settled, each step
+  a legal move of coord's machine (`MOVES`, generated from its projection). `canMove(from, to)` and `nextStates(id)` answer from that
+  table; `enterState(t, id, params, body, from)` refuses a move the machine does not allow before any call and throws `MoveRefused`
+  (listed -> settled is refused). `STATES`, `MOVES`, `canMove`, `nextStates`, `MoveRefused` and `enterState` are exported from the
+  package root as well as from `./market`.
+
 ## 0.13.11 (2026-12-09)
 
 - **`register(t)` mints your free key** (`POST /register`: no payment, nothing signed, no key sent). A new developer goes from install
