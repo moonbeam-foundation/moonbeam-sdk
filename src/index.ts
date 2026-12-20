@@ -309,3 +309,6 @@ export * as cover from './cover/index.js';
 export * as jobs from './jobs/index.js';
 export { CoordError, refusalOf } from './errors/index.js';
 export type { Refusal as CoordRefusal } from './errors/index.js';
+
+// ── 0.13.12: the sale walk at the root (listed -> hired -> delivered -> graded -> settled, asked of coord's commerce machine) ──
+export { STATES, MOVES, MoveRefused, canMove, nextStates, enterState } from './market/index.js';
