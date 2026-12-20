@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 // @ts-expect-error: a plain ES module
-import { liveRunOf, liveWalks, planLive, planWalk, recordApiRung, resolveRead, sdkCallOf, stageOf } from '../../scripts/record-api-rung.mjs';
+import { liveRunOf, liveWalks, planLive, planWalk, recordApiRung, recordSaleWalk, resolveRead, sdkCallOf, stageOf } from '../../scripts/record-api-rung.mjs';
 // @ts-expect-error: a plain ES module shared with the recorder
 import { isWallAnswer } from '../../scripts/io-live.mjs';
 // @ts-expect-error: a plain ES module
@@ -207,5 +207,23 @@ describe('_MAINNET_IO_v1_ mainnet-run recorder', () => {
     const out = execFileSync(process.execPath, ['--input-type=module', '-e', `import { mask } from ${JSON.stringify(join(REAL, 'scripts/io-mask.mjs'))}; const n = { dropped: [], trimmed: [] }; console.log(JSON.stringify(mask({ a: { wallet: ${JSON.stringify(own)} }, b: 1 }, '', n)));`],
       { encoding: 'utf8', env: { ...process.env, IO_MASK_FILE: file } });
     expect(JSON.parse(out)).toEqual({ a: {}, b: 1 });
+  });
+});
+
+describe('_SALE_WALK_IO_v1_ --sale-walk: settle/core and one rehearsal run of each verdict, unkeyed, GET only, masked', () => {
+  it('records the settlement table, the rehearsal list and its first complete and needs_review runs; a second run keeps them', async () => {
+    holdKeyForTest(null);
+    const runs = [{ id: 'rh_a', verdict: 'reject' }, { id: 'rh_b', verdict: 'complete' }, { id: 'rh_c', verdict: 'needs_review' }, { id: 'rh_d', verdict: 'complete' }];
+    const { fetchImpl, calls } = fakeFetch((u) => ({ status: 200, body: u.pathname === '/v1/settle/rehearse' ? { ok: true, runs } : { ok: true, id: u.pathname.split('/').pop(), treasury: `0x${'b'.repeat(40)}` } }));
+    const r = await recordSaleWalk({ root, coordSha: 'f'.repeat(40), fetchImpl, gapMs: 0, now: () => '2026-01-01T00:00:00.000Z' });
+    expect(calls.map((c) => [c.method, new URL(c.url).pathname])).toEqual([['GET', '/v1/settle/core'], ['GET', '/v1/settle/rehearse'], ['GET', '/v1/settle/rehearse/rh_b'], ['GET', '/v1/settle/rehearse/rh_c']]);
+    for (const c of calls) expect(c.headers['x-api-key']).toBeUndefined();
+    expect(r.wrote).toEqual(['settle-core', 'settle-rehearse', 'settle-rehearse.complete', 'settle-rehearse.needs_review'].map((n) => `test/io/sale-walk/${n}.json`));
+    const fx = JSON.parse(readFileSync(join(root, 'test/io/sale-walk/settle-rehearse.complete.json'), 'utf8'));
+    expect(fx).toMatchObject({ op: 'GET settle/rehearse/:id', source: 'live', rung: 'devnet', request: { method: 'GET', path: '/v1/settle/rehearse/rh_b' }, response: { status: 200, body: { id: 'rh_b' } } });
+    expect(fx.response.body.treasury).toBeUndefined();
+    const again = await recordSaleWalk({ root, coordSha: 'f'.repeat(40), fetchImpl, gapMs: 0 });
+    expect(again.wrote).toEqual([]);
+    expect(calls).toHaveLength(4);
   });
 });

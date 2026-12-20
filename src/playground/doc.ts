@@ -1,10 +1,10 @@
 /**
  * docs/playground.md, generated from the table and the cases: who signs each role per network, each case's steps and status,
- * and the gaps. `node scripts/gen-playground.mjs` writes it; test/playground.test.ts fails when the file drifts from this.
+ * `node scripts/gen-playground.mjs` writes it; test/playground.test.ts fails when the file drifts from this.
  */
 import { CASE_IDS, CASES, stepsOf } from './cases.js';
 import type { StepTemplate, Via } from './cases.js';
-import { gapsOf, NET_IDS, NETS, SIGNER_ROLES, statusOn } from './nets.js';
+import { NET_IDS, NETS, SIGNER_ROLES, statusOn } from './nets.js';
 
 const s = (v: number | null): string => (v === null ? 'read from the hook' : `${v} s`);
 const steps = (t: readonly StepTemplate[]): string =>
@@ -50,13 +50,7 @@ export function playgroundDoc(): string {
     L.push(`Lights: ${c.lights.length ? c.lights.join(' · ') : 'none (no sale)'}.`, '');
   }
 
-  L.push('## The gaps', '');
-  for (const n of nets) {
-    const g = gapsOf(n);
-    if (!g.length) { L.push(`- **${n.id}**: none.`); continue; }
-    for (const x of g) L.push(`- **${n.id}**, ${x.role}: no coord sign purpose yet. Refused: ${x.blocks.length ? x.blocks.map((b) => `\`${b.case}\`${b.via ? ` (${b.via})` : ''}`).join(', ') : 'no built case'}.`);
-  }
-  L.push('', '## The lights', '',
+  L.push('## The lights', '',
     'Each light of a sale turns on only from an ack on the coord pipe plus an event on chain:', '',
     '- listed: `GET /v1/listed` (the sale run’s listed ack) and the hook’s `JobOpened` naming the seller;',
     '- bought: the fund call’s ack and `EconomyCommitted`;',

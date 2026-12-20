@@ -325,11 +325,11 @@ describe('_PLAYGROUND_NETS_v1_ docs', () => {
   it('docs/playground.md is the generated table (node scripts/gen-playground.mjs)', () => {
     expect(readFileSync(join(__dirname, '..', 'docs', 'playground.md'), 'utf8')).toBe(doc);
   });
-  it('it has the role × net table, every case with its steps, and the gaps', () => {
+  it('it has the role × net table and every case with its steps, and lists no gaps section', () => {
     expect(doc).toContain('| evaluator | `coord:devnet.evaluate` | **none yet** (gap) |');
     expect(doc).toContain('| keeper | `coord:devnet.keeper` | `coord:keeper.end` |');
     for (const id of CASE_IDS) expect(doc).toContain(`### \`${id}\``);
-    expect(doc).toContain('**base**, arbitrator: no coord sign purpose yet');
+    expect(doc).not.toContain('## The gaps');
     expect(doc).not.toMatch(/\bthe layer\b|taifoon|\bn8n\b|0x[0-9a-fA-F]{40}/i);
   });
 });
