@@ -10,6 +10,10 @@
    "read": {
     "method": "GET",
     "path": "/v1/agents/:chain/:agentId/readiness"
+   },
+   "move": {
+    "method": "POST",
+    "path": "/v1/agent-listings"
    }
   },
   {
@@ -21,6 +25,10 @@
    "read": {
     "method": "GET",
     "path": "/v1/classes"
+   },
+   "move": {
+    "method": "POST",
+    "path": "/v1/onboard/spec/check"
    }
   },
   {
@@ -32,6 +40,10 @@
    "read": {
     "method": "GET",
     "path": "/v1/exchanges/auto"
+   },
+   "move": {
+    "method": "POST",
+    "path": "/v1/exchanges/edge"
    }
   },
   {
@@ -43,6 +55,10 @@
    "read": {
     "method": "GET",
     "path": "/v1/exchanges"
+   },
+   "move": {
+    "method": "POST",
+    "path": "/v1/exchanges/auto"
    }
   },
   {
@@ -54,6 +70,10 @@
    "read": {
     "method": "GET",
     "path": "/v1/assurance/markets"
+   },
+   "move": {
+    "method": "POST",
+    "path": "/v1/pools/open"
    }
   },
   {
@@ -64,6 +84,10 @@
    "label": "listed",
    "read": {
     "method": "GET",
+    "path": "/v1/listings/:id/venues"
+   },
+   "move": {
+    "method": "POST",
     "path": "/v1/listings/:id/venues"
    }
   },
@@ -76,7 +100,8 @@
    "read": {
     "method": "GET",
     "path": "/v1/listings/:id"
-   }
+   },
+   "move": null
   },
   {
    "id": "hired",
@@ -87,6 +112,10 @@
    "read": {
     "method": "GET",
     "path": "/v1/exchanges/:edge_id/meter"
+   },
+   "move": {
+    "method": "POST",
+    "path": "/v1/exchanges/:edge_id/call"
    }
   },
   {
@@ -98,6 +127,10 @@
    "read": {
     "method": "GET",
     "path": "/v1/exchanges/:edge_id/meter"
+   },
+   "move": {
+    "method": "POST",
+    "path": "/v1/handshake"
    }
   },
   {
@@ -109,6 +142,10 @@
    "read": {
     "method": "GET",
     "path": "/v1/judge/decisions/:id"
+   },
+   "move": {
+    "method": "POST",
+    "path": "/v1/demands/:id/grade"
    }
   },
   {
@@ -120,6 +157,10 @@
    "read": {
     "method": "GET",
     "path": "/v1/resale/sales/:id"
+   },
+   "move": {
+    "method": "POST",
+    "path": "/v1/settle"
    }
   },
   {
@@ -131,7 +172,8 @@
    "read": {
     "method": "GET",
     "path": "/v1/resale/sales/:id"
-   }
+   },
+   "move": null
   },
   {
    "id": "accrued",
@@ -142,7 +184,8 @@
    "read": {
     "method": "GET",
     "path": "/v1/resale/sales"
-   }
+   },
+   "move": null
   },
   {
    "id": "split",
@@ -153,7 +196,8 @@
    "read": {
     "method": "GET",
     "path": "/v1/resale/sales/:id"
-   }
+   },
+   "move": null
   },
   {
    "id": "paid",
@@ -164,7 +208,8 @@
    "read": {
     "method": "GET",
     "path": "/v1/resale/sales/:id"
-   }
+   },
+   "move": null
   },
   {
    "id": "recorded",
@@ -175,6 +220,10 @@
    "read": {
     "method": "GET",
     "path": "/v1/vault/receipts"
+   },
+   "move": {
+    "method": "POST",
+    "path": "/v1/vault/receipt"
    }
   },
   {
@@ -186,7 +235,8 @@
    "read": {
     "method": "GET",
     "path": "/v1/agents/:chain/:agentId/readiness"
-   }
+   },
+   "move": null
   },
   {
    "id": "held_entry",
@@ -197,7 +247,8 @@
    "read": {
     "method": "GET",
     "path": "/v1/exchanges/auto"
-   }
+   },
+   "move": null
   },
   {
    "id": "held_owner",
@@ -208,7 +259,8 @@
    "read": {
     "method": "GET",
     "path": "/v1/exchanges/auto"
-   }
+   },
+   "move": null
   },
   {
    "id": "paused",
@@ -219,7 +271,8 @@
    "read": {
     "method": "GET",
     "path": "/v1/listings/:id"
-   }
+   },
+   "move": null
   },
   {
    "id": "archived",
@@ -230,7 +283,8 @@
    "read": {
     "method": "GET",
     "path": "/v1/listings/:id"
-   }
+   },
+   "move": null
   },
   {
    "id": "unmatched",
@@ -241,7 +295,8 @@
    "read": {
     "method": "GET",
     "path": "/v1/demands/:id"
-   }
+   },
+   "move": null
   },
   {
    "id": "ended",
@@ -252,7 +307,8 @@
    "read": {
     "method": "GET",
     "path": "/v1/jobs"
-   }
+   },
+   "move": null
   },
   {
    "id": "on_hold",
@@ -263,7 +319,8 @@
    "read": {
     "method": "GET",
     "path": "/v1/jobs"
-   }
+   },
+   "move": null
   },
   {
    "id": "held_review",
@@ -274,7 +331,8 @@
    "read": {
     "method": "GET",
     "path": "/v1/judge/decisions/:id"
-   }
+   },
+   "move": null
   },
   {
    "id": "failed_before_hire",
@@ -285,7 +343,8 @@
    "read": {
     "method": "GET",
     "path": "/v1/demands/:id"
-   }
+   },
+   "move": null
   },
   {
    "id": "failed_hire",
@@ -296,7 +355,8 @@
    "read": {
     "method": "GET",
     "path": "/v1/jobs"
-   }
+   },
+   "move": null
   },
   {
    "id": "refunded_on_reject",
@@ -307,7 +367,8 @@
    "read": {
     "method": "GET",
     "path": "/v1/resale/sales/:id"
-   }
+   },
+   "move": null
   },
   {
    "id": "refunded",
@@ -318,7 +379,8 @@
    "read": {
     "method": "GET",
     "path": "/v1/resale/sales/:id"
-   }
+   },
+   "move": null
   },
   {
    "id": "failed_settle",
@@ -329,7 +391,8 @@
    "read": {
     "method": "GET",
     "path": "/v1/resale/sales/:id"
-   }
+   },
+   "move": null
   },
   {
    "id": "held_leg",
@@ -340,7 +403,8 @@
    "read": {
     "method": "GET",
     "path": "/v1/resale/sales/:id"
-   }
+   },
+   "move": null
   },
   {
    "id": "forfeited",
@@ -351,7 +415,8 @@
    "read": {
     "method": "GET",
     "path": "/v1/resale/sales/:id"
-   }
+   },
+   "move": null
   }
  ],
  "moves": [

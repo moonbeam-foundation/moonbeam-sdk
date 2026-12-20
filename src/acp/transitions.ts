@@ -22,6 +22,7 @@
  */
 
 import type { EscrowStatus, WorkStatus } from './lifecycle-types.js';
+import type { StateId } from '../market/states.js';
 
 /**
  * How far along the escrow is. Higher supersedes lower.
@@ -140,3 +141,17 @@ export type Phase =
   | 'settled'
   /** Two contradictory terminal facts were folded in; nothing can be concluded. */
   | 'contradictory';
+
+/**
+ * Moonbeam's ACP job on the sale's stages: one table, keyed `work:<status>` or `escrow:<status>`. A status with no row has no stage
+ * (`none`, `open`, `locked`, `closed`, `adjudicated`); the walks of these ranks land on legal moves (test/acp-stages.test.ts).
+ */
+export const ACP_STAGES: Readonly<Partial<Record<`work:${WorkStatus}` | `escrow:${EscrowStatus}`, StateId>>> = Object.freeze({
+  'work:funded': 'hired',
+  'work:submitted': 'delivered',
+  'work:graded': 'graded',
+  'escrow:released': 'settled',
+  'escrow:refunded': 'refunded',
+  'escrow:disputed': 'held_review',
+  'work:expired': 'failed_hire',
+});
