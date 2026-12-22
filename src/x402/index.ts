@@ -25,6 +25,9 @@ import { subscribePlan } from '../resale/index.js';
 import { CoordError, jsonOf, refusalOf, type Refusal } from '../errors/index.js';
 import { keyedFetch } from '../core/keyed.js';
 
+export { voucherSettlement, voucherStep } from './voucher.js';
+export type { ChainLog, VoucherSettlement, VoucherState, VoucherStep } from './voucher.js';
+
 export const X402_BASE_NETWORK = 'eip155:8453' as const;
 export const X402_SOLANA_NETWORK = 'solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp' as const;
 /** x402 v1 network names → CAIP-2 (Moonbeam's settle rule spells them the same way) */
