@@ -1,6 +1,5 @@
 {
  "base-paid": {
-  "chain": 8453,
   "ledger": "0x555b5ac2366d48ac24f53117a7f25e63b3bd264a",
   "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
   "logs": [
@@ -68,10 +67,15 @@
     "transactionHash": "0x368aa6443dd50c5eac326607e0cc5b09334e59d3dc71869698a2b95a5dc3211f",
     "logIndex": "0x114"
    }
-  ]
+  ],
+  "chainId": 8453,
+  "finalizedBlock": 73821429,
+  "codeSha256": {
+   "0x555b5ac2366d48ac24f53117a7f25e63b3bd264a": "d7d348e830fe12e49fd409ff6ee6661e89da27962c7f40dedff23ae9d43629ff",
+   "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913": "98d785fcb1bf847f287adc2310759fd94cc13e754b974bc72131382e8266f607"
+  }
  },
  "xrpl-paid": {
-  "chain": 1449000,
   "ledger": "0xcab42800a5ecf0d253fa2581bb3334b4daefae91",
   "asset": "0x27b57a9D0b8d24EB97259c4E2279e45255e016f3",
   "logs": [
@@ -127,10 +131,17 @@
     "transactionHash": "0x5e50dae5602f936a9e3235dae150a805678a8198d054717e84220877d0803a2c",
     "logIndex": "0x0"
    }
-  ]
+  ],
+  "chainId": 1449000,
+  "finalizedBlock": 9235260,
+  "vault": "0x83dd9cd010eb46e96ecef8f7eb0a18f7845aabc0",
+  "codeSha256": {
+   "0xcab42800a5ecf0d253fa2581bb3334b4daefae91": "a874cb08b0e92891b1f1585b183a8bb5b780627359cd15675b552bcdf148ed6a",
+   "0x27b57a9d0b8d24eb97259c4e2279e45255e016f3": "37f78e896ac4d76d523192a7c57d637e1765307a732cb3533b55021deea454a7",
+   "0x83dd9cd010eb46e96ecef8f7eb0a18f7845aabc0": "762a456853f3cee5afadcb1553c037a510f7b06457d84730e91165e6f7e24b06"
+  }
  },
  "base-released": {
-  "chain": 8453,
   "ledger": "0x555b5ac2366d48ac24f53117a7f25e63b3bd264a",
   "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
   "logs": [
@@ -160,6 +171,12 @@
     "transactionHash": "0x74ff1767c66e447fc44a2b7bd01f7e5d275880227e3b3e54694b1c39c71abdaa",
     "logIndex": "0x32a"
    }
-  ]
+  ],
+  "chainId": 8453,
+  "finalizedBlock": 52350590,
+  "codeSha256": {
+   "0x555b5ac2366d48ac24f53117a7f25e63b3bd264a": "d7d348e830fe12e49fd409ff6ee6661e89da27962c7f40dedff23ae9d43629ff",
+   "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913": "98d785fcb1bf847f287adc2310759fd94cc13e754b974bc72131382e8266f607"
+  }
  }
 }

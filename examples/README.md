@@ -75,6 +75,7 @@ Each role gets a readiness report: what you put up, what you can lose, and anyth
 | 51 | [read-a-proof](51-read-a-proof.mjs) | A Base transaction's proof from Moonbeam, then `verify(blob)` on the V5 verifier on Base | `verify(blob) on Base: true` |
 | 52 | [arbitration-calls](52-arbitration-calls.mjs) | The three tiers of the ArbitratorRouter as unsigned calls, and what a ruling writes into the record | `findCheated(jobId, loss)` |
 | 53 | [attested-by-default](53-attested-by-default.mjs) | A settle, a grade and a resale step, each with its mark and its calls on Base; the stamp Base lacks said | `missing: GradeStampRegistry@8453` |
+| 54 | [voucher-after-the-grade](54-voucher-after-the-grade.mjs) | One x402 batch-settlement voucher on XRPL EVM testnet: the channel, the payment and the step after each grade | `channel: open · payment: paid`; `LIVE=1` checks the contracts first |
 
 
 ## Cross-listing
