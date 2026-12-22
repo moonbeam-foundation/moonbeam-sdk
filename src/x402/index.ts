@@ -25,8 +25,8 @@ import { subscribePlan } from '../resale/index.js';
 import { CoordError, jsonOf, refusalOf, type Refusal } from '../errors/index.js';
 import { keyedFetch } from '../core/keyed.js';
 
-export { voucherSettlement, voucherStep } from './voucher.js';
-export type { ChainLog, VoucherSettlement, VoucherState, VoucherStep } from './voucher.js';
+export { voucherSettlement, voucherStep, verifyVoucherNetwork, X402_XRPL_EVM_TESTNET_NETWORK } from './voucher.js';
+export type { ChainLog, GradeStatus, NetworkCheck, PaymentState, VoucherNetwork, VoucherRead, VoucherRpc, VoucherSettlement, VoucherStep } from './voucher.js';
 
 export const X402_BASE_NETWORK = 'eip155:8453' as const;
 export const X402_SOLANA_NETWORK = 'solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp' as const;

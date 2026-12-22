@@ -41,6 +41,7 @@ const EXPECT: Record<string, RegExp> = {
   '60-cross-list-a-seller.mjs': /film commentary: .*bitagent-base at 4 USDC[\s\S]*x402-base +5\.00 +4\.00 +1\.00[\s\S]*the legs sum to what the buyer pays/,
   '70-every-venue.mjs': /every venue, read on \d{4}-\d{2}-\d{2}[\s\S]*ERC-8004 +live market\.listOn +n\/a +n\/a[\s\S]*17 What it cost +market\.keyStanding/,
   '53-attested-by-default.mjs': /settle \(completed\), Base 8453: mark .*JevDecisionLog.record@8453 · missing: GradeStampRegistry@8453[\s\S]*opted out: none/,
+  '54-voucher-after-the-grade.mjs': /channel: open · payment: paid/,
 };
 const NETWORK = new Set(['32-read-live-from-base.mjs']);
 

@@ -2,11 +2,16 @@
 
 ## Unreleased
 
-- **Settle a voucher after the grade.** `voucherSettlement(logs, { ledger, asset })` from `./x402` follows one x402 batch-settlement
-  purchase, the scheme Mastercard Agent Pay for Machines uses, from spending cap to payment, with the transaction of each step. It
-  says `paid` only when the payment itself is in the logs. `voucherStep` answers what to do after a grade: redeem on `complete`, release
-  on `reject`, hold while the grade is open. Tested on recorded Base mainnet and XRPL EVM testnet logs. It reads and decides; it does
-  not open a channel or send a redemption.
+- **Follow an x402 batch-settlement voucher, and decide after the grade.** `voucherSettlement(read, network)` from `./x402` reads one
+  channel and answers three things apart: the channel (`open`, `closed`), the payment (`none`, `redeemed`, `paid`) and whether a
+  settlement was recorded. `paid` needs the vault's own record of that claim. A token transfer of the same amount names no claim, so it
+  is listed under `unlinkedTransfers` and proves nothing. Logs of another chain, logs that are not final, repeated events, a wrong order
+  and amounts that do not add up throw.
+- `verifyVoucherNetwork(rpc, network)` checks the chain id and the pinned code of the contracts before logs are read.
+- `voucherStep` tells a rejection from a slow or failed grade. Only a rejection ends the seller's claim; at a timeout the voucher is let
+  go, the claim stays open and `renew` asks for a new authorization.
+- Compatible with the batch-settlement ledgers recorded in the tests (Base, XRPL EVM testnet). It is not a connection to any card network
+  or payment provider: it opens no channel and sends no redemption. Example: `examples/54-voucher-after-the-grade.mjs`.
 
 ## 0.13.13 (2026-12-22)
 
