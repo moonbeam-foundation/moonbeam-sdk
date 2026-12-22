@@ -10,11 +10,11 @@
     {
      "file": "commerce-machine.public.json",
      "from": "lang/gen/commerce-machine.public.json",
-     "sha256": "eff21b8d3b708ca30207b8e59917d27603a94a84d1a3287a9dd7563d703f8dd7"
+     "sha256": "62f8f6b270b6f19147e7719c74c026f7c8a849ae63d7db53416da41d0986076f"
     }
    ],
    "consumed_by": "moonbeam-sdk src/market/states (_RELEASE_ACCEPT_v1_): a generator reads the machine's public projection (places, light, routes, legal moves; no prose) into the typed state table the SDK's CLI channel reads"
   }
  ],
- "commit": "9738fe3f9fd76db4257b8ccc5bf2e390a27e8643"
+ "commit": "d236ff9d453604d767f59dee027c63efe6dfe4d7"
 }

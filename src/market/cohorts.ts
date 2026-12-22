@@ -84,6 +84,9 @@ export type JourneyRead = { standing: 'listed_by_moonbeam'; ref: string; proof: 
 /** Each SDK step and the feature of the matrix that reads it: listed, the jobs buyers sent, the buyer's payment, the seller's payout. */
 export const STEP_FEATURE = Object.freeze({ list: 'list', take: 'jobs_received', settle: 'pay', paid: 'settle' } as const satisfies Record<VenueStep, string>);
 export type FeatureId = (typeof STEP_FEATURE)[VenueStep];
+/** Each SDK step and the kept mainnet run its public word stands on. Settle stands on the sell run's `settled` step (a buyer's payment to
+ *  the seller's side, final on chain), never on a buy Moonbeam made itself. */
+export const STEP_PROOF = Object.freeze({ list: 'list', take: 'jobs_received', settle: 'settled', paid: 'settle' } as const satisfies Record<VenueStep, string>);
 /** A mark said as a venue state. */
 export const MARK_STATE: Readonly<Record<FeatureMark, VenueState>> = Object.freeze({ ok: 'live', tested: 'tested', partial: 'partial', 'not built': 'not yet', 'owner step': 'not yet', broken: 'not yet' });
 /** The venue state a cohort's mark says for one step, or null when the matrix holds no mark for it. */
@@ -136,7 +139,7 @@ export function cohortOf(cohortIn: CohortId | DeprecatedCohortId, facts: CohortF
   type Read = Omit<CohortStepRow, 'publicState' | 'mainnet'>;
   const row = (state: CohortState, says: string | null, read_on: string | null): Read => ({ state, says, read_on });
   const step = (k: CohortStep): CohortStepRow => {
-    const r = read(k); const proof = mainnet[STEP_FEATURE[k]]; const publicState = publicStateOf(r.state, proof, steps[k].state);
+    const r = read(k); const proof = mainnet[STEP_PROOF[k]]; const publicState = publicStateOf(r.state, proof, steps[k].state);
     return { ...r, publicState, ...(publicState === 'live' && proof ? { mainnet: { ref: proof.ref, on: proof.on, run: proof.run } } : {}) };
   };
   const read = (k: CohortStep): Read => {

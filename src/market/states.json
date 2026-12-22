@@ -32,6 +32,66 @@
    }
   },
   {
+   "id": "market",
+   "step": "read",
+   "kind": "stage",
+   "led": null,
+   "label": "market",
+   "read": {
+    "method": "GET",
+    "path": "/v1/market/book"
+   },
+   "move": null
+  },
+  {
+   "id": "observed",
+   "step": "read",
+   "kind": "stage",
+   "led": null,
+   "label": "observed",
+   "read": {
+    "method": "GET",
+    "path": "/v1/demands"
+   },
+   "move": null
+  },
+  {
+   "id": "addressable",
+   "step": "read",
+   "kind": "stage",
+   "led": null,
+   "label": "addressable",
+   "read": {
+    "method": "GET",
+    "path": "/v1/match/demands"
+   },
+   "move": null
+  },
+  {
+   "id": "found",
+   "step": "read",
+   "kind": "stage",
+   "led": null,
+   "label": "found",
+   "read": {
+    "method": "GET",
+    "path": "/v1/search"
+   },
+   "move": null
+  },
+  {
+   "id": "asked",
+   "step": "read",
+   "kind": "stage",
+   "led": null,
+   "label": "asked",
+   "read": {
+    "method": "GET",
+    "path": "/v1/handshake"
+   },
+   "move": null
+  },
+  {
    "id": "edge",
    "step": "list",
    "kind": "stage",
@@ -168,7 +228,7 @@
    "step": "settle",
    "kind": "stage",
    "led": null,
-   "label": "legs written",
+   "label": "booked",
    "read": {
     "method": "GET",
     "path": "/v1/resale/sales/:id"
@@ -180,7 +240,7 @@
    "step": "settle",
    "kind": "stage",
    "led": null,
-   "label": "accrued",
+   "label": "seller owed",
    "read": {
     "method": "GET",
     "path": "/v1/resale/sales"
@@ -192,7 +252,7 @@
    "step": "payout",
    "kind": "stage",
    "led": null,
-   "label": "split",
+   "label": "in payout",
    "read": {
     "method": "GET",
     "path": "/v1/resale/sales/:id"
@@ -437,6 +497,30 @@
    "to": "edge"
   },
   {
+   "from": "classify",
+   "to": "market"
+  },
+  {
+   "from": "market",
+   "to": "observed"
+  },
+  {
+   "from": "observed",
+   "to": "addressable"
+  },
+  {
+   "from": "addressable",
+   "to": "found"
+  },
+  {
+   "from": "found",
+   "to": "asked"
+  },
+  {
+   "from": "asked",
+   "to": "edge"
+  },
+  {
    "from": "edge",
    "to": "held_entry"
   },
@@ -546,6 +630,10 @@
   },
   {
    "from": "delivered",
+   "to": "settled"
+  },
+  {
+   "from": "delivered",
    "to": "held_review"
   },
   {
@@ -643,6 +731,106 @@
   {
    "from": "refunded",
    "to": "recorded"
+  }
+ ],
+ "rails": [
+  {
+   "id": "x402-direct",
+   "state": "wired"
+  },
+  {
+   "id": "near-intents-1click",
+   "state": "wired"
+  },
+  {
+   "id": "venue-escrow",
+   "state": "wired"
+  },
+  {
+   "id": "venue-payout",
+   "state": "wired"
+  },
+  {
+   "id": "mpp",
+   "state": "missing"
+  },
+  {
+   "id": "card-stripe",
+   "state": "wired"
+  },
+  {
+   "id": "bank",
+   "state": "missing"
+  },
+  {
+   "id": "solana-pay",
+   "state": "missing"
+  },
+  {
+   "id": "card-token",
+   "state": "missing"
+  }
+ ],
+ "card_ops": [
+  {
+   "state": "hired",
+   "op": "authorize"
+  },
+  {
+   "state": "delivered",
+   "op": "hold"
+  },
+  {
+   "state": "graded",
+   "op": "hold"
+  },
+  {
+   "state": "settled",
+   "op": "capture"
+  },
+  {
+   "state": "legs",
+   "op": "none"
+  },
+  {
+   "state": "accrued",
+   "op": "none"
+  },
+  {
+   "state": "split",
+   "op": "none"
+  },
+  {
+   "state": "paid",
+   "op": "none"
+  },
+  {
+   "state": "ended",
+   "op": "void"
+  },
+  {
+   "state": "on_hold",
+   "op": "hold"
+  },
+  {
+   "state": "held_review",
+   "op": "dispute_window"
+  },
+  {
+   "state": "failed_before_hire",
+   "op": "void"
+  },
+  {
+   "state": "refunded_on_reject",
+   "op": "refund"
+  },
+  {
+   "state": "refunded",
+   "op": "refund"
+  },
+  {
+   "state": "failed_settle",
+   "op": "none"
   }
  ]
 }

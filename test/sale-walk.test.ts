@@ -4,12 +4,12 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ESCROW_RANK, WORK_RANK, ACP_STAGES } from '../src/acp/transitions.js';
-import { MOVES, MoveRefused, STATES, canMove, enterState, hire, nextStates, stateOf } from '../src/market/index.js';
+import { MOVES, MoveRefused, RailRefused, SETTLE_RAILS, STATES, canMove, enterState, hire, nextStates, paymentOpAt, settleRails, stateOf } from '../src/market/index.js';
 import type { OnboardTransport } from '../src/onboard/index.js';
 // @ts-expect-error: a plain ES module shared with the generator
 import { buildStates } from '../scripts/states-lib.mjs';
 
-const machine = JSON.parse(readFileSync(join(__dirname, '..', 'scripts/coord-lang/commerce-machine.public.json'), 'utf8')) as { states: unknown[]; moves: unknown[] };
+const machine = JSON.parse(readFileSync(join(__dirname, '..', 'scripts/coord-lang/commerce-machine.public.json'), 'utf8')) as { states: unknown[]; moves: unknown[]; rails: { id: string; state: string }[]; card_ops: { state: string; op: string }[] };
 
 const transport = (answer: [number, unknown] = [200, { ok: true }], apiKey?: string) => {
   const seen: Array<{ url: string; method: string; body: unknown }> = [];
@@ -60,6 +60,45 @@ describe('enterState', () => {
   it('answers a refusal by Moonbeam as its status and body', async () => {
     const { t } = transport([409, { ok: false, code: 'closed' }]);
     expect(await enterState(t, 'hired', { edge_id: 'e' }, {})).toMatchObject({ status: 409, body: { code: 'closed' } });
+  });
+});
+
+describe('_SETTLE_RAILS_v1_ how a sale is paid', () => {
+  const wired = machine.rails.filter((r) => r.state === 'wired').map((r) => r.id);
+  const closed = machine.rails.filter((r) => r.state !== 'wired').map((r) => r.id);
+  it('has the machine\'s rails, in its order, with their state', () => {
+    expect(SETTLE_RAILS).toEqual(machine.rails.map((r) => ({ id: r.id, state: r.state })));
+    expect(settleRails({ only: 'wired' }).map((r) => r.id)).toEqual(wired);
+    expect(settleRails()).toHaveLength(machine.rails.length);
+  });
+  it('a card is authorized, held through the grade and captured at settled, as the machine says', () => {
+    for (const s of STATES) expect(paymentOpAt('card-token', s.id)).toBe(machine.card_ops.find((c) => c.state === s.id)?.op ?? 'none');
+    expect(['hired', 'delivered', 'graded', 'settled'].map((s) => paymentOpAt('card-token', s))).toEqual(['authorize', 'hold', 'hold', 'capture']);
+  });
+  it('every other rail moves the money once, at settled', () => {
+    for (const r of machine.rails.filter((x) => x.id !== 'card-token'))
+      expect(STATES.filter((s) => paymentOpAt(r.id, s.id) !== 'none').map((s) => [s.id, paymentOpAt(r.id, s.id)])).toEqual([['settled', 'settle']]);
+  });
+  it('refuses a rail or a state the machine does not have', () => {
+    expect(() => paymentOpAt('cash', 'settled')).toThrow(/unknown pay rail/);
+    expect(() => paymentOpAt('card-token', 'nowhere')).toThrow(/unknown state/);
+  });
+  it('a sale on a rail that is not wired is refused before anything is sent', async () => {
+    expect(closed.length).toBeGreaterThan(0);
+    for (const rail of closed) {
+      const { t, seen } = transport();
+      const err = await enterState(t, 'hired', { edge_id: 'e' }, {}, 'listed', { rail }).catch((e: unknown) => e);
+      expect(err).toBeInstanceOf(RailRefused);
+      expect(err).toMatchObject({ rail, state: machine.rails.find((r) => r.id === rail)!.state, wired });
+      expect(seen).toHaveLength(0);
+    }
+  });
+  it('a sale on a wired rail sends the entering call', async () => {
+    for (const rail of wired) {
+      const { t, seen } = transport();
+      expect((await enterState(t, 'hired', { edge_id: 'e' }, {}, 'listed', { rail })).status).toBe(200);
+      expect(seen).toHaveLength(1);
+    }
   });
 });
 

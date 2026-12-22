@@ -74,7 +74,7 @@ export function runFiles(paths) {
 
 /**
  * _MAINNET_IO_v1_: per market and feature, the mainnet run and the recorded read of each step it covers. `recorded` is every rung
- * fixture on disk by path (isRungFile). A step is kept only by a read of this very run that answered 200 (a priced door: its 402 with terms); `proven` needs every one.
+ * fixture on disk by path (isRungFile). `settled` is the sell run's own `settled` step: the buyer's payment, final on the market's chain. A step is kept only by a read of this very run that answered 200 (a priced door: its 402 with terms); `proven` needs every one.
  */
 export function mainnetProofs(paths, recorded) {
   const out = {};
@@ -84,6 +84,7 @@ export function mainnetProofs(paths, recorded) {
     if (!f.live) continue;
     const steps = Object.fromEntries(f.live.steps.map((id) => [id, reads.find(([, fx]) => fx.market === r.market && fx.run === f.live.run.ref && fx.path?.op === r.op && fx.path?.step === id)?.[0] ?? null]));
     (out[r.market] ??= {})[f.feature] = { op: r.op, ref: f.live.run.ref, on: f.live.run.on, run: f.live.fixture, steps, proven: f.live.steps.length > 0 && Object.values(steps).every(Boolean) };
+    if (r.op === 'sell' && f.live.steps.includes('settled')) out[r.market].settled ??= { op: r.op, ref: f.live.run.ref, on: f.live.run.on, run: f.live.fixture, steps: { settled: steps.settled }, proven: Boolean(steps.settled) };
   }
   return out;
 }

@@ -27,6 +27,8 @@ const table = [
   '',
   ...(open.length ? [`Not yet: ${list(open.map((v) => v.name), 'and')}. No mainnet run of a step there is kept as an I/O test yet.`, ''] : []),
   ...(cut.length ? [`Moonbeam does not list agents on ${list(cut.map((v) => v.name), 'or')}. They stay in \`VENUES\` as read-only rows (\`moonbeamLists: false\`).`, ''] : []),
+  '**Settle** is the buyer\'s payment, final on chain. The seller\'s payout after it is its own step (`venue.paid`).',
+  '',
   '- **live**: a mainnet run of the step is kept in this SDK as an I/O fixture (`test/io/fixtures`), and a test replays it.',
   '- **not yet**: no mainnet run of the step is kept yet.',
   '- **n/a**: the market has no such step.',

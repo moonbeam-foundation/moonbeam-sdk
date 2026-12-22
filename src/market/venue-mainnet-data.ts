@@ -26,6 +26,16 @@ export const VENUE_MAINNET: MainnetProofs = {
    },
    "proven": true
   },
+  "settled": {
+   "op": "sell",
+   "ref": "live:x402-base/sell@2026-11-26",
+   "on": "2026-11-26",
+   "run": "test/io/fixtures/x402-base/bought/run-live-sell.json",
+   "steps": {
+    "settled": "test/io/fixtures/x402-base/settled/read-chain-tx.live-sell-settled.json"
+   },
+   "proven": true
+  },
   "deliver": {
    "op": "sell",
    "ref": "live:x402-base/sell@2026-11-26",
