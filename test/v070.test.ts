@@ -171,10 +171,10 @@ describe('attestations by default: every step on Base unless told otherwise', ()
     expect((await recordGrade(receipt, { network: 'devnet' })).calls.map((c) => c.fn)).toEqual(['JevAnswerLog.record', 'JevDecisionLog.record', 'GradeStampRegistry.stamp']);
     expect(STAMP_VERDICT_OF.complete).toBe(1);
   });
-  it('attestSale: a resale step on Base; the wall quote is the layer\'s price (9207 to the seller → 11509 to the buyer)', () => {
+  it('attestSale: a resale step on Base; the wall quote is the layer\'s price (9207 to the seller → 11049 to the buyer)', () => {
     const q = quoteSale({ venue_in: 'x402-base', venue_out: 'x402-base', seller_price: 9207n });
     if (!q.ok) throw new Error(q.why);
-    expect(String(q.price_to_buyer)).toBe('11509');
+    expect(String(q.price_to_buyer)).toBe('11049');
     // 0.8.0: quoteSale takes the seller's own venue (any the scheme prices); quoteBase keeps both sides on Base
     expect(quoteBase({ venue_in: 'x402-base', venue_out: 'x402-base', seller_price: 9207n })).toEqual(q);
     const a = attestSale({ saleKey: 'rs_x_0123456789', step: 'settled', quote: q });

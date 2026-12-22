@@ -116,7 +116,7 @@ fills the route's placeholders from `params` and reads that state; it only reads
 import { quoteSale, legsByName } from '@moonbeam-foundation/sdk/resale';
 
 const q = quoteSale({ venue_in: 'x402-base', venue_out: 'bitagent-base', seller_price: 4_000000n });
-legsByName(q);   // { seller_share: 4000000n, our_fee: 1000000n, venue_fee: 0n, reseller_markup: 0n }: the buyer pays 5.00 USDC
+legsByName(q);   // { seller_share: 4000000n, our_fee: 800000n, venue_fee: 0n, reseller_markup: 0n }: the buyer pays 4.80 USDC
 ```
 
 The seller keeps its own price on every market: `price to buyer = seller price + our fee + each market's own fee [+ your

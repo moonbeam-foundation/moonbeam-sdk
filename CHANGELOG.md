@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+- **Fixed: the quoted fee was too high.** `quoteSale` and `quoteBase` from `./resale` still priced by the rule of 2026-10-14: our fee
+  was 20 % of the list price and at least 0.002 USDC. Since 2026-10-24 Moonbeam charges 20 % over the seller's price, rounded up, with
+  no minimum on a seller's price above zero. A seller's 8,000 now lists at 9,600 (it said 10,000) with a fee of 1,600 (it said 2,000); a
+  seller's 1,000 lists at 1,200 (it said 3,000). A reseller's markup in basis points is taken of the list price, so it falls with it (at
+  1,000 bps: 960, it said 1,000). Every release from 0.10.0 to 0.13.13 quotes the old fee, and so does 0.7.0 for a sale after
+  2026-10-24. What a seller receives and what a venue takes of a given amount did not change.
+- `legsOfPayment` checks a payment against the same rule: `fee_rule_ok` is now true for a price at or above it. `OUR_FEE` states the
+  rule; `attestSale` marks a new quote with a new digest.
+- **More venues are priced** as the seller's side of `quoteSale`: `SELLER_VENUES` gains `x402-incentiv`, `x402-starknet`,
+  `near-agent-market`, `agentverse`, `wormhole` and `morpheus`.
+- **Types.** `OUR_FEE.rules.wall` has `own_floor_units`, `own_floor_of`, `list` and `of_list`, and no `never_above`; the `code` field of
+  each fee rule is gone (it named a file outside this package). A leg's name may also be `rail` or `rebate`, and `FORMULA` names the
+  rail, the cost of a sale's own transfers; a quote made with the SDK carries neither.
+- The scheme's copy is generated from its source and pinned to it, and the tests compare the SDK with the source's own quotes for every
+  venue pair it sells.
 - **Follow an x402 batch-settlement voucher, and decide after the grade.** `voucherSettlement(read, network)` from `./x402` reads one
   channel and answers three things apart: the channel (`open`, `closed`), the payment (`none`, `redeemed`, `paid`) and whether a
   settlement was recorded. `paid` needs the vault's own record of that claim. A token transfer of the same amount names no claim, so it

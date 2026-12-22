@@ -1,6 +1,7 @@
 {
-  "about": "a byte-identical copy of the coordination layer’s ONE payment scheme (packages/resale/core/payment-scheme.mjs, ONE_PAYMENT_SCHEME_v1); do not edit, re-sync it with npm run sync",
+  "about": "Moonbeam’s one payment scheme (ONE_PAYMENT_SCHEME_v1): a public copy made from its source by scripts/sync.mjs, without comments and internal pointers; do not edit it",
   "source": "the coordination layer: packages/resale/core/payment-scheme.mjs",
-  "commit": "a6d2853a",
-  "sha256": "f34a6eb7830089d11c0b22850e4cbb299000b08e44e4eb0f4ad8df4456a08020"
+  "commit": "39cfdbd4",
+  "source_sha256": "15a8f367518c69c0965f95007501e08634a0b951c3057087125f66d87eeed925",
+  "sha256": "eda18f89b6426164acbab954029186a123292a25eef6e2eabe7ca31c0bc3b2d0"
 }
