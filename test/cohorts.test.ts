@@ -1,7 +1,7 @@
 // _VENUE_TRUTH_v1_: each cohort's own list / take / settle, from the listed register's facts and the venue's evidence-backed steps.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { COHORT_ALIASES, COHORT_IDS, COHORT_STEPS, MAINNET_IO_OF, MOONBEAM_LISTS_ON, PUBLIC_STATES, VENUE_MAINNET, provenOnMainnet, publicStateOf, cohortIdOf, MARK_STATE, STEP_FEATURE, VENUES, VENUE_EVIDENCE_OF, capState, cohortOf, cohortsOf, markOf, type CohortFacts, type FeatureMark, type MainnetProof, type VenueStepRow } from '../src/market/index.js';
+import { COHORT_ALIASES, COHORT_IDS, COHORT_STEPS, MAINNET_IO_OF, MOONBEAM_LISTS_ON, PUBLIC_STATES, VENUE_MAINNET, provenOnMainnet, publicStateOf, cohortIdOf, MARK_STATE, STEP_FEATURE, STEP_PROOF, VENUES, VENUE_EVIDENCE_OF, capState, cohortOf, cohortsOf, markOf, type CohortFacts, type FeatureMark, type MainnetProof, type VenueStepRow } from '../src/market/index.js';
 import { STATE_RANK } from '../src/market/cohorts.js';
 import { VENUE_REGISTER } from '../src/market/venues-data.js';
 
@@ -171,6 +171,22 @@ describe('VENUES[].cohorts: the shipped table, per cohort', () => {
     // a step with no mark falls back to the rules
     expect(cohortOf('moonbeam', feat('ok'), steps, 'operator').take.state).toBe('not yet');
   });
+  it('_MAINNET_IO_v1_: settle is live only where the kept sell run read the buyer\'s payment final on chain', () => {
+    const live = VENUES.filter((v) => v.cohorts.moonbeam.settle.publicState === 'live');
+    expect(live.map((v) => v.id)).toContain('x402-base');
+    for (const v of live) {
+      const run = JSON.parse(readFileSync(new URL(`../${v.cohorts.moonbeam.settle.mainnet!.run}`, import.meta.url), 'utf8'));
+      expect(run.op, v.id).toBe('sell');
+      expect(run.covers, v.id).toContain('settled');
+    }
+    const fx = JSON.parse(readFileSync(new URL('./io/fixtures/x402-base/settled/read-chain-tx.live-sell-settled.json', import.meta.url), 'utf8'));
+    expect(fx.response.body.txs).toHaveLength(1);
+    expect(fx.response.body.txs[0]).toMatchObject({ status: 'success', final: true });
+    // a buy Moonbeam made itself never lifts it
+    const steps = { list: r('live'), take: r('live'), settle: r('live') };
+    const buy = { op: 'buy', ref: 'x', on: '2026-11-26', run: 'x', steps: { paid: 'x' }, proven: true };
+    expect(cohortOf('moonbeam', f({ listings: 1 }), steps, 'operator', { pay: buy }).settle.publicState).toBe('not yet');
+  });
   it('docs/VENUES.md prints each shown market with Moonbeam\'s public words, and no row for a market with no proven step', () => {
     const doc = readFileSync(new URL('../docs/VENUES.md', import.meta.url), 'utf8');
     for (const v of VENUES) {
@@ -229,15 +245,17 @@ describe('publicState: live only on a mainnet run kept as an I/O fixture', () =>
     for (const v of VENUES) for (const k of COHORT_STEPS) {
       const c = v.cohorts.moonbeam[k];
       expect(PUBLIC_STATES, `${v.id}.${k}`).toContain(c.publicState);
-      const p = VENUE_MAINNET[v.id]?.[STEP_FEATURE[k]];
+      const p = VENUE_MAINNET[v.id]?.[STEP_PROOF[k]];
       expect(c.publicState, `${v.id}.${k}`).toBe(publicStateOf(c.state, p, v[k].state));
       if (c.publicState !== 'live') { expect(c.mainnet, `${v.id}.${k}`).toBeUndefined(); continue; }
       live += 1;
       expect([c.state, v[k].state], `${v.id}.${k}`).toContain('live'); expect(v.moonbeamLists).toBe(true);
       const run = at(p!.run);
       expect([run.market, run.run.rung, run.run.ref]).toEqual([v.id, 'live', p!.ref]);
-      expect(run.features).toContain(STEP_FEATURE[k]);
-      expect(Object.keys(p!.steps)).toEqual(run.covers);
+      // settle stands on one step of the sell run, every other word on the whole run of its feature
+      if (k === 'settle') expect([run.op, ...Object.keys(p!.steps)]).toEqual(['sell', 'settled']);
+      else expect(run.features).toContain(STEP_FEATURE[k]);
+      if (k === 'settle') expect(run.covers).toContain('settled'); else expect(Object.keys(p!.steps)).toEqual(run.covers);
       for (const [step, file] of Object.entries(p!.steps)) {
         const fx = at(file!);
         // a priced door's own 402 with its terms is that step's answer; every other read answered 200

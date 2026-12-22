@@ -293,11 +293,11 @@ export { VENUES, VENUE_IDS, VENUE_STEPS, VENUES_READ_ON, VENUE_EVIDENCE_OF, MAIN
 export { VENUE_MAINNET } from './venue-mainnet-data.js';
 export type { Venue, VenueId, VenueLive, VenueState, VenueStep, VenueStepRow, ListedBy, SdkCall, RegisterWord, RegisterSnapshot, RegisterCohorts } from './venues.js';
 // _VENUE_TRUTH_v1_: each cohort's own list / take / settle on every venue
-export { COHORT_IDS, COHORT_ALIASES, COHORT_STEPS, PUBLIC_STATES, cohortIdOf, cohortOf, cohortsOf, withAliases, capState, publicStateOf, STEP_FEATURE, MARK_STATE, markOf } from './cohorts.js';
+export { COHORT_IDS, COHORT_ALIASES, COHORT_STEPS, PUBLIC_STATES, cohortIdOf, cohortOf, cohortsOf, withAliases, capState, publicStateOf, STEP_FEATURE, STEP_PROOF, MARK_STATE, markOf } from './cohorts.js';
 export type { CohortId, DeprecatedCohortId, CohortRows, CohortState, CohortStep, CohortFacts, CohortStepRow, CohortSource, VenueCohort, PublicState, MainnetProof, MainnetProofs, FeatureId, FeatureMark, FeatureRead, JourneyRead } from './cohorts.js';
 export { SALE_STOPS, saleStop } from './sale-stops.js';
-export { STATES, MOVES, MoveRefused, stateOf, statePath, readState, canMove, nextStates, enterState } from './states.js';
-export type { State, StateId, StateKind, StateStep, StateRead, Move } from './states.js';
+export { STATES, MOVES, MoveRefused, stateOf, statePath, readState, canMove, nextStates, enterState, SETTLE_RAILS, RailRefused, settleRailOf, settleRails, paymentOpAt } from './states.js';
+export type { State, StateId, StateKind, StateStep, StateRead, Move, SettleRail, SettleRailId, PaymentOp } from './states.js';
 // 0.13.0: where an agent is listed (journey) and the plan to list it (list): reads only
 export { JOURNEY_SCHEMA, JOURNEY_LEDS, journey, journeyOf, TRACK_SCHEMA, track, trackOf, LIST_SCHEMA, LIST_VENUES, LIST_STEPS, HOUSE_AGENTS, list } from './listed.js';
 export type { Track, TrackVenue, TrackEntry, TrackLight, TrackListedState, Journey, JourneyVenue, JourneyLed, JourneyLight, JourneyEvidence, JourneyStanding, JourneyAct, JourneyNext, JourneyHuman, JourneyPrefill, LedState, ListPlan, ListStep, ListStepId, ListStepState, ListWho, ListOffering, ListHuman, ListCustom, ListVenue } from './listed.js';

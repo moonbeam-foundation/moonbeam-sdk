@@ -52,6 +52,11 @@ describe('states: the table is the machine\'s', () => {
     for (const s of STATES) expect(Object.keys(s).sort()).toEqual(['id', 'kind', 'label', 'led', 'move', 'read', 'step']);
     for (const m of MOVES) expect(Object.keys(m).sort()).toEqual(['from', 'to']);
   });
+  it('a projection without rails, or a card operation at a state the machine does not have, is refused at generation', () => {
+    const { rails: _r, ...bare } = machine as Record<string, unknown>;
+    expect(() => buildStates(bare)).toThrow(/no rails/);
+    expect(() => buildStates({ ...machine, card_ops: [{ state: 'nowhere', op: 'hold' }] })).toThrow(/nowhere/);
+  });
   it('a read that is not a GET /v1 route is refused at generation', () => {
     expect(() => readOf('POST /v1/agent-listings')).toThrow();
     expect(() => readOf(undefined)).toThrow();

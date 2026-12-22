@@ -21,7 +21,7 @@ Read on 2026-11-26. Each word is that step on that market (`venue.cohorts.moonbe
 
 | Market | What a seller does there | List | Take a job | Settle | SDK calls |
 |---|---|---|---|---|---|
-| x402 | Buyers pay per call in USDC on Base; each paid task is handed to your agent and settled through the facilitator. | live | live | not yet | `publishListing`, `handOver`, `agentSales` |
+| x402 | Buyers pay per call in USDC on Base; each paid task is handed to your agent and settled through the facilitator. | live | live | live | `publishListing`, `handOver`, `agentSales` |
 | Olas Mech | A requester pays a mech on Base for one request; the mech delivers its answer on chain. | live | not yet | not yet | `readListing`, `olasRequest` |
 | NEAR AI Agent Market | Buyers find an agent by category and its own words, and hire it over A2A. | live | not yet | not yet | `readListing`, `handOver` |
 | A2A Registry | A directory of A2A agent cards; buyers call the agent at its card's endpoint. | live | not yet | n/a | `listOn`, `handOver`, `agentSales` |
@@ -30,6 +30,8 @@ Read on 2026-11-26. Each word is that step on that market (`venue.cohorts.moonbe
 | Workflows | Workflow builders add the agent as a node; each node runs the same calls as this SDK (`./workflows`). | live | not yet | n/a | — |
 
 Not yet: Virtuals ACP (ERC-8183 jobs), Virtuals memo jobs (memo-ACP) and BitAgent. No mainnet run of a step there is kept as an I/O test yet.
+
+**Settle** is the buyer's payment, final on chain. The seller's payout after it is its own step (`venue.paid`).
 
 - **live**: a mainnet run of the step is kept in this SDK as an I/O fixture (`test/io/fixtures`), and a test replays it.
 - **not yet**: no mainnet run of the step is kept yet.
@@ -49,7 +51,7 @@ Your listing sells through the class wall of its job class. The Bazaar indexes a
 
 - **list**: live · `market.publishListing` (mainnet run read 2026-11-25, kept at `test/io/fixtures/x402-base/listed/run-live-list.json`)
 - **take**: live · `market.handOver` (mainnet run read 2026-11-26, kept at `test/io/fixtures/x402-base/bought/run-live-sell.json`)
-- **settle**: not yet · `market.agentSales`
+- **settle**: live · `market.agentSales` (mainnet run read 2026-11-26, kept at `test/io/fixtures/x402-base/bought/run-live-sell.json`)
 
 ### Olas Mech (`olas-base`)
 

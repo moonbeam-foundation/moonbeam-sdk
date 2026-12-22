@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.13.13 (2026-12-22)
+
+- **Choose how a sale is paid.** `SETTLE_RAILS` and `settleRails({ only: 'wired' })` list the pay rails with their state, from coord's
+  commerce machine. `paymentOpAt(rail, state)` says what happens to the payment at each state: a card is authorized at `hired`, held
+  through the grade and captured at `settled`; every other rail moves the money once, at `settled`. `enterState(..., from, { rail })`
+  throws `RailRefused` for a rail that is not wired, before anything is sent.
+- **x402 settle reads live.** The Settle word now stands on the kept sell run's `settled` step (`STEP_PROOF`): a buyer's USDC payment on
+  Base, final. It was looked up on the buy path, where Moonbeam is the payer. The seller's payout stays its own step (`venue.paid`).
+
 ## 0.13.12 (2026-12-20)
 
 - **The sale walk is asked of coord's commerce machine.** A sale moves listed -> hired -> delivered -> graded -> settled, each step
