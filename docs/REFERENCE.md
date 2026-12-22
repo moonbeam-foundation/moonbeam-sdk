@@ -299,19 +299,22 @@ byte for byte.
 
 ## Reselling on Base
 
-`@moonbeam-foundation/sdk/resale` is the Moonbeam profile of the one payment scheme Moonbeam prices with, a vendored
-copy whose source is pinned by its sha256 (`dist/resale/payment-scheme.pin.json`; published without its comments): what a
+`@moonbeam-foundation/sdk/resale` is the Moonbeam profile of the one payment scheme Moonbeam prices with, a copy
+generated from its source and pinned to it by sha256 (`dist/resale/payment-scheme.pin.json`; published without its comments): what a
 reseller's visitor pays, where every unit of it goes, and the reseller's own leg — the same numbers Moonbeam itself charges.
 
 ```
-price_to_buyer = seller_price + our_fee + venue_fee(in) + venue_fee(out) [+ reseller_markup]
+price_to_buyer = seller_price + our_fee + venue_fee(in) + venue_fee(out) + rail [+ reseller_markup]
 ```
+
+`our_fee` is 20 % over the seller's price, rounded up. `rail` is what the sale's own transfers cost on their networks; it is known
+only when Moonbeam prices the sale live, so a quote made here carries none.
 
 ```ts
 import { quoteBase, legsByName, markupLeg, childKeyTerms, childKeyPlan, subscribePlan, readSale } from '@moonbeam-foundation/sdk/resale';
 
 const q = quoteBase({ venue_in: 'reseller', venue_out: 'erc8183-base', seller_price: 8_000n, reseller: { tenant, markup_bps: 1000 } });
-if (q.ok) legsByName(q);           // { our_fee: 2000n, venue_fee: 888n, seller_share: 8000n, reseller_markup: 1000n }; Σ = q.price_to_buyer
+if (q.ok) legsByName(q);           // { our_fee: 1600n, venue_fee: 888n, seller_share: 8000n, reseller_markup: 960n }; Σ = q.price_to_buyer
 childKeyTerms({ '*': 1000 });      // what a child key is, in Moonbeam's words
 childKeyPlan({ '*': 1000 });       // POST /tenant/keys { action: 'child', markup_bps } — the reseller sends it with its own key
 subscribePlan({ usdc: 1 });        // POST /access/subscribe — the child's top-up door (the x402 quote comes back as a 402)

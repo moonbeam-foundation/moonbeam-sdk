@@ -1,22 +1,22 @@
-// Types of src/resale/payment-scheme.mjs (the byte-identical copy of the coordination layer’s packages/resale/core/payment-scheme.mjs, _ONE_PAYMENT_SCHEME_v1_):
+// Types of src/resale/payment-scheme.mjs (made by scripts/sync.mjs from the coordination layer’s payment scheme, _ONE_PAYMENT_SCHEME_v1_; the names declared here are what the copy keeps):
 // ONE payment scheme for every sale the layer makes as seller of record, whatever the venue pair.
-//   price_to_buyer = seller_price + our_fee + venue_fee(in) + venue_fee(out) [+ reseller_markup]
+//   price_to_buyer = seller_price + our_fee + venue_fee(in) + venue_fee(out) + rail [+ reseller_markup]
 export const RULE: 'ONE_PAYMENT_SCHEME_v1';
 export const SCHEME_ID: 'taifoon.payment.scheme.v1';
 export const FORMULA: string;
 export const BPS: bigint;
 export const OWN_VENUES: readonly string[];
 export type Units = bigint | number | string;
-export type SchemeLegId = 'our_fee' | 'venue_fee' | 'seller_share' | 'reseller_markup' | 'provider' | 'graders' | 'ecosystem';
+export type SchemeLegId = 'our_fee' | 'venue_fee' | 'seller_share' | 'rail' | 'reseller_markup' | 'rebate' | 'provider' | 'graders' | 'ecosystem';
 export const LEGS: readonly { id: SchemeLegId; ledger_leg: string; account: string; to: string; what: string; sides?: readonly ('in' | 'out')[] }[];
 export const ENDING_LEGS: readonly string[];
 export type FeeRule = { rule: 'wall' } | { rule: 'job_quote'; units: Units } | { rule: 'metered' } | { rule: 'none' };
-export const OUR_FEE: { rules: { wall: { id: 'wall'; door: string; bps: number; min_units: number; rounding: 'ceil'; base: string; never_above: string; code: string }; job_quote: { id: 'job_quote'; door: string; base: string; on_top: true; code: string }; metered: { id: 'metered'; door: string; base: string; legs: readonly string[]; code: string } } };
+export const OUR_FEE: { rules: { wall: { id: 'wall'; door: string; bps: number; min_units: number; own_floor_units: number; own_floor_of: string; rounding: 'ceil'; base: string; list: string; of_list: string }; job_quote: { id: 'job_quote'; door: string; base: string; on_top: true }; metered: { id: 'metered'; door: string; base: string; legs: readonly string[] } } };
 /** an entry of the address registry (src/lib/addresses.generated.ts contract(system, chain, name)): a venue's contract is named by reference, never by a literal */
 export type RegistryRef = { system: string; chain: number; name: string };
-export type VenueFeePart = { part: 'platform' | 'evaluator'; bps: number; to: string; to_address: string | null; to_ref: RegistryRef | null; when: 'always' | 'evaluator_set' };
+export type VenueFeePart = { part: 'platform' | 'evaluator' | 'settle'; bps: number; to: string; to_address: string | null; to_ref: RegistryRef | null; when: 'always' | 'evaluator_set' };
 export type VenueFeeFacts = {
-  status: 'read' | 'none'; /** false: a venue the resolver walks that the standard has no adapter for yet */ adapter?: false; taken: 'at_source' | 'from_payment' | null; rounding: 'floor' | 'ceil'; base: string; parts: readonly VenueFeePart[];
+  status: 'read' | 'none'; /** false: a venue the resolver walks that the standard has no adapter for yet */ adapter?: false; /** true: the rail settles no less than a floor */ floor?: true; taken: 'at_source' | 'from_payment' | null; rounding: 'floor' | 'ceil'; base: string; parts: readonly VenueFeePart[];
   on_refund: { venue_ending: string; venue_ending_why: string; after_paid_ending: string; after_paid_ending_why: string };
   evidence: { contract: RegistryRef | null; chain: number | string | null; name: string; reads: readonly string[]; block: number | null; read_at: string; how: string };
 };

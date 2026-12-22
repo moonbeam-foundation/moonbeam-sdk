@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // After tsc: copy the vendored payment scheme (a .mjs file tsc does not emit) and its types beside the built resale module, then
-// publish the two vendored modules without their comments. The sources stay byte-identical to their pins (npm run check:pins);
+// publish the two vendored modules without their comments. The sources stay equal to their pins (npm run check:pins);
 // the published copies carry their code and data only, so the package speaks in Moonbeam's words (test/copy.test.ts).
 import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -11,8 +11,8 @@ mkdirSync(join(root, 'dist', 'resale'), { recursive: true });
 for (const f of ['payment-scheme.mjs', 'payment-scheme.d.mts']) copyFileSync(join(root, 'src', 'resale', f), join(root, 'dist', 'resale', f));
 const pin = JSON.parse(readFileSync(join(root, 'src', 'resale', 'payment-scheme.pin.json'), 'utf8'));
 writeFileSync(join(root, 'dist', 'resale', 'payment-scheme.pin.json'), JSON.stringify({
-  about: 'Moonbeam’s one payment scheme (ONE_PAYMENT_SCHEME_v1), vendored: its source is pinned by this sha256; this published copy carries its code without comments',
-  commit: pin.commit, sha256: pin.sha256,
+  about: 'Moonbeam’s one payment scheme (ONE_PAYMENT_SCHEME_v1), vendored: source_sha256 pins its source, sha256 the copy made from it; this published copy carries its code without comments',
+  commit: pin.commit, source_sha256: pin.source_sha256, sha256: pin.sha256,
 }, null, 2) + '\n');
 
 /** The file without its comments: every comment the parser finds is cut, and the blank lines it leaves are folded. */

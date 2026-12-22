@@ -2,9 +2,12 @@
  * @moonbeam-foundation/sdk/resale — reselling on Base, the Moonbeam profile of the ONE payment scheme Moonbeam prices with.
  *
  * A reseller is a tenant of Moonbeam whose visitors buy on child keys. Every number a reseller shows or charges comes from the
- * one scheme Moonbeam itself prices with (payment-scheme.mjs, a vendored copy whose source is pinned by its sha256):
+ * one scheme Moonbeam itself prices with (payment-scheme.mjs, a copy generated from its source and pinned to it by sha256):
  *
- *   price_to_buyer = seller_price + our_fee + venue_fee(in) + venue_fee(out) [+ reseller_markup]
+ *   price_to_buyer = seller_price + our_fee + venue_fee(in) + venue_fee(out) + rail [+ reseller_markup]
+ *
+ * our_fee is 20 % over the seller's price, rounded up. rail is what the sale's own transfers cost on their networks, known only when
+ * the sale is priced live: a quote made here carries none.
  *
  * The Moonbeam profile sells (the buyer pays on a Base venue) and GLMR stays the money of the assurance hook; the
  * seller's leg is paid where the seller was hired, on the network, token and payTo of its own offer (sellerRailOf,
