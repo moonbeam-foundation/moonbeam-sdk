@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- **Settle a voucher after the grade.** `voucherSettlement(logs, { ledger, asset })` from `./x402` follows one x402 batch-settlement
+  purchase, the scheme Mastercard Agent Pay for Machines uses, from spending cap to payment, with the transaction of each step. It
+  says `paid` only when the payment itself is in the logs. `voucherStep` answers what to do after a grade: redeem on `complete`, release
+  on `reject`, hold while the grade is open. Tested on recorded Base mainnet and XRPL EVM testnet logs. It reads and decides; it does
+  not open a channel or send a redemption.
+
 ## 0.13.13 (2026-12-22)
 
 - **Choose how a sale is paid.** `SETTLE_RAILS` and `settleRails({ only: 'wired' })` list the pay rails with their state, from coord's
